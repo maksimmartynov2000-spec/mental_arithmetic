@@ -155,9 +155,272 @@
   .modal h4{margin:0 0 6px;font-size:19px}
   .modal p{margin:0 0 18px;color:var(--muted);font-size:15px}
   .modal .actions{padding-top:0}
+
+  /* ---------- Заставка ----------
+     Видна сразу, ещё до скрипта. Пример решается на глазах, строка за строкой, «=» в одну колонку.
+     Стрелки «рисует рука»: длина берётся из getTotalLength(), промежуток штриха длиннее линии —
+     поэтому в Safari нет точки в конце и до начала стрелка не видна.
+     Янтарный и синий — цвет стрелки и тех чисел, которые из неё получились; ответ — цветом приложения.
+     Заставка всегда светлая (как и приложение), фон на весь экран. */
+  #splash{--sp-a1:#C07A12;--sp-a2:#2F6DB5;--sp-n:#8b919b;--sp-text:#4b5361;
+    position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+    transition:opacity .45s ease,visibility .45s}
+  #splash.done{opacity:0;visibility:hidden;pointer-events:none}
+  #splash.skip{transition-duration:.25s}
+  .sp-in{display:flex;flex-direction:column;align-items:center;width:min(460px,100%)}
+  .sp-ex{display:block;width:100%;height:auto;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);overflow:visible}
+  .sp-ex text{font-family:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:50px;font-weight:600;fill:currentColor}
+  .sp-ex text.op{font-weight:500}
+  .sp-ex text.mul{font-weight:800}
+  .sp-ex text.par{font-weight:400}
+  .sp-ex text.c1{fill:var(--sp-a1)} .sp-ex text.c2{fill:var(--sp-a2)}
+  .sp-ex text.r{fill:var(--accent);font-weight:700}
+  .sp-ex path{fill:none;stroke:var(--sp-n);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+  .sp-ex path.c1{stroke:var(--sp-a1)} .sp-ex path.c2{stroke:var(--sp-a2)}
+  .sp-title{margin-top:26px;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em;white-space:nowrap;opacity:0}
+  .sp-sub{margin-top:8px;font-size:16px;line-height:1.3;font-weight:500;color:var(--sp-text);text-align:center;opacity:0}
+  .sp-bar{width:150px;height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:24px}
+  .sp-bar>i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);animation:sp-load 10s cubic-bezier(.3,.6,.4,1) forwards}
+  #splash.tap .sp-bar>i,#splash.done .sp-bar>i{width:100%;animation:none;transition:width .4s}
+  @keyframes sp-load{from{width:0}to{width:92%}}
+  .sp-tap{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));text-align:center;
+    font-size:15px;font-weight:500;color:var(--sp-text);opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease;pointer-events:none}
+  #splash.tap{cursor:pointer}
+  #splash.tap .sp-tap{opacity:1;transform:none}
+  @media (min-width:700px) and (min-height:700px){
+    .sp-in{width:min(600px,100%)}
+    .sp-ex{max-height:calc(100vh - 300px);max-height:calc(100dvh - 300px)}
+    .sp-title{font-size:44px;margin-top:34px}
+    .sp-sub{font-size:19px}
+    .sp-bar{width:190px;margin-top:30px}
+    .sp-tap{font-size:17px;bottom:calc(40px + env(safe-area-inset-bottom))}
+  }
+  /* уменьшение движения: сразу последний кадр, полоса стоит */
+  @media (prefers-reduced-motion:reduce){
+    #splash,#splash *{animation:none!important;transition:none!important}
+    .sp-title,.sp-sub{opacity:1}
+    .sp-bar>i{width:60%}
+  }
 </style>
 </head>
 <body>
+<!-- Заставка: видна сразу, ещё до скрипта. Пример раскладывает и анимирует скрипт ниже;
+     закрывается не раньше 10 секунд и после загрузки, с 5-й секунды (если всё загружено) — по касанию. -->
+<div id="splash" role="img" aria-label="Устный счёт — загрузка">
+  <div class="sp-in">
+    <svg class="sp-ex" id="spEx" viewBox="-180 -60 360 400" aria-hidden="true"></svg>
+    <div class="sp-title" id="spTitle">Устный счёт</div>
+    <div class="sp-sub" id="spSub">Считаем в уме — с объяснением</div>
+    <div class="sp-bar" aria-hidden="true"><i></i></div>
+  </div>
+  <div class="sp-tap" id="spTap">Коснитесь, чтобы начать</div>
+</div>
+<script>
+/* ---------- Заставка ----------
+   При каждом запуске — одна из шести сцен, случайная, но не та же, что в прошлый раз. Для проверок: ?scene=1…6.
+   Держится не меньше 10 секунд и до конца загрузки (страница, шрифт, значок); потом плавно исчезает.
+   С 5-й секунды, если всё загрузилось, внизу появляется «Коснитесь, чтобы начать»; до этого касание ничего не делает.
+
+   Сцена — четыре строки, как в тетради: пример, потом три строки, начинающиеся с «=» (все «=» в одну колонку).
+   Строка — знаки через пробел; у знака может быть приписка через «/»: c1 — янтарный, c2 — синий
+   (цвет стрелки, из которой он получился), r — ответ.
+   Стрелка: [откуда, куда, изгиб, цвет, начало (с), длительность (с)]; цвет '' — серая.
+     Точка — [строка, знак или [с какого, по какой], 't' — сверху | 'b' — снизу].
+   steps — когда появляются знаки: [строка, с какого, по какой, время (с)]; знаки внутри шага — по очереди.
+   gaps — расстояния между строками (где идут стрелки — больше). */
+(function(){
+  "use strict";
+  var SPLASH_MS = 10000, TAP_MS = 5000, TITLE_AT = 7.3;
+  var SCENES = [
+    { name:"round", // 47 + 38 = 47 + 40 − 2: 38 — это 40 без двух
+      rows:["47 + 38", "= 47 + 40/c1 −/c2 2/c2", "= 87 −/c2 2/c2", "= 85/r"], gaps:[118,96,96],
+      arrows:[[[0,2,"b"],[1,3,"t"],26,"c1",1.2,0.9], [[0,2,"b"],[1,[4,5],"t"],30,"c2",3.0,1.1]],
+      steps:[[0,0,2,0.2],[1,0,2,2.0],[1,3,3,2.2],[1,4,5,4.2],[2,0,3,5.1],[3,0,1,6.3]] },
+    { name:"pair", // 25 · 8 = 25 · 4 · 2 = 100 · 2: 25 · 4 = 100
+      rows:["25 · 8", "= 25 · 4/c1 ·/c1 2/c1", "= 100/c2 · 2/c1", "= 200/r"], gaps:[118,118,96],
+      arrows:[[[0,2,"b"],[1,[3,5],"t"],26,"c1",1.2,1.0], [[1,[1,3],"b"],[2,1,"t"],26,"c2",3.4,1.0]],
+      steps:[[0,0,2,0.2],[1,0,2,2.0],[1,3,5,2.3],[2,0,1,4.5],[2,2,3,5.0],[3,0,1,6.2]] },
+    { name:"almost", // 99 · 6 = (100 − 1) · 6 = 600 − 6: шестёрка умножается на каждое число в скобках
+      rows:["99 · 6", "= ( 100 − 1 ) · 6", "= 600/c1 −/c2 6/c2", "= 594/r"], gaps:[118,118,96],
+      arrows:[[[0,0,"b"],[1,[1,5],"t"],26,"",1.0,0.9], [[1,7,"b"],[1,2,"b"],44,"c1",3.2,1.1], [[1,7,"b"],[1,4,"b"],24,"c2",4.5,0.8]],
+      steps:[[0,0,2,0.2],[1,0,5,2.0],[1,6,7,2.6],[2,0,1,4.4],[2,2,3,5.4],[3,0,1,6.4]] },
+    { name:"split", // 15 · 12 = 15 · 10 + 15 · 2: 12 = 10 + 2
+      rows:["15 · 12", "= 15 · 10/c1 + 15 · 2/c2", "= 150/c1 + 30/c2", "= 180/r"], gaps:[118,96,96],
+      arrows:[[[0,2,"b"],[1,3,"t"],26,"c1",1.2,0.9], [[0,2,"b"],[1,7,"t"],30,"c2",2.9,1.2]],
+      steps:[[0,0,2,0.2],[1,0,2,1.8],[1,3,3,2.2],[1,4,6,2.5],[1,7,7,4.2],[2,0,1,5.0],[2,2,3,5.5],[3,0,1,6.4]] },
+    { name:"divide", // 84 : 4 = 80 : 4 + 4 : 4: 84 = 80 + 4, делим по частям
+      rows:["84 : 4", "= 80/c1 : 4 + 4/c2 : 4", "= 20/c1 + 1/c2", "= 21/r"], gaps:[118,96,96],
+      arrows:[[[0,0,"b"],[1,1,"t"],26,"c1",1.2,0.9], [[0,0,"b"],[1,5,"t"],30,"c2",3.0,1.2]],
+      steps:[[0,0,2,0.2],[1,0,0,1.9],[1,1,3,2.2],[1,4,4,2.8],[1,5,7,4.3],[2,0,1,5.1],[2,2,3,5.5],[3,0,1,6.4]] },
+    { name:"ten", // 8 + 5 = 8 + 2 + 3 = 10 + 3: добираем до десятка
+      rows:["8 + 5", "= 8 + 2/c1 +/c2 3/c2", "= 10 +/c2 3/c2", "= 13/r"], gaps:[118,118,96],
+      arrows:[[[0,2,"b"],[1,3,"t"],26,"c1",1.2,0.9], [[0,2,"b"],[1,5,"t"],30,"c2",2.8,1.0], [[1,[1,3],"b"],[2,1,"t"],26,"",4.3,0.9]],
+      steps:[[0,0,2,0.2],[1,0,2,1.9],[1,3,3,2.2],[1,4,5,3.9],[2,0,1,5.3],[2,2,3,5.7],[3,0,1,6.5]] }
+  ];
+
+  var el = document.getElementById("splash");
+  if(!el) return;
+  var svg = document.getElementById("spEx");
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var now = function(){ return window.performance && performance.now ? performance.now() : 0; };
+  var gone = false, loaded = false, rows = null, sc = null;
+
+  function pick(){
+    var m = /[?&]scene=(\d)/.exec(location.search), f = m ? +m[1] : 0;
+    if(f >= 1 && f <= SCENES.length) return f - 1;
+    var last = -1;
+    try{ last = parseInt(localStorage.getItem("ustny-schet-splash"), 10); }catch(e){}
+    if(!(last >= 0 && last < SCENES.length)) last = -1;
+    var i = Math.floor(Math.random() * (last < 0 ? SCENES.length : SCENES.length - 1));
+    if(last >= 0 && i >= last) i++;
+    try{ localStorage.setItem("ustny-schet-splash", String(i)); }catch(e){}
+    return i;
+  }
+
+  function kind(t){ return /^[+−=:]$/.test(t) ? "op" : t === "·" ? "op mul" : /^[()]$/.test(t) ? "par" : ""; }
+  function gap(a, b){
+    if(a.k === "par" && b.k.indexOf("op") === 0 || b.k === "par" && a.k.indexOf("op") === 0) return 12;
+    if(a.k === "par" || b.k === "par") return 4;
+    if(a.k === "op mul" || b.k === "op mul") return 10;
+    return 14;
+  }
+  function mk(tag, attrs, parent){
+    var e = document.createElementNS(NS, tag);
+    for(var k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+
+  // Раскладка по настоящим ширинам знаков; можно повторить, когда догрузится шрифт.
+  function layout(){
+    rows.forEach(function(r){
+      r.w = 0;
+      r.toks.forEach(function(o, i){ o.w = o.el.getComputedTextLength(); r.w += (i ? gap(r.toks[i-1], o) : 0) + o.w; });
+    });
+    var eqw = rows[1].toks[0].w + gap(rows[1].toks[0], rows[1].toks[1]);
+    var wmax = Math.max(rows[0].w + eqw, rows[1].w, rows[2].w, rows[3].w);
+    var x0 = -wmax / 2;
+    rows.forEach(function(r, ri){
+      var x = ri ? x0 : x0 + eqw;
+      r.toks.forEach(function(o, i){
+        if(i) x += gap(r.toks[i-1], o);
+        o.x = x; o.cx = x + o.w / 2;
+        o.el.setAttribute("x", x.toFixed(1));
+        o.el.setAttribute("y", r.y - (o.k === "op" ? 2 : o.k === "op mul" ? 1 : 0));
+        x += o.w;
+      });
+    });
+    var W = Math.max(wmax + 36, 340), top = rows[0].y - 54, bot = rows[3].y + 18;
+    svg.setAttribute("viewBox", (-W/2).toFixed(1) + " " + top + " " + W.toFixed(1) + " " + (bot - top));
+    // один масштаб для всех сцен: узкая сцена не раздувается, широкая ужимается по ширине экрана
+    svg.style.width = Math.min(100, W / 3.9).toFixed(1) + "%";
+    // стрелки: плавная кривая и наконечник по касательной в конце
+    sc.arrowEls.forEach(function(a){
+      var p = pt(a.src[0]), q = pt(a.src[1]), h = a.src[2];
+      var dx = q.x - p.x, s1 = p.side === "t" ? -h : h, s2 = q.side === "t" ? -h : h;
+      var c1 = {x:p.x + dx * 0.12, y:p.y + s1}, c2 = {x:q.x - dx * 0.12, y:q.y + s2};
+      a.line.setAttribute("d", "M" + f(p.x) + " " + f(p.y) + " C" + f(c1.x) + " " + f(c1.y) + " " + f(c2.x) + " " + f(c2.y) + " " + f(q.x) + " " + f(q.y));
+      var ang = Math.atan2(q.y - c2.y, q.x - c2.x), L = 12, sp = 0.5;
+      var e = function(k){ return f(q.x - L * Math.cos(ang + k)) + " " + f(q.y - L * Math.sin(ang + k)); };
+      a.head.setAttribute("d", "M" + e(-sp) + " L" + f(q.x) + " " + f(q.y) + " L" + e(sp));
+    });
+  }
+  function f(v){ return v.toFixed(1); }
+  function pt(d){
+    var r = rows[d[0]], x;
+    if(Array.isArray(d[1])){ var a = r.toks[d[1][0]], b = r.toks[d[1][1]]; x = (a.x + b.x + b.w) / 2; }
+    else x = r.toks[d[1]].cx;
+    return { x:x, y: d[2] === "t" ? r.y - 48 : r.y + 13, side:d[2] };
+  }
+
+  function run(){
+    sc = SCENES[pick()];
+    svg.setAttribute("data-scene", sc.name);
+    var y = 0;
+    rows = sc.rows.map(function(src, ri){
+      if(ri) y += sc.gaps[ri-1];
+      var toks = src.split(" ").map(function(s){
+        var p = s.split("/"), o = { t:p[0], k:kind(p[0]), c:p[1] || "" };
+        o.el = mk("text", { "class": (o.k + " " + o.c).trim() });
+        o.el.textContent = o.t;
+        return o;
+      });
+      return { toks:toks, y:y };
+    });
+    sc.arrowEls = sc.arrows.map(function(a){
+      return { src:a, line:mk("path", {"class":a[3]}), head:mk("path", {"class":a[3]}), at:a[4], dur:a[5] };
+    });
+    layout();
+    var title = document.getElementById("spTitle"), sub = document.getElementById("spSub");
+    if(reduce || typeof svg.animate !== "function"){ title.style.opacity = sub.style.opacity = "1"; return; }
+    // если скрипт запустился поздно (медленный шрифт), сцена идёт чуть быстрее, чтобы название успели прочитать
+    var start = now(), k = Math.max(0.6, Math.min(1, (SPLASH_MS - 2300 - start) / (TITLE_AT * 1000)));
+    var T = function(sec){ return sec * k * 1000; };
+    var fade = function(els, at, gapSec){
+      els.forEach(function(e, i){
+        e.style.opacity = "0";
+        e.animate([{opacity:0, transform:"translateY(8px)"}, {opacity:1, transform:"none"}],
+          { duration:650, delay:T(at + i * gapSec), easing:"ease-out", fill:"both" });
+      });
+    };
+    sc.arrowEls.forEach(function(a){
+      var L = a.line.getTotalLength(), H = a.head.getTotalLength();
+      // промежуток длиннее линии: иначе штрих нулевой длины с круглым концом виден точкой (Safari)
+      a.line.style.strokeDasharray = L + " " + (L + 40);
+      a.head.style.strokeDasharray = H + " " + (H + 40);
+      a.line.style.opacity = a.head.style.opacity = "0"; // до своего начала стрелка совсем скрыта
+      a.line.animate([{strokeDashoffset:L, opacity:1}, {strokeDashoffset:0, opacity:1}],
+        { duration:T(a.dur), delay:T(a.at), easing:"cubic-bezier(.45,.05,.35,1)", fill:"forwards" });
+      a.head.animate([{strokeDashoffset:H, opacity:1}, {strokeDashoffset:0, opacity:1}],
+        { duration:280, delay:T(a.at + a.dur), easing:"ease-out", fill:"forwards" });
+    });
+    sc.steps.forEach(function(s){
+      fade(rows[s[0]].toks.slice(s[1], s[2] + 1).map(function(o){ return o.el; }), s[3], 0.16);
+    });
+    fade([title], TITLE_AT, 0); fade([sub], TITLE_AT + 0.3, 0);
+  }
+
+  function hide(skip){
+    if(gone) return;
+    gone = true;
+    el.classList.add("tap");
+    if(skip) el.classList.add("skip");
+    setTimeout(function(){
+      el.classList.add("done");
+      setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, reduce ? 0 : 500);
+    }, reduce || skip ? 0 : 250);
+  }
+
+  // старт: ширины знаков меряем, когда загрузится шрифт (не дольше 1,5 с); если он придёт позже — раскладываем заново
+  var started = false;
+  function go(){ if(started) return; started = true; try{ run(); }catch(e){ /* без примера заставка всё равно работает */ } }
+  if(document.fonts && document.fonts.load){
+    Promise.race([document.fonts.load('600 50px "Onest"'), new Promise(function(r){ setTimeout(r, 1500); })]).then(go, go);
+    document.fonts.ready.then(function(){ if(started && rows && !gone){ try{ layout(); }catch(e){} } });
+  } else go();
+
+  // закрытие: всё загружено и прошло 10 секунд
+  var pageLoaded = new Promise(function(r){ if(document.readyState === "complete") r(); else window.addEventListener("load", r, {once:true}); });
+  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready.catch(function(){}) : Promise.resolve();
+  var icon = new Promise(function(r){ var im = new Image(); im.onload = im.onerror = r; im.src = "IMG_6090.png"; });
+  var after = function(ms){ return new Promise(function(r){ setTimeout(r, Math.max(0, ms - now())); }); };
+  Promise.all([pageLoaded, fontsReady, icon]).then(function(){ loaded = true; });
+  Promise.all([pageLoaded, fontsReady, icon, after(TAP_MS)]).then(function(){ if(!gone) el.classList.add("tap"); });
+  Promise.all([pageLoaded, fontsReady, icon, after(SPLASH_MS)]).then(function(){ hide(false); });
+  setTimeout(function(){ hide(false); }, SPLASH_MS + 5000); // что бы ни случилось, заставка не останется навсегда
+
+  // касание — только когда видна подсказка; слушаем click (а не pointerdown), чтобы касание не «провалилось» в приложение
+  el.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); if(el.classList.contains("tap")) hide(true); });
+  document.addEventListener("keydown", function(e){
+    if(!gone && el.classList.contains("tap") && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); hide(true); }
+  });
+
+  window.__splash = { gone:function(){ return gone; }, loaded:function(){ return loaded; }, scene:function(){ return sc && sc.name; }, SCENES:SCENES };
+})();
+</script>
 <div class="app">
 
   <!-- HOME -->
