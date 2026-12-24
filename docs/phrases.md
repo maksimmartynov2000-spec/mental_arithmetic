@@ -58,8 +58,10 @@
 | `mac1` | В строке меню выберите &lt;b&gt;Файл&lt;/b&gt;, затем &lt;b&gt;Добавить в Dock&lt;/b&gt;. | In the menu bar, choose &lt;b&gt;File&lt;/b&gt;, then &lt;b&gt;Add to Dock&lt;/b&gt;. | In the menu bar, choose &lt;b&gt;File&lt;/b&gt;, then &lt;b&gt;Add to Dock&lt;/b&gt;. | Wähle in der Menüleiste &lt;b&gt;Ablage&lt;/b&gt; und dann &lt;b&gt;Zum Dock hinzufügen&lt;/b&gt;. | Dans la barre des menus, choisis &lt;b&gt;Fichier&lt;/b&gt;, puis &lt;b&gt;Ajouter au Dock&lt;/b&gt;. | En la barra de menús, elige &lt;b&gt;Archivo&lt;/b&gt; y luego &lt;b&gt;Añadir al Dock&lt;/b&gt;. | 在菜单栏中选取&lt;b&gt;文件&lt;/b&gt;，然后选取&lt;b&gt;添加到程序坞&lt;/b&gt;。 |
 | `mac2` | Нажмите &lt;b&gt;Добавить&lt;/b&gt;. | Click &lt;b&gt;Add&lt;/b&gt;. | Click &lt;b&gt;Add&lt;/b&gt;. | Klicke auf &lt;b&gt;Hinzufügen&lt;/b&gt;. | Clique sur &lt;b&gt;Ajouter&lt;/b&gt;. | Haz clic en &lt;b&gt;Añadir&lt;/b&gt;. | 点按&lt;b&gt;添加&lt;/b&gt;。 |
 | `macNote` | Нужна macOS Sonoma 14 или новее. | You need macOS Sonoma 14 or later. | You need macOS Sonoma 14 or later. | Dafür brauchst du macOS Sonoma 14 oder neuer. | Il faut macOS Sonoma 14 ou une version plus récente. | Necesitas macOS Sonoma 14 o posterior. | 需要 macOS Sonoma 14 或更高版本。 |
+| `appName` | Устный счёт | Mental Maths | Mental Math | Kopfrechnen | Calcul mental | Cálculo mental | 心算 |
+| `homeName` | Счёт | Mental Maths | Mental Math | Kopfrechnen | Calcul mental | Cálculo mental | 心算 |
 | `docTitle` | {app} · тренажёр | {app} | {app} | {app} | {app} | {app} | {app} |
-| `splashSub` | Считаем в уме — с объяснением | Maths in your head, explained | Math in your head, explained | Kopfrechnen – mit Erklärung | Calcul mental, avec des explications | Cálculo mental, con explicaciones | 心算，讲清道理 |
+| `splashSub` | Считаем в уме — с объяснением | No pen or paper, with explanations | No pen or paper, with explanations | Ohne Stift und Papier – mit Erklärung | Sans crayon ni papier, avec des explications | Sin lápiz ni papel, con explicaciones | 不用纸笔，讲清道理 |
 | `hist` | История | History | History | Verlauf | Historique | Historial | 历史记录 |
 | `lenCap` | Примеров в карточке | Questions per card | Problems per card | Aufgaben pro Karte | Calculs par carte | Operaciones por tarjeta | 每张卡的题数 |
 | `version` | Версия | Version | Version | Version | Version | Versión | 版本 |

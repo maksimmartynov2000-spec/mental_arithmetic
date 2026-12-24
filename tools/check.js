@@ -418,12 +418,13 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
     };
     const scr = (p) => p.evaluate(() => (document.querySelector('.screen.on') || {}).id);
     const missing = (p) => p.evaluate(() => window.L10N.missing.slice());
-    // видимый текст без названия приложения: в нём не должно быть кириллицы, если интерфейс не русский
+    // видимый текст, подписи для чтения с экрана и заголовок вкладки: кириллицы нет, если интерфейс не русский (название тоже переведено)
     const cyr = (p) => p.evaluate(() => {
       // названия языков на кнопках выбора — на самих языках («Русский»), их не считаем
       const t = [...document.querySelectorAll('.screen.on, .veil.on, #lsheet:not([hidden]), #splash')].map((e) => { const x = e.cloneNode(true); x.querySelectorAll('.lang b').forEach((b) => b.remove()); document.body.appendChild(x); const s = x.innerText; x.remove(); return s; }).join('\n');
       const a = [...document.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label')).join('\n');
-      return ((t + '\n' + a + '\n' + document.title).replace(/Устный счёт/g, '').match(/[А-Яа-яЁё]+/g) || []).slice(0, 5);
+      const m = [...document.querySelectorAll('meta[name="apple-mobile-web-app-title"], meta[name="application-name"]')].map((e) => e.content).join('\n');
+      return ((t + '\n' + a + '\n' + document.title + '\n' + m).match(/[А-Яа-яЁё]+/g) || []).slice(0, 5);
     });
     const hscroll = (p) => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     const play = async (p, len, t = 'mix', wrongEvery = 3) => {
@@ -448,6 +449,9 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
         await shots(p, id + '-' + what);
       };
       await look('home');
+      const NAME = { ru: ['Устный счёт', 'Счёт'], 'en-GB': ['Mental Maths', 'Mental Maths'], 'en-US': ['Mental Math', 'Mental Math'], de: ['Kopfrechnen', 'Kopfrechnen'], fr: ['Calcul mental', 'Calcul mental'], es: ['Cálculo mental', 'Cálculo mental'], zh: ['心算', '心算'] }[id];
+      const nm = await p.evaluate(() => [document.getElementById('appTitle').textContent, document.title, document.querySelector('meta[name="apple-mobile-web-app-title"]').content, document.querySelector('meta[name="application-name"]').content]);
+      if (nm[0] !== NAME[0] || !nm[1].startsWith(NAME[0]) || nm[2] !== NAME[1] || nm[3] !== NAME[1]) bad.push('название: ' + nm.join(' / '));
       await p.tap('#tiles [data-t="mul"]'); await p.waitForTimeout(250);
       const ex = await p.textContent('#expr');
       if (!ex.includes(' ' + SIGN[id][0] + ' ')) bad.push('знак умножения в «' + ex + '»');
@@ -462,10 +466,21 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
       await p.tap('.hrow.open'); await p.waitForTimeout(250); await look('hist-item');
       await p.tap('#toHome'); await p.tap('#clearBtn'); await look('clear'); await p.tap('#mNo');
       await p.tap('#histBack'); await p.tap('#toLang'); await p.waitForTimeout(300); await look('langs');
+      await p.tap('[data-act="install"]'); await p.waitForTimeout(250);
+      const it = await p.evaluate(() => document.querySelector('#lsheet h2').textContent);
+      if (!it.includes(NAME[0])) bad.push('установка: «' + it + '»');
+      await look('install');
       await c.close();
       const sp = await mk({ width: 393, height: 852 }, id, id, {}, '?scene=5');
       await sp.p.waitForTimeout(8300);
       const spx = await sp.p.evaluate(() => [...document.querySelectorAll('#spEx text')].map((t) => t.textContent).join(' '));
+      const st = await sp.p.evaluate(() => [document.getElementById('spTitle').textContent, document.getElementById('spSub').textContent, document.getElementById('splash').getAttribute('aria-label')]);
+      const NAME0 = { ru: 'Устный счёт', 'en-GB': 'Mental Maths', 'en-US': 'Mental Math', de: 'Kopfrechnen', fr: 'Calcul mental', es: 'Cálculo mental', zh: '心算' }[id];
+      if (st[0] !== NAME0 || !st[2].includes(NAME0)) bad.push('заставка: название «' + st[0] + '», «' + st[2] + '»');
+      // подпись под названием его не повторяет: ни одного общего слова (китайский — ни одного общего знака)
+      const words = (x) => (id === 'zh' ? [...x] : x.toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length > 3));
+      const rep2 = words(st[0]).filter((w) => words(st[1]).some((v) => v === w || v.startsWith(w) || w.startsWith(v)));
+      if (rep2.length) bad.push('заставка: подпись повторяет название «' + rep2.join(' ') + '»');
       if (!spx.includes(SIGN[id][1])) bad.push('заставка: нет знака деления ' + SIGN[id][1]);
       const m = await missing(sp.p); if (m.length) bad.push('заставка: нет перевода ' + m.join(', '));
       if (id !== 'ru') { const r = await cyr(sp.p); if (r.length) bad.push('заставка: по-русски «' + r.join(' ') + '»'); }

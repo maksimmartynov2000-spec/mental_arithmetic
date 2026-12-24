@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="2026-12-24·28fef20a">
+<meta name="app-build" content="2026-12-24·11311413">
 <meta name="app-version" content="4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Устный счёт · тренажёр</title>
@@ -170,10 +170,12 @@ window.L10N = (function () {
 
 // ---------- фразы «Устного счёта» ----------
 // Русский — буква в букву как в версии 3. Обращение: ru — «вы», de — du, fr — tu, es — tú, zh — 你.
-// Название приложения {app} не переводится (решит Максим), его подставляет sayIn.
+// Название приложения {app} — на языке интерфейса (appName, решение Максима), его подставляет U(). homeName — подпись под значком
+// на экране «Домой» (apple-mobile-web-app-title); по-русски — «Счёт», как было. Подпись заставки не повторяет название.
 (function (L) {
   'use strict';
   L.add('ru', {
+    appName: 'Устный счёт', homeName: 'Счёт',
     docTitle: '{app} · тренажёр', splashSub: 'Считаем в уме — с объяснением',
     hist: 'История', lenCap: 'Примеров в карточке', version: 'Версия', langBtn: 'Языки',
     quit: 'Выйти', del: 'Стереть', go: 'Дальше',
@@ -190,7 +192,8 @@ window.L10N = (function () {
     signLang: 'Запись примеров', signNote: 'Знаки умножения и деления — как принято в стране'
   });
   L.add('en-GB', {
-    docTitle: '{app}', splashSub: 'Maths in your head, explained',
+    appName: 'Mental Maths', homeName: 'Mental Maths',
+    docTitle: '{app}', splashSub: 'No pen or paper, with explanations',
     hist: 'History', lenCap: 'Questions per card', version: 'Version', langBtn: 'Languages',
     quit: 'Quit', del: 'Delete', go: 'Next',
     tMix: 'Mixed', tAdd: 'Addition', tSub: 'Subtraction', tMul: 'Multiplication', tDiv: 'Division',
@@ -206,7 +209,8 @@ window.L10N = (function () {
     signLang: 'Maths signs', signNote: 'Multiplication and division signs, as used in each country'
   });
   L.add('en-US', {
-    docTitle: '{app}', splashSub: 'Math in your head, explained',
+    appName: 'Mental Math', homeName: 'Mental Math',
+    docTitle: '{app}', splashSub: 'No pen or paper, with explanations',
     hist: 'History', lenCap: 'Problems per card', version: 'Version', langBtn: 'Languages',
     quit: 'Quit', del: 'Delete', go: 'Next',
     tMix: 'Mixed', tAdd: 'Addition', tSub: 'Subtraction', tMul: 'Multiplication', tDiv: 'Division',
@@ -222,7 +226,8 @@ window.L10N = (function () {
     signLang: 'Math signs', signNote: 'Multiplication and division signs, as used in each country'
   });
   L.add('de', {
-    docTitle: '{app}', splashSub: 'Kopfrechnen – mit Erklärung',
+    appName: 'Kopfrechnen', homeName: 'Kopfrechnen',
+    docTitle: '{app}', splashSub: 'Ohne Stift und Papier – mit Erklärung',
     hist: 'Verlauf', lenCap: 'Aufgaben pro Karte', version: 'Version', langBtn: 'Sprachen',
     quit: 'Beenden', del: 'Löschen', go: 'Weiter',
     tMix: 'Gemischt', tAdd: 'Addition', tSub: 'Subtraktion', tMul: 'Multiplikation', tDiv: 'Division',
@@ -238,7 +243,8 @@ window.L10N = (function () {
     signLang: 'Rechenzeichen', signNote: 'Mal- und Geteiltzeichen – wie im jeweiligen Land üblich'
   });
   L.add('fr', {
-    docTitle: '{app}', splashSub: 'Calcul mental, avec des explications',
+    appName: 'Calcul mental', homeName: 'Calcul mental',
+    docTitle: '{app}', splashSub: 'Sans crayon ni papier, avec des explications',
     hist: 'Historique', lenCap: 'Calculs par carte', version: 'Version', langBtn: 'Langues',
     quit: 'Quitter', del: 'Effacer', go: 'Suivant',
     tMix: 'Mélange', tAdd: 'Addition', tSub: 'Soustraction', tMul: 'Multiplication', tDiv: 'Division',
@@ -254,7 +260,8 @@ window.L10N = (function () {
     signLang: 'Signes de calcul', signNote: 'Signes de la multiplication et de la division, comme dans chaque pays'
   });
   L.add('es', {
-    docTitle: '{app}', splashSub: 'Cálculo mental, con explicaciones',
+    appName: 'Cálculo mental', homeName: 'Cálculo mental',
+    docTitle: '{app}', splashSub: 'Sin lápiz ni papel, con explicaciones',
     hist: 'Historial', lenCap: 'Operaciones por tarjeta', version: 'Versión', langBtn: 'Idiomas',
     quit: 'Salir', del: 'Borrar', go: 'Siguiente',
     tMix: 'Mezcladas', tAdd: 'Suma', tSub: 'Resta', tMul: 'Multiplicación', tDiv: 'División',
@@ -270,7 +277,8 @@ window.L10N = (function () {
     signLang: 'Signos de las operaciones', signNote: 'Signos de multiplicar y dividir, como en cada país'
   });
   L.add('zh', {
-    docTitle: '{app}', splashSub: '心算，讲清道理',
+    appName: '心算', homeName: '心算',
+    docTitle: '{app}', splashSub: '不用纸笔，讲清道理',
     hist: '历史记录', lenCap: '每张卡的题数', version: '版本', langBtn: '语言',
     quit: '退出', del: '删除', go: '下一题',
     tMix: '混合', tAdd: '加法', tSub: '减法', tMul: '乘法', tDiv: '除法',
@@ -295,7 +303,7 @@ window.L10N = (function () {
 // после обновления в фоне), ничего не меняется: русский интерфейс, знаки «·» и «:», экранов первого запуска нет.
 // Проверяется здесь, в <head>, до заставки: она сама пишет ustny-schet-splash.
 // Примеры внутри приложения (генераторы, история, рекорды) всегда записаны как в версии 3: «·» и «:». Меняется только показ (opSign).
-window.APP_NAME = 'Устный счёт';
+window.APP_NAME = 'Устный счёт'; // по-русски; на других языках — appName из словаря (appNameUi)
 window.LANG = (function () {
   'use strict';
   var L = window.L10N, K = 'ustny-schet-';
@@ -319,8 +327,10 @@ window.LANG = (function () {
   };
   return S;
 })();
+// название приложения на языке интерфейса
+window.appNameUi = function () { var v = window.L10N.dict[window.LANG.ui] && window.L10N.dict[window.LANG.ui].appName; return typeof v === 'string' ? v : window.APP_NAME; };
 window.U = function (key, p) {
-  var o = { app: window.APP_NAME }; for (var k in p) o[k] = p[k];
+  var o = { app: window.appNameUi() }; for (var k in p) o[k] = p[k];
   return window.L10N.say(window.LANG.ui, window.LANG.task, key, o);
 };
 // знак в записи примера: внутри «·» и «:», на экране — как принято в стране выбранной записи
@@ -752,6 +762,7 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   try{
     el.setAttribute("aria-label", U("splashLoading"));
     document.getElementById("spSub").textContent = U("splashSub");
+    document.getElementById("spTitle").textContent = appNameUi();
     document.getElementById("spTap").textContent = U("splashTap");
   }catch(e){ /* без словаря остаются русские подписи из разметки */ }
   // после фонового обновления человек возвращается туда, где был, — без заставки. ?splash=0 и window.__noSplash — для проверок.
@@ -926,7 +937,7 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   <!-- HOME -->
   <section class="screen on" id="home">
     <div class="head">
-      <h1>Устный счёт</h1>
+      <h1 id="appTitle">Устный счёт</h1>
       <div class="hbtns">
         <button class="linkbtn lbtn" id="toLang" aria-label="Языки" title="Языки"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6s1.2-6.2 3.6-8.6z"/></svg></button>
         <button class="linkbtn" id="toHist">История</button>
@@ -1481,6 +1492,11 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   function drawLang(){
     document.documentElement.lang = L10N.html(LANG.ui);
     document.title = U("docTitle");
+    $("appTitle").textContent = appNameUi();
+    // подпись под значком на экране «Домой»: iPhone и iPad берут её из apple-mobile-web-app-title в момент добавления.
+    // Android, Chrome и Edge берут название из manifest.webmanifest — там оно одно, русское («Счёт»).
+    var hn = U("homeName");
+    [["apple-mobile-web-app-title"], ["application-name"]].forEach(function(m){ var el = document.querySelector('meta[name="'+m[0]+'"]'); if(el) el.setAttribute("content", hn); });
     var lab = function(id, t){ $(id).setAttribute("aria-label", t); };
     $("toHist").textContent = U("hist"); $("lenCap").textContent = U("lenCap"); $("verLbl").textContent = U("version");
     lab("toLang", U("langBtn")); $("toLang").title = U("langBtn");
