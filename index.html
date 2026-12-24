@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="2026-12-24·24ce0b8d">
-<meta name="app-version" content="2">
+<meta name="app-build" content="2026-12-24·9ef4a03d">
+<meta name="app-version" content="3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Устный счёт · тренажёр</title>
 <!--
@@ -75,7 +75,7 @@
     --bg:#f3f1ec;
     --card:#ffffff;
     --ink:#16202c;
-    --muted:#6b7280;
+    --muted:#545b68;
     --line:#e2ded6;
     --accent:#ff5a1f;
     --accent-soft:#fff0e9;
@@ -106,7 +106,7 @@
   .head h1 span{display:block;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:6px}
   .linkbtn{font-size:15px;font-weight:600;color:var(--ink);padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
   .lenbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 14px;margin-bottom:12px}
-  .lenbox .cap{font-size:13px;color:var(--muted);font-weight:600;margin:0 2px 9px}
+  .lenbox .cap{font-size:14px;color:var(--muted);font-weight:600;margin:0 2px 9px}
   .seg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
   .seg button{height:46px;border-radius:12px;background:var(--bg);font-size:18px;font-weight:700;color:var(--muted)}
   .seg button.on{background:var(--ink);color:#fff}
@@ -118,18 +118,18 @@
   .tile.dot .glyph{font-size:52px;line-height:0}
   .tile.mix .glyph{background:var(--accent);font-size:42px;letter-spacing:0}
   .tile b{display:block;font-size:19px;font-weight:700}
-  .tile small{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
-  .rec{text-align:right;font-size:12px;color:var(--muted);line-height:1.35}
+  .tile small{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+  .rec{text-align:right;font-size:14px;color:var(--muted);line-height:1.35}
   .rec strong{display:block;font-size:20px;color:var(--ink);font-weight:700}
-  .rec em{display:block;font-style:normal;font-size:13px;color:var(--muted);font-weight:600}
+  .rec em{display:block;font-style:normal;font-size:14px;color:var(--muted);font-weight:600}
   .rec strong.none{color:#b8b2a7}
-  .foot{margin-top:auto;padding-top:22px;font-size:12.5px;color:var(--muted);text-align:center}
+  .foot{margin-top:auto;padding-top:22px;font-size:14px;color:var(--muted);text-align:center}
 
   /* ---------- Run ---------- */
   .bar{display:flex;align-items:center;gap:12px}
   .x{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;color:var(--muted)}
   .prog{flex:1}
-  .prog .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:500}
+  .prog .lbl{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-bottom:6px;font-weight:500}
   .prog .lbl b{color:var(--ink);font-weight:700}
   .track{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
   .fill{height:100%;width:0;background:var(--ink);transition:width .15s}
@@ -156,12 +156,12 @@
   .stat.wide{grid-column:1 / -1;display:flex;align-items:baseline;justify-content:space-between}
   .stat.wide strong{font-size:30px;margin:0}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-  .stat span{font-size:13px;color:var(--muted);font-weight:500}
+  .stat span{font-size:14px;color:var(--muted);font-weight:500}
   .stat strong{display:block;font-size:42px;font-weight:800;line-height:1.1;margin-top:4px}
   .stat strong small{font-size:22px;color:var(--muted);font-weight:600}
   .badge{margin-top:12px;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:600;background:var(--card);border:1px solid var(--line)}
   .badge.new{background:var(--accent);border-color:var(--accent);color:#fff}
-  .badge .sub{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-top:2px}
+  .badge .sub{display:block;font-weight:500;font-size:14px;color:var(--muted);margin-top:2px}
   .badge.new .sub{color:#ffe1d4}
   .errs{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .errs h3{margin:0;padding:13px 16px;font-size:14px;font-weight:700;border-bottom:1px solid var(--line)}
@@ -174,7 +174,7 @@
   .rtabs button{height:40px;border-radius:10px;font-size:14px;font-weight:700;color:var(--muted)}
   .rtabs button.on{background:var(--ink);color:#fff}
   .erow{grid-template-columns:28px 1fr auto auto}
-  .erow .no{font-size:13px;color:var(--muted);font-weight:600}
+  .erow .no{font-size:14px;color:var(--muted);font-weight:600}
   .erow .ok{color:var(--good)}
   .erow.bad{background:#fdf1f1}
   .erow .tick{min-width:44px;text-align:right;color:var(--good);font-size:18px}
@@ -189,9 +189,9 @@
   .hlist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
   .hrow{display:grid;grid-template-columns:1fr auto auto 10px;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .hrow b{font-size:15px;font-weight:700;display:block}
-  .hrow small{font-size:12.5px;color:var(--muted)}
+  .hrow small{font-size:14px;color:var(--muted)}
   .hrow .t{font-size:18px;font-weight:700;text-align:right}
-  .hrow .t small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+  .hrow .t small{display:block;font-size:14px;font-weight:500;color:var(--muted)}
   .hrow .s{font-size:18px;font-weight:700;min-width:54px;text-align:right}
   .hrow .s.full{color:var(--good)}
   .empty{color:var(--muted);text-align:center;padding:40px 0;font-size:15px}
@@ -204,6 +204,78 @@
   .modal h4{margin:0 0 6px;font-size:19px}
   .modal p{margin:0 0 18px;color:var(--muted);font-size:15px}
   .modal .actions{padding-top:0}
+
+  /* ---------- Версия 3: полировка ----------
+     Узкие экраны, iPad и компьютер, телефон боком, переходы, момент результата, отклик клавиш. */
+  .stat strong,.stat.wide strong,.rtabs button,.hrow b,.hrow small,.hrow .t,.hrow .s,.rec,.rec em,.prog .lbl,.btn,.badge{white-space:nowrap}
+  .stat.wide span{flex:1;min-width:0;margin-right:12px}
+  .prog .lbl{gap:10px}
+  /* плашка рекорда: белый текст на тёмно-оранжевом читается (контраст ≥ 4,5) */
+  .badge.new{background:#c2410c;border-color:#c2410c;font-size:17px;font-weight:700}
+  .badge.new .sub{color:#fff;opacity:.92}
+  /* отклик клавиш: заметнее, но ввод — по-прежнему сразу по касанию */
+  .k{transition:background .06s,transform .06s,box-shadow .06s}
+  .k.down{background:var(--key-press);transform:translateY(2px) scale(.97);box-shadow:none}
+  .k.go.down{background:#000;transform:translateY(2px) scale(.97);box-shadow:none}
+  /* мягкое появление экрана (кроме экрана решения: время карточки идёт с первого кадра) */
+  .screen.enter{animation:scr-in .2s ease-out}
+  @keyframes scr-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  /* момент результата: итог, плашка и разбор появляются по очереди */
+  #result.enter .big>*,#result.enter .badge,#result.enter .errs{animation:res-in .32s cubic-bezier(.2,.7,.3,1) both}
+  #result.enter .big>:nth-child(2){animation-delay:.06s}
+  #result.enter .big>:nth-child(3){animation-delay:.12s}
+  #result.enter .badge{animation-name:res-pop;animation-delay:.2s}
+  #result.enter .errs{animation-delay:.28s}
+  @keyframes res-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes res-pop{from{opacity:0;transform:scale(.94)}60%{opacity:1;transform:scale(1.02)}to{opacity:1;transform:none}}
+
+  /* узкие телефоны (до 380 px): всё в одну строку */
+  @media (max-width:380px){
+    .app{padding:16px 12px 14px}
+    .stat{padding:13px 12px}
+    .stat strong{font-size:clamp(34px,11.5vw,42px)}
+    .stat strong small{font-size:18px}
+    .stat.wide{display:block}
+    .stat.wide strong{margin-top:4px}
+    .rtabs{padding:5px;gap:3px}
+    .rtabs button{font-size:14px;letter-spacing:-.01em;padding:0 4px}
+    .hrow{gap:8px;padding:11px 10px 11px 12px;grid-template-columns:1fr auto auto 8px}
+    .hrow .s{min-width:0}
+    .hrow .chev{margin-left:-2px}
+    .erow{gap:10px;padding:11px 12px}
+  }
+
+  /* iPad и компьютер: колонка шире, пример и клавиатура крупнее и одной группой по центру */
+  @media (min-width:700px) and (min-height:700px){
+    .app{max-width:640px;padding:28px 24px 24px}
+    .head h1{font-size:34px}
+    .tile{padding:18px 20px 18px 18px}
+    .tile b{font-size:22px}
+    #run .stage{flex:0 0 auto;margin-top:auto;padding:48px 0 40px}
+    #run .pad{margin-bottom:auto;gap:14px}
+    .expr{font-size:96px}
+    .ans{height:100px;min-width:190px;font-size:62px;border-radius:20px}
+    .ans .caret{height:58px}
+    .k{height:88px;font-size:36px;border-radius:20px}
+    .k.go{font-size:38px}
+  }
+
+  /* телефон боком: пример слева, клавиатура справа — всё без прокрутки */
+  @media (orientation:landscape) and (max-height:560px){
+    .app{max-width:900px;min-height:100vh;min-height:100dvh;padding:10px 18px}
+    #run.on{display:grid;grid-template-columns:1fr minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px;height:calc(100vh - 20px);height:calc(100dvh - 20px)}
+    #run .bar{grid-column:1;grid-row:1}
+    #run .stage{grid-column:1;grid-row:2;min-height:0;padding:8px 0}
+    #run .pad{grid-column:2;grid-row:1 / 3;align-content:center;gap:8px}
+    #run .expr{font-size:clamp(34px,10vh,56px)}
+    #run .ans{height:clamp(52px,16vh,72px);font-size:clamp(32px,11vh,46px);margin-top:10px}
+    #run .ans .caret{height:60%}
+    #run .k{height:calc((100vh - 20px - 3 * 8px) / 4 - 2px);height:calc((100dvh - 20px - 3 * 8px) / 4 - 2px);max-height:72px;font-size:26px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .screen.enter,#result.enter .big>*,#result.enter .badge,#result.enter .errs,.expr.swap{animation:none}
+  }
 
   /* ---------- Заставка ----------
      Видна сразу, ещё до скрипта. Пример решается на глазах, строка за строкой, «=» в одну колонку.
@@ -682,8 +754,13 @@
 
   /* ---------- screens ---------- */
   var $ = function(id){ return document.getElementById(id); };
+  // Экран появляется мягко (CSS .enter), только если он сменился. Экран решения — сразу: время карточки идёт с первого кадра.
+  var screenId = "home";
   function show(id){
-    ["home","run","result","hist"].forEach(function(s){ $(s).classList.toggle("on", s===id); });
+    var changed = id !== screenId;
+    screenId = id;
+    ["home","run","result","hist"].forEach(function(s){ $(s).classList.toggle("on", s===id); if(s!==id) $(s).classList.remove("enter"); });
+    if(changed && id !== "run"){ var el=$(id); el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); }
     window.scrollTo(0,0);
   }
 
@@ -792,6 +869,7 @@
     b.className = "badge"+(badge.cls?" "+badge.cls:"");
     b.innerHTML = badge.html;
     reviewMode = "all";
+    enterBlock = enterHeld; // результат открыт нажатием Enter — ждём, пока его отпустят
     renderReview(e);
     $("toHome").textContent = fromHist ? "К истории" : "К выбору";
     $("toHome").onclick = fromHist ? renderHist : renderHome;
@@ -826,24 +904,47 @@
       ev.preventDefault();
       if(btn.disabled) return;
       btn.classList.add("down");
-      setTimeout(function(){ btn.classList.remove("down"); }, 90);
+      setTimeout(function(){ btn.classList.remove("down"); }, 120);
       press(btn.getAttribute("data-k"));
+      if(!run) swallowClick(); // карточка закончилась этим касанием — его click не должен нажать кнопку на экране результата
     });
   });
+  // Касание, которым закончили карточку, на экране результата уже ничего не нажимает: его click гасим.
+  // Только click этого же касания: любое новое касание (pointerdown) снимает запрет.
+  var swallow = false;
+  function swallowClick(){ swallow = true; }
+  document.addEventListener("pointerdown", function(){ swallow = false; }, true);
+  document.addEventListener("pointercancel", function(){ swallow = false; }, true);
+  document.addEventListener("click", function(ev){
+    if(!swallow) return;
+    swallow = false; ev.preventDefault(); ev.stopPropagation();
+  }, true);
+
+  // Enter, которым закончили карточку (и его автоповтор при удержании), на результате не срабатывает:
+  // «Ещё раз» — только новым нажатием, после того как Enter отпустили.
+  var enterHeld = false, enterBlock = false;
+  document.addEventListener("keyup", function(ev){ if(ev.key==="Enter"){ enterHeld = false; enterBlock = false; } });
   document.addEventListener("keydown", function(ev){
+    if(ev.key==="Enter" && !run) enterHeld = true;
     if($("veil").classList.contains("on")){
       if(ev.key==="Escape") closeModal();
       return;
     }
+    if(!run && screenId==="result"){
+      if(ev.key==="Enter"){ ev.preventDefault(); if(!ev.repeat && !enterBlock) $("again").onclick(); }
+      else if(ev.key==="Escape"){ ev.preventDefault(); $("toHome").onclick(); }
+      return;
+    }
+    if(!run && screenId==="hist"){ if(ev.key==="Escape"){ ev.preventDefault(); renderHome(); } return; }
     if(!run) return;
     if(/^[0-9]$/.test(ev.key)){ press(ev.key); flash(ev.key); ev.preventDefault(); }
     else if(ev.key==="Backspace"){ press("del"); flash("del"); ev.preventDefault(); }
-    else if(ev.key==="Enter"){ press("go"); ev.preventDefault(); }
+    else if(ev.key==="Enter"){ enterHeld = true; press("go"); ev.preventDefault(); }
     else if(ev.key==="Escape"){ askQuit(); }
   });
   function flash(k){
     var b=document.querySelector('.k[data-k="'+k+'"]'); if(!b) return;
-    b.classList.add("down"); setTimeout(function(){ b.classList.remove("down"); }, 90);
+    b.classList.add("down"); setTimeout(function(){ b.classList.remove("down"); }, 120);
   }
 
   /* ---------- modal ---------- */

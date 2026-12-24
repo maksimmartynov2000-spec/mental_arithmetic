@@ -1,6 +1,6 @@
 // Проверка: вид на ширине 393 (iPhone 15) и 744 (iPad mini), светлая и тёмная тема; список файлов в sw.js;
 // номер версии, старые сохранения, обновление в фоне, стёртая копия, работа без интернета, два приложения на одном адресе.
-// Плюс своё для «Устного счёта»: заставка, appBusy и appScreen настоящего приложения.
+// Плюс своё для «Устного счёта»: заставка, appBusy и appScreen настоящего приложения; полировка версии 3.
 // Запуск: node tools/check.js   (нужен Playwright; скриншоты — в .work/)
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
@@ -9,8 +9,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-// Самые мелкие подписи приложения (рекорд, номер версии) — 12–12,5 px; вид не меняли, поэтому порог 12, а не 15, как в шаблоне.
-const MIN_FONT = 12;
+// Самые мелкие подписи приложения (рекорд, даты, номер версии) — 14 px (версия 3); в шаблоне порог 15.
+const MIN_FONT = 14;
 const WORK = path.join(ROOT, '.work');
 
 // Что лежит в репозитории, но самому приложению не нужно. Всё остальное должно быть в списке FILES в sw.js.
@@ -207,6 +207,182 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
     ok(await p.evaluate(() => document.getElementById('hist').classList.contains('on')), 'appScreen: незнакомый экран пропускается');
     ok(bad.length === 0, 'без ошибок JS ' + bad.join('; '));
     await c.close();
+  }
+
+  console.log('Полировка (версия 3):');
+  put('/v3/', 1);
+  {
+    const errs = [];
+    const mk = async (vp, more = {}) => {
+      const c = await browser.newContext({ viewport: vp, hasTouch: true, isMobile: true, deviceScaleFactor: 1, serviceWorkers: 'block', ...more });
+      const p = await c.newPage();
+      p.on('pageerror', (e) => errs.push(String(e)));
+      await p.goto(origin + '/v3/?splash=0');
+      await p.waitForTimeout(250);
+      return { c, p };
+    };
+    const scr = (p) => p.evaluate(() => (document.querySelector('.screen.on') || {}).id);
+    // карточка на len примеров касаниями; ответ всегда «1» (верность не важна)
+    const playTaps = async (p, len) => {
+      await p.tap(`#seg [data-n="${len}"]`); await p.tap('#tiles [data-t="add"]');
+      for (let i = 0; i < len; i++) { await p.tap('[data-k="1"]'); await p.tap('#go'); }
+      await p.waitForTimeout(400);
+    };
+    const contrast = (p, sel, bgSel) => p.evaluate(([sel, bgSel]) => {
+      const rgb = (c) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+      const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+      const el = document.querySelector(sel), bg = document.querySelector(bgSel || sel);
+      if (!el || !bg) return 0;
+      const a = lum(rgb(getComputedStyle(el).color)), b = lum(rgb(getComputedStyle(bg).backgroundColor));
+      return Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100;
+    }, [sel, bgSel]);
+
+    // E1: касание, которым закончили карточку, не нажимает «Ещё раз» под пальцем
+    for (const [w, h] of [[430, 932], [834, 1194], [1194, 834]]) {
+      const res = [];
+      for (const len of [5, 10, 30]) {
+        const { c, p } = await mk({ width: w, height: h });
+        await playTaps(p, len);
+        const s1 = await scr(p);
+        let s2 = '—';
+        if (s1 === 'result') { await p.tap('#again'); await p.waitForTimeout(200); s2 = await scr(p); }
+        res.push(len + ':' + s1 + (s1 === 'result' ? '→' + s2 : ''));
+        await c.close();
+      }
+      ok(res.every((r) => r.endsWith('result→run')), `${w}×${h}: после последнего «→» виден результат, а новое касание «Ещё раз» работает (${res.join(', ')})`);
+    }
+    {
+      const { c, p } = await mk({ width: 1440, height: 900 }, { hasTouch: false, isMobile: false });
+      await p.click('#seg [data-n="5"]'); await p.click('#tiles [data-t="add"]');
+      for (let i = 0; i < 5; i++) { await p.click('[data-k="1"]'); await p.click('#go'); }
+      await p.waitForTimeout(300);
+      ok(await scr(p) === 'result', 'компьютер, мышь: после последнего «→» виден результат');
+      await c.close();
+    }
+
+    // E1 + п. 6: Enter с клавиатуры, удержание Enter, Enter и Esc на результате
+    {
+      const { c, p } = await mk({ width: 834, height: 1194 });
+      await p.tap('#seg [data-n="5"]'); await p.tap('#tiles [data-t="add"]');
+      for (let i = 0; i < 4; i++) { await p.keyboard.press('1'); await p.keyboard.press('Enter'); }
+      await p.keyboard.press('1'); await p.keyboard.down('Enter');
+      for (let i = 0; i < 6; i++) await p.keyboard.down('Enter'); // автоповтор при удержании
+      await p.waitForTimeout(200);
+      ok(await scr(p) === 'result', 'карточку закончили Enter и держат его — остаётся результат, новая карточка не началась');
+      await p.keyboard.up('Enter');
+      const was = await scr(p);
+      await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+      ok(was === 'result' && await scr(p) === 'run', 'на результате новое нажатие Enter — «Ещё раз»');
+      await p.goto(origin + '/v3/?splash=0'); await p.waitForTimeout(250);
+      await p.tap('#tiles [data-t="add"]');
+      for (let i = 0; i < 5; i++) { await p.keyboard.press('1'); await p.keyboard.press('Enter'); }
+      await p.waitForTimeout(200);
+      const was2 = await scr(p);
+      await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      ok(was2 === 'result' && await scr(p) === 'home', 'на результате Esc — «К выбору»');
+      await p.evaluate(() => { const v = document.getElementById('veil'); if (v.classList.contains('on')) document.getElementById('mYes').click(); });
+      if (await scr(p) !== 'home') { await p.goto(origin + '/v3/?splash=0'); await p.waitForTimeout(250); }
+      await p.tap('#toHist'); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      ok(await scr(p) === 'home', 'в истории Esc — «Назад»');
+      await c.close();
+    }
+
+    // E2: телефон боком — пример и вся клавиатура без прокрутки
+    for (const [w, h] of [[852, 393], [932, 430], [568, 320]]) {
+      const { c, p } = await mk({ width: w, height: h });
+      await p.tap('#tiles [data-t="add"]'); await p.waitForTimeout(250);
+      const r = await p.evaluate(() => {
+        const b = (q) => document.querySelector(q).getBoundingClientRect();
+        const keys = [...document.querySelectorAll('.k')].map((k) => k.getBoundingClientRect());
+        return { vh: innerHeight, vw: innerWidth, doc: document.documentElement.scrollHeight, expr: b('#expr').bottom, ans: b('#ans').bottom, keys: Math.max(...keys.map((k) => k.bottom)), keyH: Math.min(...keys.map((k) => k.height)), right: Math.max(...keys.map((k) => k.right)) };
+      });
+      ok(r.doc <= r.vh + 1 && r.keys <= r.vh && r.ans <= r.vh && r.right <= r.vw && r.keyH >= 44, `${w}×${h} боком: пример, ответ и клавиатура на экране без прокрутки (низ клавиш ${Math.round(r.keys)} ≤ ${r.vh}, клавиша ${Math.round(r.keyH)} px)`);
+      await c.close();
+    }
+
+    // п. 1 и 5: на 320 px подписи и числа в одну строку, весь текст не мельче 14 px, серый темнее
+    {
+      const { c, p } = await mk({ width: 320, height: 568 });
+      const lines = (sels) => p.evaluate((sels) => {
+        const bad = [];
+        for (const q of sels) for (const el of document.querySelectorAll(q)) {
+          if (!el.offsetParent) continue;
+          const r = document.createRange(); r.selectNodeContents(el);
+          const rects = [...r.getClientRects()].filter((x) => x.width > 0).sort((a, b) => a.top - b.top);
+          let n = 0, bottom = -1e9;
+          for (const x of rects) { if (x.top >= bottom - 2) { n++; bottom = x.bottom; } else bottom = Math.max(bottom, x.bottom); }
+          if (n > 1) bad.push(q + ' «' + el.textContent.trim().slice(0, 24) + '»');
+        }
+        return bad;
+      }, sels);
+      const tiny = () => p.evaluate((min) => [...document.querySelectorAll('.screen.on *, .veil.on *')].filter((el) => el.offsetParent && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(el).fontSize) < min).map((el) => el.className || el.tagName), 14);
+      const bad = [], small = [];
+      bad.push(...await lines(['#home .head h1', '.linkbtn', '.lenbox .cap', '.seg button', '.tile b', '.rec strong', '.rec em', '.foot'])); small.push(...await tiny());
+      await p.tap('#seg [data-n="10"]'); await p.tap('#tiles [data-t="mix"]');
+      bad.push(...await lines(['.prog .lbl', '.clock', '#expr'])); small.push(...await tiny());
+      for (let i = 0; i < 10; i++) { await p.tap('[data-k="1"]'); await p.tap('#go'); }
+      await p.waitForTimeout(400);
+      bad.push(...await lines(['.rhead', '.stat span', '.stat strong', '.badge', '.rtabs button', '.erow span', '.btn'])); small.push(...await tiny());
+      await p.tap('#toHome'); await p.tap('#toHist');
+      bad.push(...await lines(['.hrow b', '.hrow small', '.hrow .s', '.danger'])); // в .hrow .t время и среднее — две строки нарочно, каждая в одну small.push(...await tiny());
+      ok(bad.length === 0, '320 px: подписи и числа не переносятся' + (bad.length ? ' — ' + [...new Set(bad)].join('; ') : ''));
+      ok(small.length === 0, 'на всех экранах текст не мельче 14 px' + (small.length ? ' — ' + [...new Set(small)].join(', ') : ''));
+      const cm = await contrast(p, '.hrow small', 'body');
+      ok(cm >= 5.5, `серые подписи темнее: контраст с фоном ${cm} ≥ 5,5`);
+      await c.close();
+    }
+
+    // п. 2: iPad и компьютер — колонка шире, пример и клавиатура одной группой, клавиши крупнее
+    for (const [w, h, more] of [[834, 1194, {}], [1440, 900, { hasTouch: false, isMobile: false }]]) {
+      const { c, p } = await mk({ width: w, height: h }, more);
+      await p.click('#tiles [data-t="add"]'); await p.waitForTimeout(250);
+      const r = await p.evaluate(() => {
+        const b = (q) => document.querySelector(q).getBoundingClientRect();
+        return { vh: innerHeight, app: b('.app').width, gap: b('#pad').top - b('#ans').bottom, key: b('.k').height, expr: parseFloat(getComputedStyle(document.getElementById('expr')).fontSize), padB: b('#pad').bottom };
+      });
+      ok(r.app >= 600 && r.gap <= 0.12 * r.vh && r.key >= 80 && r.expr >= 80 && r.padB <= r.vh, `${w}×${h}: колонка ${Math.round(r.app)} px, между ответом и клавиатурой ${Math.round(r.gap)} px, клавиша ${Math.round(r.key)} px, пример ${r.expr} px`);
+      await c.close();
+    }
+
+    // п. 3, 4, 7: переходы, момент результата, отклик клавиш; время карточки — как раньше
+    {
+      const { c, p } = await mk({ width: 393, height: 852 });
+      await p.tap('#toHist');
+      ok(await p.evaluate(() => document.getElementById('hist').getAnimations().length > 0), 'экран истории появляется мягко');
+      await p.tap('#histBack');
+      await p.tap('#seg [data-n="5"]');
+      ok(await p.evaluate(() => document.getElementById('home').getAnimations().length === 0), 'выбор длины карточки главный экран не «перезапускает»');
+      const t0 = await p.evaluate(() => performance.now());
+      await p.tap('#tiles [data-t="add"]');
+      ok(await p.evaluate(() => document.getElementById('run').getAnimations().length === 0), 'экран решения — без перехода, время идёт с первого кадра');
+      await p.evaluate(() => { const k = document.querySelector('[data-k="1"]'); k.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); window.__ans = document.getElementById('ansText').textContent; });
+      ok(await p.evaluate(() => window.__ans === '1'), 'цифра появляется сразу по касанию');
+      await p.waitForTimeout(100);
+      ok(await p.evaluate(() => document.querySelector('[data-k="1"]').classList.contains('down')), 'нажатая клавиша видна дольше (≥ 100 мс)');
+      await p.waitForTimeout(1300);
+      await p.tap('#go');
+      for (let i = 0; i < 4; i++) { await p.tap('[data-k="1"]'); await p.tap('#go'); }
+      const t1 = await p.evaluate(() => performance.now());
+      const ms = await p.evaluate(() => JSON.parse(localStorage.getItem('ustny-schet-v1')).hist[0].ms);
+      ok(ms <= t1 - t0 + 30 && ms >= t1 - t0 - 400, `время карточки считается как раньше (${ms} мс, касания заняли ${Math.round(t1 - t0)} мс)`);
+      await p.waitForTimeout(50);
+      ok(await p.evaluate(() => document.querySelector('#result .stat').getAnimations().length > 0 && document.querySelector('#resBadge').getAnimations().length > 0), 'результат появляется по очереди: итог, плашка, разбор');
+      const cb = await contrast(p, '#resBadge');
+      ok(cb >= 4.5, `плашка «Новый рекорд!» читается: контраст ${cb} ≥ 4,5`);
+      await c.close();
+    }
+    {
+      const { c, p } = await mk({ width: 393, height: 852 }, { reducedMotion: 'reduce' });
+      await p.tap('#toHist'); await p.waitForTimeout(50);
+      const a1 = await p.evaluate(() => document.getElementById('hist').getAnimations().length);
+      await p.tap('#histBack'); await p.tap('#seg [data-n="5"]'); await p.tap('#tiles [data-t="add"]');
+      for (let i = 0; i < 5; i++) { await p.tap('[data-k="1"]'); await p.tap('#go'); }
+      await p.waitForTimeout(50);
+      const a2 = await p.evaluate(() => document.querySelectorAll('#result *').length && [...document.querySelectorAll('#result, #result *')].reduce((n, el) => n + el.getAnimations().length, 0));
+      ok(a1 === 0 && a2 === 0, '«уменьшение движения» — без переходов и появления результата');
+      await c.close();
+    }
+    ok(errs.length === 0, 'без ошибок JS ' + errs.join('; '));
   }
 
   console.log('Обновление в фоне:');
