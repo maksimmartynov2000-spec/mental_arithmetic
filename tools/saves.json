@@ -108,5 +108,111 @@
       "#tiles [data-t=\"mul\"] .glyph": "×",
       "#tiles [data-t=\"mul\"] .rec strong": "5/5"
     }
+  },
+  {
+    "что": "версия 5: личный код подключён, всё отправлено; рекорд со временем, была очистка",
+    "данные": {
+      "ustny-schet-v1": {
+        "len": 10,
+        "clr": 1766000000000,
+        "rec": {
+          "add:10": {
+            "ok": 10,
+            "ms": 31000,
+            "at": 1766100000000
+          }
+        },
+        "hist": [
+          {
+            "t": "add",
+            "n": 10,
+            "ms": 31000,
+            "ok": 10,
+            "at": 1766100000000,
+            "items": [
+              [
+                23,
+                "+",
+                48,
+                71,
+                71
+              ]
+            ]
+          }
+        ]
+      },
+      "ustny-schet-setup": "done",
+      "ustny-schet-langUi": "ru",
+      "ustny-schet-langTask": "ru",
+      "ustny-schet-name": "Маша",
+      "ustny-schet-cloud": {
+        "code": "MNPQ3456",
+        "acc": 1,
+        "dev": "devsample01",
+        "rev": 1,
+        "text": "UST1.{\"c\":1766000000000,\"r\":{\"add:10\":[10,31000,1766100000000]},\"h\":[[\"add\",10,31000,10,1766100000000,\"23+48\"]]}",
+        "w": 1766100000000,
+        "d": 0,
+        "e": ""
+      }
+    },
+    "видно": {
+      "#seg button.on": "10",
+      "#tiles [data-t=\"add\"] .rec strong": "10/10"
+    }
+  },
+  {
+    "что": "версия 5: личный код подключён, карточка ещё не отправлена (нет связи)",
+    "данные": {
+      "ustny-schet-v1": {
+        "len": 5,
+        "rec": {
+          "mul:5": {
+            "ok": 4,
+            "ms": 15000,
+            "at": 1766200000000
+          }
+        },
+        "hist": [
+          {
+            "t": "mul",
+            "n": 5,
+            "ms": 15000,
+            "ok": 4,
+            "at": 1766200000000,
+            "items": [
+              [
+                12,
+                "·",
+                6,
+                72,
+                71
+              ]
+            ]
+          }
+        ]
+      },
+      "ustny-schet-setup": "done",
+      "ustny-schet-langUi": "de",
+      "ustny-schet-langTask": "de",
+      "ustny-schet-cloud": {
+        "code": "MNPQ3456",
+        "acc": 2,
+        "dev": "devsample02",
+        "d": 1,
+        "e": "net"
+      },
+      "ustny-schet-accs": {
+        "1": {
+          "c": 0,
+          "r": {},
+          "h": []
+        }
+      }
+    },
+    "видно": {
+      "#toHist": "Verlauf",
+      "#tiles [data-t=\"mul\"] .rec strong": "4/5"
+    }
   }
 ]
