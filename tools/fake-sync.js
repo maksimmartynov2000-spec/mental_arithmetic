@@ -5,7 +5,9 @@
 //   POST /v1/accounts  { code, app } → { ok, acc: { 1: { updated } | null, 2, 3 } }
 // Управление из проверки: S.down — «нет связи»; S.drop — сколько ответов на запись потерять (запись при этом сохраняется);
 // S.old — прежний сервер без /v1/accounts; S.log — все запросы.
-const PART = 16000, MAX = 40000;
+// Как настоящий: data — только [A-Za-z0-9._-] (иначе 400 «data»), части по 14 000 знаков, rev — большое случайное число,
+// при расхождении rev — 409 с первой частью записи.
+const PART = 14000, MAX = 40000;   // как у настоящего сервера
 function fakeSync() {
   const S = { codes: new Set(['ABCD2345', 'WXYZ6789', 'MNPQ3456']), off: new Set(['QFFF2222']), rec: new Map(), down: false, drop: 0, old: false, log: [], devices: new Map() };
   const key = (b) => b.code + ':' + (b.acc || 3);
@@ -30,9 +32,11 @@ function fakeSync() {
       if (p >= parts) { send(400, { error: 'part' }); return; }
       send(200, { ok: 1, rev: cur.rev, data: cur.data.slice(p * PART, (p + 1) * PART), part: p, parts }); return;
     }
-    if (typeof b.data !== 'string' || b.data.length > MAX) { send(413, { error: 'size' }); return; }
-    if (b.rev !== cur.rev) { send(409, { error: 'rev', rev: cur.rev, data: cur.data ? cur.data.slice(0, PART) : null }); return; }
-    const next = { rev: cur.rev + 1, data: b.data, updated: Date.now() };
+    if (typeof b.data !== 'string' || !/^[A-Za-z0-9._-]+$/.test(b.data)) { send(400, { ok: 0, error: 'data' }); return; }
+    if (b.data.length > MAX) { send(413, { ok: 0, error: 'size' }); return; }
+    if (b.rev !== cur.rev) { send(409, { ok: 0, error: 'rev', rev: cur.rev, data: cur.data ? cur.data.slice(0, PART) : null, part: 0, parts: cur.data ? Math.ceil(cur.data.length / PART) : 0 }); return; }
+    let rev; do rev = 1 + Math.floor(Math.random() * 2147483646); while (rev === cur.rev);
+    const next = { rev, data: b.data, updated: Date.now() };
     S.rec.set(k, next);
     if (S.drop > 0) { S.drop--; req.socket.destroy(); return; }   // запись дошла, ответ потерялся
     send(200, { ok: 1, rev: next.rev });

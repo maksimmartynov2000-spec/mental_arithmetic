@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="2026-12-25·0a948e46">
+<meta name="app-build" content="2026-12-25·64f634c7">
 <meta name="app-version" content="5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Устный счёт · тренажёр</title>
@@ -313,6 +313,7 @@ window.L10N = (function () {
 (function (L) {
   'use strict';
   L.add('ru', {
+    askAdd: 'Добавить прогресс с этого устройства в аккаунт «{a}» этого кода?', addYes: 'Добавить', addNo: 'Не добавлять', addNoWarn: 'Прогресс с этого устройства в облако не уйдёт: на этом устройстве его заменит прогресс выбранного аккаунта.',
     defName: 'Ученик', stCards: { one: 'карточка', few: 'карточки', many: 'карточек' }, stRight: 'верно', stRecs: { one: 'рекорд', few: 'рекорда', many: 'рекордов' },
     cardsN: { one: '{n} карточка', few: '{n} карточки', many: '{n} карточек' }, accSince: 'обновлено {d}',
     clearXCloud: 'История и рекорды аккаунта «{a}» удалятся на всех устройствах, где введён этот личный код.',
@@ -320,6 +321,7 @@ window.L10N = (function () {
     ceNew: 'В облаке запись из более новой версии приложения. Обновите приложение.', cloudNone: 'Без личного кода: история и рекорды только на этом устройстве.'
   });
   var en = {
+    askAdd: 'Add the progress from this device to the “{a}” account of this code?', addYes: 'Add', addNo: 'Don’t add', addNoWarn: 'The progress from this device won’t go to the cloud: on this device it will be replaced by the progress of the account you choose.',
     defName: 'Student', stCards: { one: 'card', other: 'cards' }, stRight: 'correct', stRecs: { one: 'best score', other: 'best scores' },
     cardsN: { one: '{n} card', other: '{n} cards' }, accSince: 'updated {d}',
     clearXCloud: 'History and best scores of the “{a}” account will be deleted on every device where this personal code is entered.',
@@ -329,6 +331,7 @@ window.L10N = (function () {
   L.add('en-GB', en);
   L.add('en-US', en);
   L.add('de', {
+    askAdd: 'Den Fortschritt von diesem Gerät zum Konto „{a}“ dieses Codes hinzufügen?', addYes: 'Hinzufügen', addNo: 'Nicht hinzufügen', addNoWarn: 'Der Fortschritt von diesem Gerät geht nicht in die Cloud: Auf diesem Gerät wird er durch den Fortschritt des gewählten Kontos ersetzt.',
     defName: 'Schüler', stCards: { one: 'Karte', other: 'Karten' }, stRight: 'richtig', stRecs: { one: 'Rekord', other: 'Rekorde' },
     cardsN: { one: '{n} Karte', other: '{n} Karten' }, accSince: 'aktualisiert {d}',
     clearXCloud: 'Verlauf und Rekorde des Kontos „{a}“ werden auf allen Geräten gelöscht, auf denen dieser persönliche Code eingegeben ist.',
@@ -336,6 +339,7 @@ window.L10N = (function () {
     ceNew: 'In der Cloud liegt ein Eintrag aus einer neueren Version der App. Aktualisiere die App.', cloudNone: 'Ohne persönlichen Code: Verlauf und Rekorde nur auf diesem Gerät.'
   });
   L.add('fr', {
+    askAdd: 'Ajouter la progression de cet appareil au compte « {a} » de ce code ?', addYes: 'Ajouter', addNo: 'Ne pas ajouter', addNoWarn: 'La progression de cet appareil n’ira pas dans le cloud : sur cet appareil, elle sera remplacée par celle du compte choisi.',
     defName: 'Élève', stCards: { one: 'carte', other: 'cartes' }, stRight: 'justes', stRecs: { one: 'record', other: 'records' },
     cardsN: { one: '{n} carte', other: '{n} cartes' }, accSince: 'mis à jour {d}',
     clearXCloud: 'L’historique et les records du compte « {a} » seront effacés sur tous les appareils où ce code personnel est saisi.',
@@ -343,6 +347,7 @@ window.L10N = (function () {
     ceNew: 'Le cloud contient un enregistrement d’une version plus récente de l’appli. Mets l’appli à jour.', cloudNone: 'Sans code personnel : l’historique et les records restent sur cet appareil.'
   });
   L.add('es', {
+    askAdd: '¿Añadir el progreso de este dispositivo a la cuenta «{a}» de este código?', addYes: 'Añadir', addNo: 'No añadir', addNoWarn: 'El progreso de este dispositivo no irá a la nube: en este dispositivo lo sustituirá el progreso de la cuenta que elijas.',
     defName: 'Estudiante', stCards: { one: 'tarjeta', other: 'tarjetas' }, stRight: 'aciertos', stRecs: { one: 'récord', other: 'récords' },
     cardsN: { one: '{n} tarjeta', other: '{n} tarjetas' }, accSince: 'actualizado {d}',
     clearXCloud: 'El historial y los récords de la cuenta «{a}» se borrarán en todos los dispositivos donde se haya introducido este código personal.',
@@ -350,6 +355,7 @@ window.L10N = (function () {
     ceNew: 'En la nube hay un registro de una versión más nueva de la aplicación. Actualiza la aplicación.', cloudNone: 'Sin código personal: el historial y los récords solo están en este dispositivo.'
   });
   L.add('zh', {
+    askAdd: '要把这台设备上的进度添加到这个代码的“{a}”账号吗？', addYes: '添加', addNo: '不添加', addNoWarn: '这台设备上的进度不会上传到云端：在这台设备上，它会被所选账号的进度替换。',
     defName: '学生', stCards: { other: '张卡' }, stRight: '答对', stRecs: { other: '项最好成绩' },
     cardsN: { other: '{n} 张卡' }, accSince: '更新于 {d}',
     clearXCloud: '在所有输入过这个个人代码的设备上，“{a}”账号的历史记录和最好成绩都会被删除。',
@@ -731,6 +737,8 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   .cl::before{content:"";flex:0 0 10px;height:10px;border-radius:50%;margin-top:5px;background:#b8b2a7}
   .cl.ok::before{background:var(--good)} .cl.wait::before{background:#c07a12} .cl.bad::before{background:var(--bad)}
   .cl.bad{color:var(--bad)}
+  .sh-p.ask{color:var(--ink);font-size:17px;margin-top:14px}
+  .sh-p.warn{color:var(--ink);background:#fdf1e6;border:1px solid #efd2b0;border-radius:12px;padding:10px 12px}
   .lg.more p{margin:0 2px 8px;font-size:15px;line-height:1.4;color:var(--muted)}
   .lg.more .btn{margin-bottom:12px}
   .lg.more .mycode{color:var(--ink);font-size:16px}
@@ -1577,7 +1585,7 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
        аккаунты:  POST /v1/accounts { code, app } → { ok, acc: { 1: { updated } | null, 2, 3 } }; прежний сервер — 404
      В облако уходит не «то, что на устройстве», а объединение «запись + устройство» (cloudMerge): повтор, обрыв связи, два устройства
      ничего не стирают и не удваивают. Отправляются только hist и rec (и время очистки); длина карточки, языки и имя — нет.
-     Запись UST1: 'UST1.' + JSON { c: время очистки, r: { 'add:20': [верно, мс, когда] }, h: [[вид, длина, мс, верно, когда, примеры]] },
+     Запись UST1: 'UST1.' + base64url(JSON) без «=» (сервер принимает в data только [A-Za-z0-9._-]); JSON { c: время очистки, r: { 'add:20': [верно, мс, когда] }, h: [[вид, длина, мс, верно, когда, примеры]] },
      примеры — строкой «23+48,37+45~81» (~ — ответ ученика, если он неверный). Одинаковые данные — одинаковый текст.
      Хранилище устройства: ustny-schet-cloud { code, acc, dev, rev, text, w, d, e } — код, аккаунт, номер устройства, последняя известная
      запись сервера, когда писали, «есть неотправленное», ошибка; ustny-schet-accs — история и рекорды других аккаунтов кода (для показа);
@@ -1620,18 +1628,30 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   function okNum(v){ return typeof v === "number" && isFinite(v) && v >= 0; }
   // запись на устройстве → документ облака (только то, что уходит на сервер)
   function docOf(s){ return { c: +s.clr || 0, r: s.rec || {}, h: s.hist || [] }; }
+  // сервер принимает в data только [A-Za-z0-9._-]: JSON (UTF-8) — в base64url без «=»
+  function b64(text){
+    var u = new TextEncoder().encode(text), s = "";
+    for(var i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function unb64(s){
+    if(!/^[A-Za-z0-9_-]*$/.test(s)) throw new Error("not base64url");
+    var b = atob(s.replace(/-/g, "+").replace(/_/g, "/")), u = new Uint8Array(b.length);
+    for(var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return new TextDecoder().decode(u);
+  }
   // документ → текст UST1: порядок полей и записей постоянный
   function docText(d){
     var r = {}; Object.keys(d.r).sort().forEach(function(k){ var x = d.r[k]; r[k] = [x.ok, x.ms, +x.at || 0]; });
     var h = d.h.map(function(e){ return [e.t, e.n || 20, e.ms, e.ok, e.at, itemsText(e.items)]; });
-    return "UST1." + JSON.stringify({ c: d.c || 0, r: r, h: h });
+    return "UST1." + b64(JSON.stringify({ c: d.c || 0, r: r, h: h }));
   }
   // текст сервера → документ; 'new' — запись более новой версии, null — не читается
   function docRead(t){
     if(typeof t !== "string") return null;
     var m = /^UST(\d+)\./.exec(t); if(!m) return null;
     if(+m[1] > 1) return "new";
-    var j; try{ j = JSON.parse(t.slice(5)); }catch(e){ return null; }
+    var j; try{ j = JSON.parse(unb64(t.slice(5))); }catch(e){ return null; }
     if(!j || typeof j !== "object" || !j.r || typeof j.r !== "object" || !Array.isArray(j.h)) return null;
     var d = { c: okNum(j.c) ? j.c : 0, r: {}, h: [] };
     Object.keys(j.r).forEach(function(k){ var x = j.r[k]; if(/^(mix|add|sub|mul|div):\d{1,2}$/.test(k) && Array.isArray(x) && okNum(x[0]) && okNum(x[1])) d.r[k] = { ok:x[0], ms:x[1], at: okNum(x[2]) ? x[2] : 0 }; });
@@ -1881,7 +1901,8 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
         : '<div class="me-name"><h2>'+esc(studentName())+'</h2><button type="button" class="linkbtn sm" data-act="renameopen">'+U("meRename")+'</button></div>';
       var mid = CS
         ? '<h3 class="sh-h3">'+U("accTitle")+'</h3>'+accButtons(d.list, CS.acc)
-        : (d.list ? '<h3 class="sh-h3">'+U("enAccTitle")+'</h3><p class="sh-p">'+U("enAccHint")+'</p>'+accButtons(d.list, 0)
+        : d.ask ? '<p class="sh-p ask">'+U("askAdd", { a: accTitle(ACC_OLD) })+'</p><div class="sh-foot two"><button type="button" class="btn wide main" data-act="addyes">'+U("addYes")+'</button><button type="button" class="btn wide" data-act="addno">'+U("addNo")+'</button></div>'
+        : (d.list ? '<h3 class="sh-h3">'+U("enAccTitle")+'</h3><p class="sh-p">'+U("enAccHint")+'</p>'+(d.warn ? '<p class="sh-p warn">'+U("addNoWarn")+'</p>' : '')+accButtons(d.list, 0)
                   : '<h3 class="sh-h3">'+U("meCode")+'</h3><p class="sh-p">'+U("meWhy")+'</p><div class="me-code">'+codeField(d.code)+'<button type="button" class="btn main" data-act="login">'+U("enLogin")+'</button></div>');
       return top+statsHtml()+mid+msg(s)+cloudLine()+
         '<div class="sh-foot two"><button type="button" class="btn wide" data-act="settings">'+U("settings")+'</button><button type="button" class="btn wide main" data-act="close">'+U("close")+'</button></div>';
@@ -1940,11 +1961,15 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
       if(sheet !== s) return;
       if(r.error){ say(loginErr(r.error, entry), true); return; }
       var own = accForLocal(code);
+      // на устройстве прогресс прежнего, другого кода: сначала спросить — код может быть чужим, прогресс двоих смешался бы
+      if(own && !entry && askFirst(code)){ s.data.ask = { code:code, list:r.list }; s.data.msg = null; refreshSheet(); return; }
       if(r.list === null || own){ connectTo(code, r.list === null ? ACC_OLD : own, true, entry); return; }
       if(entry){ entryPut({ step:"acc", code:raw, list:r.list }); openSheet("acc", true, { code:raw, list:r.list, cc:code }); }
       else { s.data.list = r.list; s.data.cc = code; s.data.msg = null; refreshSheet(); }
     });
   }
+  // спросить, добавлять ли прогресс устройства: он остался от другого кода (тот отключили или ввели «другой код»)
+  function askFirst(code){ var o = lsGet("off", null); return !!o && o.tag !== codeTag(code) && !docEmpty(docOf(store)); }
   function connectTo(code, acc, keepLocal, entry){
     linking = true;
     if(sheet) say("enLoading");
@@ -2020,6 +2045,13 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
     else if(act === "login") login(first);
     else if(act === "nocode"){ linking = false; entryPut({ step:"name" }); openSheet("name", true, {}); }
     else if(act === "named") named();
+    else if(act === "addyes"){ var q = sheet.data.ask; sheet.data.ask = null; connectTo(q.code, ACC_OLD, true, false); }
+    else if(act === "addno"){
+      // «Не добавлять»: с устройства в облако ничего не уходит, на устройстве будет прогресс выбранного аккаунта — об этом сказано
+      var q2 = sheet.data.ask; sheet.data.ask = null;
+      if(q2.list === null) connectTo(q2.code, ACC_OLD, false, false);
+      else { sheet.data.list = q2.list; sheet.data.cc = q2.code; sheet.data.warn = true; refreshSheet(); }
+    }
     else if(act === "renameopen"){ sheet.data.rename = true; refreshSheet(); if($("inName")) $("inName").focus(); }
     else if(act === "rename"){ var v = ($("inName").value || "").trim(); if(v) lsSet("name", v.slice(0, 30)); sheet.data.rename = false; refreshSheet(); }
     else if(act === "other"){ cloudOff(); openSheet("me", false, {}); if($("inCode")) $("inCode").focus(); }

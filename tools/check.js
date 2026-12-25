@@ -729,7 +729,7 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
     const scr = (p) => p.evaluate(() => (document.querySelector('.screen.on') || {}).id);
     const hist = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('ustny-schet-v1') || '{"hist":[]}').hist.map((h) => h.at));
     const recs = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('ustny-schet-v1') || '{"rec":{}}').rec);
-    const server = (code, acc) => { const r = SYNC.get(code, acc); if (!r || !r.data) return null; const j = JSON.parse(r.data.slice(5)); return { rev: r.rev, len: r.data.length, c: j.c, h: j.h.map((e) => e[4]), r: j.r, text: r.data }; };
+    const server = (code, acc) => { const r = SYNC.get(code, acc); if (!r || !r.data) return null; const j = JSON.parse(Buffer.from(r.data.slice(5), 'base64url').toString('utf8')); return { rev: r.rev, len: r.data.length, c: j.c, h: j.h.map((e) => e[4]), r: j.r, text: r.data }; };
     const vis = async (p, st) => { await p.evaluate((s) => { Object.defineProperty(document, 'visibilityState', { get: () => s, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, st); await p.waitForTimeout(700); };
     const settle = async (p, ms = 1500) => { await p.waitForTimeout(ms); };
     const play = async (p, len = 5, t = 'add') => {
@@ -928,13 +928,55 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
       SYNC.old = false; await A.c.close();
     }
 
-    // 9. семь языков: окна входа, «Ученик», «Настройки» — переведены, 320 px, 393, телефон боком, iPad
+    // 9. формат записи: сервер принимает в data только [A-Za-z0-9._-] — UST1 + base64url; сырой JSON (как в 4c424a4) не принимается
+    {
+      fresh();
+      const F = await dev(Object.assign(ruOld({ len: 5, rec: {}, hist: [] }), { 'ustny-schet-cloud': { code: CODE, acc: 2, dev: 'devformat01', d: 0, e: '' } }));
+      await play(F.p, 5); await vis(F.p, 'hidden'); await settle(F.p); await F.c.close();
+      const recs = [...SYNC.rec.values()].filter((r) => r.data);
+      ok(recs.length > 0 && recs.every((r) => /^UST1\.[A-Za-z0-9_-]+$/.test(r.data) && JSON.parse(Buffer.from(r.data.slice(5), 'base64url').toString('utf8')).h), `все записи в облаке — UST1 + base64url и читаются обратно (${recs.length} записей)`);
+      const raw = await fetch(origin + '/v1/sync', { method: 'POST', body: JSON.stringify({ code: CODE, app: 'ust', device: 'devrawjson1', acc: 2, rev: (SYNC.get(CODE, 2) || { rev: 0 }).rev, data: 'UST1.{"c":0,"r":{},"h":[]}' }) });
+      ok(raw.status === 400 && (await raw.json()).error === 'data', 'учебный сервер, как настоящий, не принимает сырой JSON: 400 «data»');
+      ok([...SYNC.rec.values()].every((r) => r.rev === 0 || r.rev > 1000), 'rev — большое случайное число, как у настоящего сервера');
+    }
+
+    // 10. «Ввести другой код»: прогресс устройства добавляется в чужой код только после вопроса
+    for (const yes of [true, false]) {
+      fresh();
+      const A = await dev(ruOld({ len: 5, rec: {}, hist: [] }));
+      await linkMe(A.p, CODE, 1); await play(A.p, 5); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      const B = await dev(Object.assign(ruOld({ len: 5, rec: {}, hist: [] }), { 'ustny-schet-cloud': { code: CODE2, acc: 1, dev: 'devother01', d: 0, e: '' } }));
+      await play(B.p, 5); await vis(B.p, 'hidden'); await settle(B.p); await B.c.close();
+      await A.p.tap('#toMe'); await A.p.tap('[data-act="settings"]'); await A.p.tap('[data-act="other"]'); await A.p.waitForTimeout(200);
+      await A.p.fill('#inCode', CODE2); await A.p.tap('[data-act="login"]'); await A.p.waitForTimeout(900);
+      const q = await A.p.evaluate(() => [document.querySelector('.sh-p.ask') && document.querySelector('.sh-p.ask').textContent, !!document.querySelector('[data-act="addyes"]'), !!document.querySelector('[data-act="addno"]'), localStorage.getItem('ustny-schet-cloud')]);
+      const asked = q[0] === 'Добавить прогресс с этого устройства в аккаунт «Самостоятельно» этого кода?' && q[1] && q[2] && q[3] === null;
+      if (yes) {
+        await A.p.screenshot({ path: path.join(WORK, 'v5-other-ask.png') });
+        await A.p.tap('[data-act="addyes"]'); await settle(A.p);
+        const s3 = server(CODE2, 3);
+        ok(asked && s3 && s3.h.length === 2 && (server(CODE2, 1) || { h: [] }).h.length === 1, '«Ввести другой код» с прогрессом на устройстве — сначала вопрос; «Добавить» — 2 карточки в «Самостоятельно» нового кода, чужое не тронуто');
+      } else {
+        await A.p.tap('[data-act="addno"]'); await A.p.waitForTimeout(300);
+        const w = await A.p.evaluate(() => [document.querySelector('.sh-p.warn') && document.querySelector('.sh-p.warn').textContent, document.querySelectorAll('.accb').length]);
+        await A.p.screenshot({ path: path.join(WORK, 'v5-other-no.png') });
+        const writes = SYNC.log.filter((x) => x.data && x.code === CODE2).length;
+        await A.p.tap('[data-acc="1"]'); await settle(A.p, 2500);
+        const h = await hist(A.p), after = SYNC.log.filter((x) => x.data && x.code === CODE2).length;
+        ok(asked && /заменит прогресс выбранного аккаунта/.test(w[0] || '') && w[1] === 3 && h.length === 1 && after === writes && (server(CODE2, 1) || { h: [] }).h.length === 1 && !server(CODE2, 3), '«Не добавлять» — предупреждение и выбор аккаунта; с устройства в облако ничего не ушло, на устройстве — прогресс выбранного аккаунта (1 карточка)');
+        ok((server(CODE, 1) || { h: [] }).h.length === 2, 'прогресс прежнего кода остался в его облаке');
+      }
+      await A.c.close();
+    }
+
+    // 11. семь языков: окна входа, «Ученик», «Настройки» — переведены, 320 px, 393, телефон боком, iPad
     {
       fresh();
       const LANGS = ['ru', 'en-GB', 'en-US', 'de', 'fr', 'es', 'zh'], bad = [];
       for (const id of LANGS) for (const vp of [{ width: 320, height: 568 }, { width: 393, height: 852 }, { width: 852, height: 393 }, { width: 834, height: 1194 }]) {
         const seed = { 'ustny-schet-setup': 'done', 'ustny-schet-langUi': id, 'ustny-schet-langTask': id, 'ustny-schet-v1': { len: 5, rec: { 'add:5': { ok: 5, ms: 9000, at: 1 } }, hist: [{ t: 'add', n: 5, ms: 9000, ok: 5, at: 1766000000000 }] }, 'ustny-schet-entry': { step: 'code' } };
         const { c, p } = await dev(seed, {}, vp);
+        await p.evaluate(() => localStorage.setItem('ustny-schet-off', JSON.stringify({ tag: 1, acc: 1 })));
         const look = async (what) => {
           const r = await p.evaluate(() => {
             const sh = document.getElementById('lsheet'), t = sh.innerText.replace(/Русский/g, '');
@@ -954,6 +996,7 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
         await p.fill('#inName', 'Anna Maria'); await p.tap('[data-act="named"]'); await p.waitForTimeout(150);
         await p.tap('#toMe'); await p.waitForTimeout(250); await look('me');
         await p.fill('#inCode', CODE); await p.tap('[data-act="login"]'); await p.waitForTimeout(900); await look('me-code');
+        if (await p.$('[data-act="addno"]')) { await look('me-ask'); await p.tap('[data-act="addno"]'); await p.waitForTimeout(200); await look('me-warn'); await p.tap('[data-acc="3"]'); await p.waitForTimeout(900); }
         await p.tap('[data-act="settings"]'); await p.waitForTimeout(200); await look('settings');
         await p.tap('[data-act="off"]'); await p.waitForTimeout(150); await look('settings-off');
         await c.close();

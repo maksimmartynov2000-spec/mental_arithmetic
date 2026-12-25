@@ -150,7 +150,7 @@
         "acc": 1,
         "dev": "devsample01",
         "rev": 1,
-        "text": "UST1.{\"c\":1766000000000,\"r\":{\"add:10\":[10,31000,1766100000000]},\"h\":[[\"add\",10,31000,10,1766100000000,\"23+48\"]]}",
+        "text": "UST1.eyJjIjoxNzY2MDAwMDAwMDAwLCJyIjp7ImFkZDoxMCI6WzEwLDMxMDAwLDE3NjYxMDAwMDAwMDBdfSwiaCI6W1siYWRkIiwxMCwzMTAwMCwxMCwxNzY2MTAwMDAwMDAwLCIyMys0OCJdXX0",
         "w": 1766100000000,
         "d": 0,
         "e": ""
