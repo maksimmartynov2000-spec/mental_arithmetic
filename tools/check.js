@@ -969,7 +969,63 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
       await A.c.close();
     }
 
-    // 11. семь языков: окна входа, «Ученик», «Настройки» — переведены, 320 px, 393, телефон боком, iPad
+    // 11. очистка действует только на тот код и аккаунт, под которым её сделали
+    {
+      const seedCs = (code, acc, d) => Object.assign(ruOld({ len: 5, rec: {}, hist: [] }), { 'ustny-schet-cloud': { code, acc, dev: d, d: 0, e: '' } });
+      const clearHist = async (p) => { await p.tap('#toHist'); await p.tap('#clearBtn'); await p.tap('#mYes'); await p.waitForTimeout(200); await p.tap('#histBack'); };
+      const n = (code, acc) => (server(code, acc) || { h: [] }).h.length;
+      // а) отключили код → очистили → ввели тот же код: в облаке и на втором устройстве всё на месте
+      fresh();
+      let A = await dev(ruOld({ len: 5, rec: {}, hist: [] }));
+      await linkMe(A.p, CODE, 1); for (let i = 0; i < 3; i++) await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      let B = await dev(seedCs(CODE, 1, 'devclrbbb1')); await settle(B.p);
+      await A.p.tap('#toMe'); await A.p.tap('[data-act="settings"]'); await A.p.tap('[data-act="off"]'); await A.p.tap('[data-act="offyes"]'); await A.p.tap('[data-act="me"]'); await A.p.tap('[data-act="close"]');
+      await clearHist(A.p);
+      const noMark = await A.p.evaluate(() => { const s = JSON.parse(localStorage.getItem('ustny-schet-v1')); return !s.clr && s.hist.length === 0; });
+      await linkMe(A.p, CODE, 1); await settle(A.p);
+      await B.p.goto(origin + '/v5/?splash=0'); await settle(B.p);
+      ok(noMark && n(CODE, 1) === 3 && (await hist(A.p)).length === 3 && (await hist(B.p)).length === 3, `отключили код → очистили → ввели тот же: в облаке ${n(CODE, 1)} из 3, на устройстве ${(await hist(A.p)).length}, на втором ${(await hist(B.p)).length}`);
+      await A.c.close(); await B.c.close();
+      // б) iPad без кода: очистили, решили карточку, ввели код впервые — история с iPhone цела
+      fresh();
+      B = await dev(seedCs(CODE, 3, 'deviphone1')); for (let i = 0; i < 3; i++) await play(B.p, 5); await vis(B.p, 'hidden'); await settle(B.p); await B.c.close();
+      A = await dev(ruOld({ len: 5, rec: { 'add:5': { ok: 5, ms: 9000 } }, hist: [{ t: 'add', n: 5, ms: 9000, ok: 5, at: Date.now() - 864e5 }, { t: 'add', n: 5, ms: 9500, ok: 4, at: Date.now() - 2 * 864e5 }] }), {}, { width: 834, height: 1194 });
+      await clearHist(A.p); await play(A.p, 5); await linkMe(A.p, CODE, 3); await settle(A.p);
+      ok(n(CODE, 3) === 4 && (await hist(A.p)).length === 4, `iPad без кода: очистили, решили карточку, ввели код впервые — в облаке ${n(CODE, 3)} из 4`);
+      await A.c.close();
+      // в) очистили под кодом 1 → «Ввести другой код» → «Добавить»: у кода 2 ничего не стёрлось
+      fresh();
+      B = await dev(seedCs(CODE2, 3, 'devcode2b1')); for (let i = 0; i < 3; i++) await play(B.p, 5); await vis(B.p, 'hidden'); await settle(B.p); await B.c.close();
+      A = await dev(seedCs(CODE, 1, 'devcode1a1')); await play(A.p, 5); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      await clearHist(A.p); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      const c1 = n(CODE, 1);
+      await A.p.tap('#toMe'); await A.p.tap('[data-act="settings"]'); await A.p.tap('[data-act="other"]'); await A.p.fill('#inCode', CODE2); await A.p.tap('[data-act="login"]'); await A.p.waitForTimeout(900);
+      await A.p.tap('[data-act="addyes"]'); await settle(A.p);
+      ok(c1 === 1 && n(CODE2, 3) === 4, `очистили под кодом 1 → другой код → «Добавить»: у кода 1 — ${c1} (очистка сработала), у кода 2 — ${n(CODE2, 3)} из 4`);
+      await A.c.close();
+      // г) очистка под кодом без связи: связь вернулась — стёрлось на всех устройствах этого аккаунта, новое осталось
+      fresh();
+      A = await dev(seedCs(CODE, 1, 'devoffclra')); await play(A.p, 5); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      B = await dev(seedCs(CODE, 1, 'devoffclrb')); await settle(B.p); const b0 = (await hist(B.p)).length;
+      SYNC.down = true; await clearHist(A.p); await play(A.p, 5, 'mul'); await vis(A.p, 'hidden'); await settle(A.p, 800); await vis(A.p, 'visible');
+      const still = n(CODE, 1);
+      SYNC.down = false; await A.p.evaluate(() => window.dispatchEvent(new Event('online'))); await settle(A.p, 2500);
+      await B.p.goto(origin + '/v5/?splash=0'); await settle(B.p);
+      ok(b0 === 2 && still === 2 && n(CODE, 1) === 1 && (await hist(B.p)).length === 1, `очистка под кодом без связи: пока нет связи, в облаке ${still}; связь вернулась — в облаке ${n(CODE, 1)} (новая карточка), на втором устройстве ${(await hist(B.p)).length}`);
+      await A.c.close(); await B.c.close();
+      // д) аккаунты одного кода: очистка «На уроке» не трогает «Домашку» и «Самостоятельно»
+      fresh();
+      A = await dev(seedCs(CODE, 1, 'devaccclr1')); await play(A.p, 5); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      const sw = async (acc) => { await A.p.tap('#toMe'); await A.p.waitForTimeout(300); await A.p.tap('[data-acc="' + acc + '"]'); await A.p.waitForTimeout(1500); await A.p.tap('[data-act="close"]'); };
+      await sw(2); await play(A.p, 5); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      await sw(3); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      await sw(1); await clearHist(A.p); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      await sw(2); const h2 = (await hist(A.p)).length;
+      ok(n(CODE, 1) === 0 && n(CODE, 2) === 2 && n(CODE, 3) === 1 && h2 === 2, `очистка «На уроке» (${n(CODE, 1)}) не тронула «Домашку» (${n(CODE, 2)} из 2, на устройстве ${h2}) и «Самостоятельно» (${n(CODE, 3)} из 1)`);
+      await A.c.close();
+    }
+
+    // 12. семь языков: окна входа, «Ученик», «Настройки» — переведены, 320 px, 393, телефон боком, iPad
     {
       fresh();
       const LANGS = ['ru', 'en-GB', 'en-US', 'de', 'fr', 'es', 'zh'], bad = [];
@@ -998,10 +1054,14 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
         await p.fill('#inCode', CODE); await p.tap('[data-act="login"]'); await p.waitForTimeout(900); await look('me-code');
         if (await p.$('[data-act="addno"]')) { await look('me-ask'); await p.tap('[data-act="addno"]'); await p.waitForTimeout(200); await look('me-warn'); await p.tap('[data-acc="3"]'); await p.waitForTimeout(900); }
         await p.tap('[data-act="settings"]'); await p.waitForTimeout(200); await look('settings');
+        const codeLines = await p.evaluate(() => [...document.querySelectorAll('#lsheet .nw')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; }));
+        if (!codeLines.length || codeLines.some((k) => k > 1)) bad.push(`${id} ${vp.width} settings: личный код переносится`);
         await p.tap('[data-act="off"]'); await p.waitForTimeout(150); await look('settings-off');
+        const offLines = await p.evaluate(() => [...document.querySelectorAll('#lsheet .nw')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; }));
+        if (offLines.some((k) => k > 1)) bad.push(`${id} ${vp.width} settings-off: личный код переносится`);
         await c.close();
       }
-      ok(bad.length === 0, 'семь языков × 320 / 393 / боком / iPad: окна входа, «Ученик», «Настройки» переведены, помещаются, текст не мельче 14 px' + (bad.length ? ' — ' + bad.slice(0, 6).join('; ') : ''));
+      ok(bad.length === 0, 'семь языков × 320 / 393 / боком / iPad: окна входа, «Ученик», «Настройки» переведены, помещаются, текст не мельче 14 px, личный код не переносится' + (bad.length ? ' — ' + bad.slice(0, 6).join('; ') : ''));
     }
     ok(errs.length === 0, 'без ошибок JS ' + errs.join('; '));
   }

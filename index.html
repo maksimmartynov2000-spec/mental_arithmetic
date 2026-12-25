@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="2026-12-25·64f634c7">
+<meta name="app-build" content="2026-12-25·11c3c8e5">
 <meta name="app-version" content="5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Устный счёт · тренажёр</title>
@@ -737,6 +737,7 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   .cl::before{content:"";flex:0 0 10px;height:10px;border-radius:50%;margin-top:5px;background:#b8b2a7}
   .cl.ok::before{background:var(--good)} .cl.wait::before{background:#c07a12} .cl.bad::before{background:var(--bad)}
   .cl.bad{color:var(--bad)}
+  .nw{white-space:nowrap}
   .sh-p.ask{color:var(--ink);font-size:17px;margin-top:14px}
   .sh-p.warn{color:var(--ink);background:#fdf1e6;border:1px solid #efd2b0;border-radius:12px;padding:10px 12px}
   .lg.more p{margin:0 2px 8px;font-size:15px;line-height:1.4;color:var(--muted)}
@@ -1503,7 +1504,9 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   $("clearBtn").addEventListener("click", function(){
     // с личным кодом очистка действует на весь аккаунт, на всех устройствах — так и сказано в окне
     modal(U("clearT"), CS ? U("clearXCloud", { a: accTitle(CS.acc) }) : U("clearX"), U("cancel"), U("clear"), function(){
-      store={hist:[], rec:{}, len:store.len, clr:Date.now()}; save(); renderHist();
+      // Отметка очистки (clr) — только под кодом и только для этого кода и аккаунта (clrOf): без кода очистка лишь опустошает
+      // устройство и при входе ничего в облаке не стирает.
+      store={hist:[], rec:{}, len:store.len}; if(CS){ store.clr = Date.now(); store.clrOf = clrMark(CS.code, CS.acc); } save(); renderHist();
       if(CS){ cloudTouch(); cloudSync({ now:1 }); }
     });
   });
@@ -1627,7 +1630,9 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   var TYPES_OK = { mix:1, add:1, sub:1, mul:1, div:1 };
   function okNum(v){ return typeof v === "number" && isFinite(v) && v >= 0; }
   // запись на устройстве → документ облака (только то, что уходит на сервер)
-  function docOf(s){ return { c: +s.clr || 0, r: s.rec || {}, h: s.hist || [] }; }
+  // отметка очистки идёт в облако, только если её сделали под этим же кодом и аккаунтом
+  function clrMark(code, acc){ return codeTag(code) + ":" + acc; }
+  function docOf(s){ return { c: CS && s.clrOf === clrMark(CS.code, CS.acc) ? +s.clr || 0 : 0, r: s.rec || {}, h: s.hist || [] }; }
   // сервер принимает в data только [A-Za-z0-9._-]: JSON (UTF-8) — в base64url без «=»
   function b64(text){
     var u = new TextEncoder().encode(text), s = "";
@@ -1736,7 +1741,7 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   function applyDoc(d){
     var now = docOf(store);
     if(docText(now) === docText(d)) return false;
-    store.hist = d.h; store.rec = d.r; store.clr = d.c; save();
+    store.hist = d.h; store.rec = d.r; store.clr = d.c; store.clrOf = d.c && CS ? clrMark(CS.code, CS.acc) : undefined; save();
     if(!run){ if(screenId === "home") renderHome(); else if(screenId === "hist") renderHist(); }
     return true;
   }
@@ -1812,7 +1817,9 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
     cloudReset();
     var dev = (CS && CS.code === code && CS.dev) || lsGet("dev", null);
     if(typeof dev !== "string" || !/^[a-z0-9]{8,32}$/.test(dev)){ dev = newDevice(); lsSet("dev", dev); }
-    if(!keepLocal){ var d = ACC_CACHE[acc] || EMPTY(); store.hist = d.h; store.rec = d.r; store.clr = d.c; save(); }
+    if(!keepLocal){ var d = ACC_CACHE[acc] || EMPTY(); store.hist = d.h; store.rec = d.r; store.clr = d.c; store.clrOf = d.c ? clrMark(code, acc) : undefined; save(); }
+    // прогресс устройства идёт в этот аккаунт, а отметка очистки от другого кода или аккаунта (или без кода) — нет
+    else if(store.clr && store.clrOf !== clrMark(code, acc)){ delete store.clr; delete store.clrOf; save(); }
     CS = { code:code, acc:acc, dev:dev, d:1, e:"", w:0 }; lsSet("cloud", CS); lsDel("off");
     return cloudSync({ read:1, now:1 });
   }
@@ -1846,7 +1853,8 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
       else if(Date.now() - cloudSeen > 5000) cloudSync({ read:1 });
     });
     window.addEventListener("pagehide", function(){ if(CS && CS.d) cloudSync({ now:1, leave:1 }); });
-    window.addEventListener("online", function(){ if(CS && (CS.d || CS.e)){ cloudBack = 0; cloudSync({ read:1 }); } });
+    // связь вернулась — накопленное (в том числе очистка без связи) уходит сразу, не дожидаясь минуты
+    window.addEventListener("online", function(){ if(CS && (CS.d || CS.e)){ cloudBack = 0; cloudSync({ read:1, now:1 }); } });
   }
 
   // Окна (#lsheet): 'lang' — первый запуск, языки; 'install' — установка; 'code', 'acc', 'name' — вход по шагам (первый запуск);
@@ -1910,8 +1918,8 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
     // «Настройки»: языки, установка, «Дополнительно» — личный код
     var more = '<div class="lg more"><h3>'+U("setMore")+'</h3>';
     if(!CS) more += '<p>'+U("setCodeNone")+'</p>';
-    else if(d.off) more += '<p>'+U("setOffAgain", { mine:showCode(CS.code) })+'</p><div class="sh-foot two"><button type="button" class="btn wide danger" data-act="offyes">'+U("setOff")+'</button><button type="button" class="btn wide" data-act="offno">'+U("setOffNo")+'</button></div>';
-    else more += '<p class="mycode">'+U("myCode")+' <b>'+showCode(CS.code)+'</b> · '+accTitle(CS.acc)+'</p><p>'+U("setCodeWhat")+'</p>'+
+    else if(d.off) more += '<p>'+U("setOffAgain", { mine:'<span class="nw">'+showCode(CS.code)+'</span>' })+'</p><div class="sh-foot two"><button type="button" class="btn wide danger" data-act="offyes">'+U("setOff")+'</button><button type="button" class="btn wide" data-act="offno">'+U("setOffNo")+'</button></div>';
+    else more += '<p class="mycode">'+U("myCode")+' <b class="nw">'+showCode(CS.code)+'</b> · '+accTitle(CS.acc)+'</p><p>'+U("setCodeWhat")+'</p>'+
       '<p>'+U("setOtherWhat")+'</p><button type="button" class="btn wide" data-act="other">'+U("setOther")+'</button>'+
       '<p>'+U("setOffWhat")+'</p><button type="button" class="btn wide" data-act="off">'+U("setOff")+'</button>';
     more += msg(s)+'</div>';
