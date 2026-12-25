@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-build" content="2026-12-24·11311413">
-<meta name="app-version" content="4">
+<meta name="app-build" content="2026-12-25·11c3c8e5">
+<meta name="app-version" content="5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Устный счёт · тренажёр</title>
 <!--
@@ -168,6 +168,19 @@ window.L10N = (function () {
   L.add("zh", {"splashLoading":"{app} 正在加载","splashTap":"轻触屏幕开始","pickLang":"选择语言","uiLang":"界面语言","uiNote":"按钮、提示和讲解","close":"完成","back":"返回","later":"以后再说","goOn":"下一步","install":"安装","installRow":"添加到屏幕","installed":"已安装","instTitle":"把 {app} 添加到屏幕","instWhy":"以后点一下就能打开，没有网络也能用。","instInApp":"这个页面是在另一个应用里打开的，在这里无法安装。","inApp1":"打开 [dots] 菜单，选择“在浏览器中打开”或“在 Safari 中打开”。不同应用的名称可能不一样。","inApp2":"也可以复制链接，粘贴到浏览器里打开。","copyLink":"复制链接","linkCopied":"已复制","inApp3":"接下来按照应用的提示操作就可以了。","openSafari":"请用 Safari 浏览器打开这个页面。","openChrome":"请用 Chrome 打开这个页面。","openChromeEdge":"请用 Chrome 或 Edge 打开这个页面。","ios1":"轻点 [dots]，然后轻点<b>共享</b> [share]。如果已经看到 [share]，直接轻点它。","ios2":"向下滚动列表，轻点<b>添加到主屏幕</b> [plus]。","ios3":"打开<b>作为网页 App 打开</b>，然后轻点<b>添加</b>。","ipad1":"轻点屏幕顶部的 [share]，然后轻点<b>查看更多</b>。","ipad2":"轻点<b>添加到主屏幕</b> [plus]。","and1":"点按地址栏右侧的 [dotsv]。","and2":"点按<b>安装并创建快捷方式</b>，然后点按<b>安装</b>。","and3":"按照屏幕上的说明操作。","chr1":"点击右上角的 [dotsv]。","chr2":"选择<b>投放、保存和分享</b>，然后选择<b>将网页安装为应用…</b>","edg1":"点击顶部角落的 [dots] <b>设置和更多</b>。","edg2":"依次选择<b>更多工具</b>、<b>应用程序</b>、<b>将此站点安装为应用</b>。","mac1":"在菜单栏中选取<b>文件</b>，然后选取<b>添加到程序坞</b>。","mac2":"点按<b>添加</b>。","macNote":"需要 macOS Sonoma 14 或更高版本。"});
 })(window.L10N);
 
+// ---------- общие фразы: аккаунты, вход, «Ученик», «Настройки» ----------
+// Из fraction (src/js/04-words-accounts.js и 04-words-shared.js, main 9cec2bd) без правок — только те, что нужны этому приложению.
+(function (L) {
+  'use strict';
+  L.add("ru", {"acc1":"На уроке","acc2":"Домашка","acc3":"Самостоятельно","accTitle":"Аккаунт","accEmpty":"Пока пусто","accToday":"сегодня","accWait":"Подождите…","accErrNet":"Нет связи с облаком. Ничего не изменилось — попробуйте, когда будет интернет.","accErrBusy":"Облако сейчас не отвечает. Ничего не изменилось — попробуйте позже.","accErrUnsaved":"Прогресс «{a}» ещё не сохранён в облаке, поэтому аккаунт не сменился. Попробуйте ещё раз, когда будет интернет.","enCodeTitle":"Введите личный код","enCodeHint":"Его даёт репетитор: 8 букв и цифр.","enLogin":"Войти","enNoCode":"У меня нет кода","enEmpty":"Введите код или нажмите «У меня нет кода».","enNet":"Нет связи с сервером. Попробуйте ещё раз или начните без кода: его можно ввести позже.","enBusy":"Сервер сейчас не отвечает. Попробуйте ещё раз или начните без кода: его можно ввести позже.","enAccTitle":"Выберите аккаунт","enAccHint":"Код принят. У каждого аккаунта свой прогресс.","enNameCloud":"Имя останется на этом устройстве.","enLocal":"Прогресс — только на этом устройстве. Личный код можно ввести позже в окне «Ученик».","enLoading":"Загружаю прогресс…","enLater":"Прогресс из облака пока не загрузился. Он появится сам, когда будет связь.","meRename":"изменить","meEmpty":"пока пусто","meUnknown":"нет связи","meSaving":"Сохраняю в облаке…","meLater":"Сохранится, когда будет интернет","meCode":"Личный код","meWhy":"С ним прогресс сохраняется и виден на всех ваших устройствах.","setMore":"Дополнительно","setCodeNone":"Личный код не введён: прогресс хранится только на этом устройстве.","setCodeWhat":"Введите этот код на другом устройстве — там появится тот же прогресс.","setOtherWhat":"Репетитор дал новый код? Введите его здесь.","setOther":"Ввести другой код","setOffWhat":"Без кода прогресс всех аккаунтов останется на этом устройстве и в облаке, но новые ответы в облако уходить не будут.","setOff":"Отключить код","setOffAgain":"Подключиться снова можно тем же кодом: <b>{mine}</b>. Запишите его, если он нигде не сохранён.","setOffNo":"Не отключать","setOffDone":"Код отключён. Прогресс остался на устройстве.","whoName":"Как вас зовут?","name":"Имя","start":"Начать","typeName":"Напишите имя","settings":"Настройки","savedCloud":"Сохранено в облаке","ceNet":"Нет связи с облаком. Прогресс сохранён на устройстве и отправится сам.","ceCode":"Такого личного кода нет. Проверьте код или спросите новый у репетитора.","ceOff":"Этот личный код отключён. Спросите у репетитора.","ceDevices":"К этому коду подключено слишком много устройств. Напишите репетитору.","ceOften":"Слишком много попыток подряд. Подождите минуту.","ceBusy":"Облако сейчас не отвечает. Прогресс сохранён на устройстве и отправится сам.","clBad":"В личном коде 8 букв и цифр, например ABCD-2345. Букв O, I, L и цифр 0, 1 в нём не бывает.","clNet":"Нет связи с облаком. Код не сохранён — попробуйте, когда будет интернет.","clBusy":"Облако сейчас не отвечает. Попробуйте позже.","checking":"Проверяю…","myCode":"Личный код:","meBtn":"Ученик и прогресс","save":"Сохранить"});
+  L.add("en-GB", {"acc1":"Lessons","acc2":"Homework","acc3":"Self-study","accTitle":"Account","accEmpty":"Nothing here yet","accToday":"today","accWait":"Please wait…","accErrNet":"No connection to the cloud. Nothing has changed. Try again when you’re online.","accErrBusy":"The cloud isn’t responding right now. Nothing has changed. Try again later.","accErrUnsaved":"The “{a}” progress isn’t saved in the cloud yet, so the account hasn’t changed. Try again when you’re online.","enCodeTitle":"Enter your personal code","enCodeHint":"Your tutor will give it to you: 8 letters and digits.","enLogin":"Sign in","enNoCode":"I don’t have a code","enEmpty":"Enter the code or tap “I don’t have a code”.","enNet":"No connection to the server. Try again or start without a code: you can enter it later.","enBusy":"The server isn’t responding right now. Try again or start without a code: you can enter it later.","enAccTitle":"Choose an account","enAccHint":"Code accepted. Each account has its own progress.","enNameCloud":"Your name stays on this device.","enLocal":"Your progress is saved on this device only. You can enter a personal code later: tap the person icon at the top.","enLoading":"Loading your progress…","enLater":"Your progress hasn’t loaded from the cloud yet. It will appear when you’re online.","meRename":"change","meEmpty":"nothing yet","meUnknown":"offline","meSaving":"Saving to the cloud…","meLater":"Will be saved when you’re online","meCode":"Personal code","meWhy":"It saves your progress and shows it on all your devices.","setMore":"More","setCodeNone":"No personal code: your progress is saved on this device only.","setCodeWhat":"Enter this code on another device to see the same progress there.","setOtherWhat":"Has your tutor given you a new code? Enter it here.","setOther":"Enter a different code","setOffWhat":"Without the code, the progress of all accounts stays on this device and in the cloud, but new answers won’t go to the cloud.","setOff":"Disconnect the code","setOffAgain":"You can connect again with the same code: <b>{mine}</b>. Write it down if you haven’t saved it anywhere.","setOffNo":"Keep it connected","setOffDone":"Code disconnected. Your progress is still on this device.","whoName":"What’s your name?","name":"Name","start":"Start","typeName":"Type your name","settings":"Settings","savedCloud":"Saved in the cloud","ceNet":"No connection to the cloud. Your progress is saved on the device and will be sent automatically.","ceCode":"There is no such personal code. Check the code or ask your tutor for a new one.","ceOff":"This personal code is switched off. Ask your tutor.","ceDevices":"Too many devices are connected to this code. Message your tutor.","ceOften":"Too many tries in a row. Wait a minute.","ceBusy":"The cloud isn’t responding right now. Your progress is saved on the device and will be sent automatically.","clBad":"A personal code has 8 letters and digits, for example ABCD-2345. It never contains the letters O, I, L or the digits 0, 1.","clNet":"No connection to the cloud. The code wasn’t saved. Try again when you’re online.","clBusy":"The cloud isn’t responding right now. Try again later.","checking":"Checking…","myCode":"Personal code:","meBtn":"Student and progress","save":"Save"});
+  L.add("en-US", {"acc1":"Lessons","acc2":"Homework","acc3":"Self-study","accTitle":"Account","accEmpty":"Nothing here yet","accToday":"today","accWait":"Please wait…","accErrNet":"No connection to the cloud. Nothing has changed. Try again when you’re online.","accErrBusy":"The cloud isn’t responding right now. Nothing has changed. Try again later.","accErrUnsaved":"The “{a}” progress isn’t saved in the cloud yet, so the account hasn’t changed. Try again when you’re online.","enCodeTitle":"Enter your personal code","enCodeHint":"Your tutor will give it to you: 8 letters and digits.","enLogin":"Sign in","enNoCode":"I don’t have a code","enEmpty":"Enter the code or tap “I don’t have a code”.","enNet":"No connection to the server. Try again or start without a code: you can enter it later.","enBusy":"The server isn’t responding right now. Try again or start without a code: you can enter it later.","enAccTitle":"Choose an account","enAccHint":"Code accepted. Each account has its own progress.","enNameCloud":"Your name stays on this device.","enLocal":"Your progress is saved on this device only. You can enter a personal code later: tap the person icon at the top.","enLoading":"Loading your progress…","enLater":"Your progress hasn’t loaded from the cloud yet. It will appear when you’re online.","meRename":"change","meEmpty":"nothing yet","meUnknown":"offline","meSaving":"Saving to the cloud…","meLater":"Will be saved when you’re online","meCode":"Personal code","meWhy":"It saves your progress and shows it on all your devices.","setMore":"More","setCodeNone":"No personal code: your progress is saved on this device only.","setCodeWhat":"Enter this code on another device to see the same progress there.","setOtherWhat":"Has your tutor given you a new code? Enter it here.","setOther":"Enter a different code","setOffWhat":"Without the code, the progress of all accounts stays on this device and in the cloud, but new answers won’t go to the cloud.","setOff":"Disconnect the code","setOffAgain":"You can connect again with the same code: <b>{mine}</b>. Write it down if you haven’t saved it anywhere.","setOffNo":"Keep it connected","setOffDone":"Code disconnected. Your progress is still on this device.","whoName":"What’s your name?","name":"Name","start":"Start","typeName":"Type your name","settings":"Settings","savedCloud":"Saved in the cloud","ceNet":"No connection to the cloud. Your progress is saved on the device and will be sent automatically.","ceCode":"There is no such personal code. Check the code or ask your tutor for a new one.","ceOff":"This personal code is switched off. Ask your tutor.","ceDevices":"Too many devices are connected to this code. Message your tutor.","ceOften":"Too many tries in a row. Wait a minute.","ceBusy":"The cloud isn’t responding right now. Your progress is saved on the device and will be sent automatically.","clBad":"A personal code has 8 letters and digits, for example ABCD-2345. It never contains the letters O, I, L or the digits 0, 1.","clNet":"No connection to the cloud. The code wasn’t saved. Try again when you’re online.","clBusy":"The cloud isn’t responding right now. Try again later.","checking":"Checking…","myCode":"Personal code:","meBtn":"Student and progress","save":"Save"});
+  L.add("de", {"acc1":"Im Unterricht","acc2":"Hausaufgaben","acc3":"Selbstständig","accTitle":"Konto","accEmpty":"Noch leer","accToday":"heute","accWait":"Bitte warten…","accErrNet":"Keine Verbindung zur Cloud. Es hat sich nichts geändert. Versuch es, wenn du Internet hast.","accErrBusy":"Die Cloud antwortet gerade nicht. Es hat sich nichts geändert. Versuch es später.","accErrUnsaved":"Der Fortschritt von „{a}“ ist noch nicht in der Cloud gespeichert, deshalb wurde das Konto nicht gewechselt. Versuch es noch einmal, wenn du Internet hast.","enCodeTitle":"Gib deinen persönlichen Code ein","enCodeHint":"Du bekommst ihn von deiner Lehrkraft: 8 Buchstaben und Ziffern.","enLogin":"Anmelden","enNoCode":"Ich habe keinen Code","enEmpty":"Gib den Code ein oder tippe auf „Ich habe keinen Code“.","enNet":"Keine Verbindung zum Server. Versuch es noch einmal oder starte ohne Code: Du kannst ihn später eingeben.","enBusy":"Der Server antwortet gerade nicht. Versuch es noch einmal oder starte ohne Code: Du kannst ihn später eingeben.","enAccTitle":"Wähle ein Konto","enAccHint":"Code angenommen. Jedes Konto hat seinen eigenen Fortschritt.","enNameCloud":"Dein Name bleibt auf diesem Gerät.","enLocal":"Dein Fortschritt ist nur auf diesem Gerät gespeichert. Den persönlichen Code kannst du später eingeben: Tippe oben auf das Personensymbol.","enLoading":"Dein Fortschritt wird geladen…","enLater":"Dein Fortschritt ist noch nicht aus der Cloud geladen. Er erscheint, sobald du Internet hast.","meRename":"ändern","meEmpty":"noch leer","meUnknown":"offline","meSaving":"Wird in der Cloud gespeichert…","meLater":"Wird gespeichert, sobald du Internet hast","meCode":"Persönlicher Code","meWhy":"Damit wird dein Fortschritt gespeichert und ist auf allen deinen Geräten zu sehen.","setMore":"Weitere Einstellungen","setCodeNone":"Kein persönlicher Code: Dein Fortschritt ist nur auf diesem Gerät gespeichert.","setCodeWhat":"Gib diesen Code auf einem anderen Gerät ein, dann siehst du dort denselben Fortschritt.","setOtherWhat":"Hast du von deiner Lehrkraft einen neuen Code bekommen? Gib ihn hier ein.","setOther":"Anderen Code eingeben","setOffWhat":"Ohne Code bleibt der Fortschritt aller Konten auf diesem Gerät und in der Cloud, aber neue Antworten kommen nicht mehr in die Cloud.","setOff":"Code trennen","setOffAgain":"Mit demselben Code kannst du dich wieder verbinden: <b>{mine}</b>. Schreib ihn auf, wenn du ihn nirgends gespeichert hast.","setOffNo":"Verbunden bleiben","setOffDone":"Code getrennt. Dein Fortschritt ist noch auf dem Gerät.","whoName":"Wie heißt du?","name":"Name","start":"Starten","typeName":"Gib deinen Namen ein","settings":"Einstellungen","savedCloud":"In der Cloud gespeichert","ceNet":"Keine Verbindung zur Cloud. Der Fortschritt ist auf dem Gerät gespeichert und wird automatisch gesendet.","ceCode":"Diesen persönlichen Code gibt es nicht. Prüfe den Code oder frag deine Lehrkraft nach einem neuen.","ceOff":"Dieser persönliche Code ist abgeschaltet. Frag deine Lehrkraft.","ceDevices":"Mit diesem Code sind zu viele Geräte verbunden. Schreib deiner Lehrkraft.","ceOften":"Zu viele Versuche hintereinander. Warte eine Minute.","ceBusy":"Die Cloud antwortet gerade nicht. Der Fortschritt ist auf dem Gerät gespeichert und wird automatisch gesendet.","clBad":"Ein persönlicher Code hat 8 Buchstaben und Ziffern, zum Beispiel ABCD-2345. Die Buchstaben O, I, L und die Ziffern 0, 1 kommen nie vor.","clNet":"Keine Verbindung zur Cloud. Der Code wurde nicht gespeichert. Versuch es, wenn du Internet hast.","clBusy":"Die Cloud antwortet gerade nicht. Versuch es später.","checking":"Prüfe…","myCode":"Persönlicher Code:","meBtn":"Profil und Fortschritt","save":"Speichern"});
+  L.add("fr", {"acc1":"Cours","acc2":"Devoirs","acc3":"En autonomie","accTitle":"Compte","accEmpty":"Encore vide","accToday":"aujourd’hui","accWait":"Un instant…","accErrNet":"Pas de connexion au cloud. Rien n’a changé. Essaie quand tu auras Internet.","accErrBusy":"Le cloud ne répond pas pour le moment. Rien n’a changé. Essaie plus tard.","accErrUnsaved":"La progression « {a} » n’est pas encore enregistrée dans le cloud, le compte n’a donc pas changé. Essaie encore quand tu auras Internet.","enCodeTitle":"Entre ton code personnel","enCodeHint":"C’est ton prof qui te le donne : 8 lettres et chiffres.","enLogin":"Se connecter","enNoCode":"Je n’ai pas de code","enEmpty":"Entre le code ou touche « Je n’ai pas de code ».","enNet":"Pas de connexion au serveur. Essaie encore ou commence sans code : tu pourras l’entrer plus tard.","enBusy":"Le serveur ne répond pas pour le moment. Essaie encore ou commence sans code : tu pourras l’entrer plus tard.","enAccTitle":"Choisis un compte","enAccHint":"Code accepté. Chaque compte a sa propre progression.","enNameCloud":"Ton prénom reste sur cet appareil.","enLocal":"Ta progression est enregistrée seulement sur cet appareil. Tu pourras entrer un code personnel plus tard : touche l’icône de profil en haut.","enLoading":"Chargement de ta progression…","enLater":"Ta progression n’est pas encore chargée depuis le cloud. Elle apparaîtra quand tu auras Internet.","meRename":"modifier","meEmpty":"encore vide","meUnknown":"hors ligne","meSaving":"Enregistrement dans le cloud…","meLater":"S’enregistrera quand tu auras Internet","meCode":"Code personnel","meWhy":"Il enregistre ta progression et la montre sur tous tes appareils.","setMore":"Autres réglages","setCodeNone":"Pas de code personnel : ta progression est enregistrée seulement sur cet appareil.","setCodeWhat":"Entre ce code sur un autre appareil pour y retrouver la même progression.","setOtherWhat":"Ton prof t’a donné un nouveau code ? Entre-le ici.","setOther":"Entrer un autre code","setOffWhat":"Sans code, la progression de tous les comptes reste sur cet appareil et dans le cloud, mais tes nouvelles réponses n’iront plus dans le cloud.","setOff":"Déconnecter le code","setOffAgain":"Tu pourras te reconnecter avec le même code : <b>{mine}</b>. Note-le si tu ne l’as enregistré nulle part.","setOffNo":"Garder le code","setOffDone":"Code déconnecté. Ta progression reste sur l’appareil.","whoName":"Comment t’appelles-tu ?","name":"Prénom","start":"Commencer","typeName":"Écris ton prénom","settings":"Réglages","savedCloud":"Enregistré dans le cloud","ceNet":"Pas de connexion au cloud. Ta progression est enregistrée sur l’appareil et partira toute seule.","ceCode":"Ce code personnel n’existe pas. Vérifie-le ou demande un nouveau code à ton prof.","ceOff":"Ce code personnel est désactivé. Demande à ton prof.","ceDevices":"Trop d’appareils sont connectés à ce code. Écris à ton prof.","ceOften":"Trop d’essais de suite. Attends une minute.","ceBusy":"Le cloud ne répond pas pour le moment. Ta progression est enregistrée sur l’appareil et partira toute seule.","clBad":"Un code personnel a 8 lettres et chiffres, par exemple ABCD-2345. Il ne contient jamais les lettres O, I, L ni les chiffres 0, 1.","clNet":"Pas de connexion au cloud. Le code n’est pas enregistré. Essaie quand tu auras Internet.","clBusy":"Le cloud ne répond pas pour le moment. Essaie plus tard.","checking":"Vérification…","myCode":"Code personnel :","meBtn":"Élève et progression","save":"Enregistrer"});
+  L.add("es", {"acc1":"En clase","acc2":"Deberes","acc3":"Trabajo autónomo","accTitle":"Cuenta","accEmpty":"Todavía vacía","accToday":"hoy","accWait":"Espera…","accErrNet":"No hay conexión con la nube. No ha cambiado nada. Inténtalo cuando tengas internet.","accErrBusy":"La nube no responde ahora mismo. No ha cambiado nada. Inténtalo más tarde.","accErrUnsaved":"El progreso de «{a}» todavía no está guardado en la nube, por eso la cuenta no ha cambiado. Inténtalo de nuevo cuando tengas internet.","enCodeTitle":"Escribe tu código personal","enCodeHint":"Te lo da tu profe: 8 letras y cifras.","enLogin":"Entrar","enNoCode":"No tengo código","enEmpty":"Escribe el código o toca «No tengo código».","enNet":"No hay conexión con el servidor. Inténtalo de nuevo o empieza sin código: puedes escribirlo más tarde.","enBusy":"El servidor no responde ahora mismo. Inténtalo de nuevo o empieza sin código: puedes escribirlo más tarde.","enAccTitle":"Elige una cuenta","enAccHint":"Código aceptado. Cada cuenta tiene su propio progreso.","enNameCloud":"Tu nombre se queda en este dispositivo.","enLocal":"Tu progreso se guarda solo en este dispositivo. Puedes escribir el código personal más tarde: toca el icono de perfil de arriba.","enLoading":"Cargando tu progreso…","enLater":"Tu progreso todavía no se ha cargado desde la nube. Aparecerá cuando tengas internet.","meRename":"cambiar","meEmpty":"todavía vacía","meUnknown":"sin conexión","meSaving":"Guardando en la nube…","meLater":"Se guardará cuando tengas internet","meCode":"Código personal","meWhy":"Guarda tu progreso y lo muestra en todos tus dispositivos.","setMore":"Más opciones","setCodeNone":"Sin código personal: tu progreso se guarda solo en este dispositivo.","setCodeWhat":"Escribe este código en otro dispositivo y allí verás el mismo progreso.","setOtherWhat":"¿Tu profe te ha dado un código nuevo? Escríbelo aquí.","setOther":"Escribir otro código","setOffWhat":"Sin código, el progreso de todas las cuentas se queda en este dispositivo y en la nube, pero las respuestas nuevas no llegarán a la nube.","setOff":"Desconectar el código","setOffAgain":"Puedes volver a conectarte con el mismo código: <b>{mine}</b>. Apúntalo si no lo tienes guardado.","setOffNo":"No desconectar","setOffDone":"Código desconectado. Tu progreso sigue en el dispositivo.","whoName":"¿Cómo te llamas?","name":"Nombre","start":"Empezar","typeName":"Escribe tu nombre","settings":"Ajustes","savedCloud":"Guardado en la nube","ceNet":"No hay conexión con la nube. El progreso está guardado en el dispositivo y se enviará solo.","ceCode":"Ese código personal no existe. Revísalo o pide otro a tu profe.","ceOff":"Este código personal está desactivado. Pregunta a tu profe.","ceDevices":"Hay demasiados dispositivos conectados a este código. Escribe a tu profe.","ceOften":"Demasiados intentos seguidos. Espera un minuto.","ceBusy":"La nube no responde ahora mismo. El progreso está guardado en el dispositivo y se enviará solo.","clBad":"Un código personal tiene 8 letras y cifras, por ejemplo ABCD-2345. Nunca lleva las letras O, I, L ni las cifras 0, 1.","clNet":"No hay conexión con la nube. El código no se ha guardado. Inténtalo cuando tengas internet.","clBusy":"La nube no responde ahora mismo. Inténtalo más tarde.","checking":"Comprobando…","myCode":"Código personal:","meBtn":"Estudiante y progreso","save":"Guardar"});
+  L.add("zh", {"acc1":"上课","acc2":"作业","acc3":"自主练习","accTitle":"账号","accEmpty":"还没有进度","accToday":"今天","accWait":"请稍等…","accErrNet":"无法连接云端。没有任何改动，请在有网络时再试。","accErrBusy":"云端现在没有响应。没有任何改动，请稍后再试。","accErrUnsaved":"“{a}”的进度还没有保存到云端，所以账号没有切换。请在有网络时再试一次。","enCodeTitle":"请输入个人代码","enCodeHint":"由老师提供，共 8 个字母和数字。","enLogin":"登录","enNoCode":"我没有代码","enEmpty":"请输入代码，或点击“我没有代码”。","enNet":"无法连接服务器。请再试一次，或者先不用代码开始，以后再输入。","enBusy":"服务器现在没有响应。请再试一次，或者先不用代码开始，以后再输入。","enAccTitle":"选择账号","enAccHint":"代码正确。每个账号的进度是分开的。","enNameCloud":"名字只保存在这台设备上。","enLocal":"进度只保存在这台设备上。以后可以输入个人代码：点击上方的人像图标。","enLoading":"正在载入进度…","enLater":"云端的进度还没有载入。有网络时会自动显示。","meRename":"修改","meEmpty":"还没有进度","meUnknown":"没有网络","meSaving":"正在保存到云端…","meLater":"有网络时会自动保存","meCode":"个人代码","meWhy":"有了它，进度会自动保存，在你所有的设备上都能看到。","setMore":"更多","setCodeNone":"没有输入个人代码：进度只保存在这台设备上。","setCodeWhat":"在另一台设备上输入这个代码，就能看到同样的进度。","setOtherWhat":"老师给了新的代码？请在这里输入。","setOther":"输入别的代码","setOffWhat":"断开代码后，所有账号的进度仍会保留在这台设备和云端，但新的答案不会再发送到云端。","setOff":"断开代码","setOffAgain":"以后可以用同一个代码重新连接：<b>{mine}</b>。如果还没有保存，请把它记下来。","setOffNo":"不断开","setOffDone":"代码已断开。进度仍在这台设备上。","whoName":"你叫什么名字？","name":"名字","start":"开始","typeName":"请写上名字","settings":"设置","savedCloud":"已保存到云端","ceNet":"无法连接云端。进度已保存在设备上，会自动发送。","ceCode":"没有这个个人代码。请检查一下，或者向老师要新的代码。","ceOff":"这个个人代码已停用，请问问老师。","ceDevices":"连接这个代码的设备太多了，请告诉老师。","ceOften":"连续尝试的次数太多，请等一分钟。","ceBusy":"云端现在没有响应。进度已保存在设备上，会自动发送。","clBad":"个人代码由 8 个字母和数字组成，例如 ABCD-2345，不会出现字母 O、I、L 和数字 0、1。","clNet":"无法连接云端。代码没有保存，请在有网络时再试。","clBusy":"云端现在没有响应，请稍后再试。","checking":"正在检查…","myCode":"个人代码：","meBtn":"学生和进度","save":"保存"});
+})(window.L10N);
+
 // ---------- фразы «Устного счёта» ----------
 // Русский — буква в букву как в версии 3. Обращение: ru — «вы», de — du, fr — tu, es — tú, zh — 你.
 // Название приложения {app} — на языке интерфейса (appName, решение Максима), его подставляет U(). homeName — подпись под значком
@@ -292,6 +305,62 @@ window.L10N = (function () {
     quitT: '要停止这张卡吗？', quitX: '这次的结果不会保存。', cont: '继续',
     clearT: '全部清除吗？', clearX: '历史记录和最好成绩将从这台设备上删除。', cancel: '取消', clear: '清除',
     signLang: '运算符号', signNote: '乘号和除号按各国的习惯书写'
+  });
+})(window.L10N);
+
+// ---------- «Устный счёт», версия 5: облако, «Ученик», очистка ----------
+// Свои фразы приложения (общие — выше, из fraction без правок). Обращение то же: ru — «вы», de — du, fr — tu, es — tú, zh — 你.
+(function (L) {
+  'use strict';
+  L.add('ru', {
+    askAdd: 'Добавить прогресс с этого устройства в аккаунт «{a}» этого кода?', addYes: 'Добавить', addNo: 'Не добавлять', addNoWarn: 'Прогресс с этого устройства в облако не уйдёт: на этом устройстве его заменит прогресс выбранного аккаунта.',
+    defName: 'Ученик', stCards: { one: 'карточка', few: 'карточки', many: 'карточек' }, stRight: 'верно', stRecs: { one: 'рекорд', few: 'рекорда', many: 'рекордов' },
+    cardsN: { one: '{n} карточка', few: '{n} карточки', many: '{n} карточек' }, accSince: 'обновлено {d}',
+    clearXCloud: 'История и рекорды аккаунта «{a}» удалятся на всех устройствах, где введён этот личный код.',
+    ceData: 'Запись в облаке не читается. Она не тронута, история и рекорды сохранены на устройстве.',
+    ceNew: 'В облаке запись из более новой версии приложения. Обновите приложение.', cloudNone: 'Без личного кода: история и рекорды только на этом устройстве.'
+  });
+  var en = {
+    askAdd: 'Add the progress from this device to the “{a}” account of this code?', addYes: 'Add', addNo: 'Don’t add', addNoWarn: 'The progress from this device won’t go to the cloud: on this device it will be replaced by the progress of the account you choose.',
+    defName: 'Student', stCards: { one: 'card', other: 'cards' }, stRight: 'correct', stRecs: { one: 'best score', other: 'best scores' },
+    cardsN: { one: '{n} card', other: '{n} cards' }, accSince: 'updated {d}',
+    clearXCloud: 'History and best scores of the “{a}” account will be deleted on every device where this personal code is entered.',
+    ceData: 'The cloud record can’t be read. It hasn’t been touched, and your history and best scores are saved on this device.',
+    ceNew: 'The cloud has a record from a newer version of the app. Update the app.', cloudNone: 'No personal code: history and best scores are on this device only.'
+  };
+  L.add('en-GB', en);
+  L.add('en-US', en);
+  L.add('de', {
+    askAdd: 'Den Fortschritt von diesem Gerät zum Konto „{a}“ dieses Codes hinzufügen?', addYes: 'Hinzufügen', addNo: 'Nicht hinzufügen', addNoWarn: 'Der Fortschritt von diesem Gerät geht nicht in die Cloud: Auf diesem Gerät wird er durch den Fortschritt des gewählten Kontos ersetzt.',
+    defName: 'Schüler', stCards: { one: 'Karte', other: 'Karten' }, stRight: 'richtig', stRecs: { one: 'Rekord', other: 'Rekorde' },
+    cardsN: { one: '{n} Karte', other: '{n} Karten' }, accSince: 'aktualisiert {d}',
+    clearXCloud: 'Verlauf und Rekorde des Kontos „{a}“ werden auf allen Geräten gelöscht, auf denen dieser persönliche Code eingegeben ist.',
+    ceData: 'Der Eintrag in der Cloud ist nicht lesbar. Er bleibt unverändert, Verlauf und Rekorde sind auf dem Gerät gespeichert.',
+    ceNew: 'In der Cloud liegt ein Eintrag aus einer neueren Version der App. Aktualisiere die App.', cloudNone: 'Ohne persönlichen Code: Verlauf und Rekorde nur auf diesem Gerät.'
+  });
+  L.add('fr', {
+    askAdd: 'Ajouter la progression de cet appareil au compte « {a} » de ce code ?', addYes: 'Ajouter', addNo: 'Ne pas ajouter', addNoWarn: 'La progression de cet appareil n’ira pas dans le cloud : sur cet appareil, elle sera remplacée par celle du compte choisi.',
+    defName: 'Élève', stCards: { one: 'carte', other: 'cartes' }, stRight: 'justes', stRecs: { one: 'record', other: 'records' },
+    cardsN: { one: '{n} carte', other: '{n} cartes' }, accSince: 'mis à jour {d}',
+    clearXCloud: 'L’historique et les records du compte « {a} » seront effacés sur tous les appareils où ce code personnel est saisi.',
+    ceData: 'L’enregistrement dans le cloud est illisible. Il n’a pas été modifié, l’historique et les records sont gardés sur l’appareil.',
+    ceNew: 'Le cloud contient un enregistrement d’une version plus récente de l’appli. Mets l’appli à jour.', cloudNone: 'Sans code personnel : l’historique et les records restent sur cet appareil.'
+  });
+  L.add('es', {
+    askAdd: '¿Añadir el progreso de este dispositivo a la cuenta «{a}» de este código?', addYes: 'Añadir', addNo: 'No añadir', addNoWarn: 'El progreso de este dispositivo no irá a la nube: en este dispositivo lo sustituirá el progreso de la cuenta que elijas.',
+    defName: 'Estudiante', stCards: { one: 'tarjeta', other: 'tarjetas' }, stRight: 'aciertos', stRecs: { one: 'récord', other: 'récords' },
+    cardsN: { one: '{n} tarjeta', other: '{n} tarjetas' }, accSince: 'actualizado {d}',
+    clearXCloud: 'El historial y los récords de la cuenta «{a}» se borrarán en todos los dispositivos donde se haya introducido este código personal.',
+    ceData: 'El registro en la nube no se puede leer. No se ha tocado; el historial y los récords están guardados en el dispositivo.',
+    ceNew: 'En la nube hay un registro de una versión más nueva de la aplicación. Actualiza la aplicación.', cloudNone: 'Sin código personal: el historial y los récords solo están en este dispositivo.'
+  });
+  L.add('zh', {
+    askAdd: '要把这台设备上的进度添加到这个代码的“{a}”账号吗？', addYes: '添加', addNo: '不添加', addNoWarn: '这台设备上的进度不会上传到云端：在这台设备上，它会被所选账号的进度替换。',
+    defName: '学生', stCards: { other: '张卡' }, stRight: '答对', stRecs: { other: '项最好成绩' },
+    cardsN: { other: '{n} 张卡' }, accSince: '更新于 {d}',
+    clearXCloud: '在所有输入过这个个人代码的设备上，“{a}”账号的历史记录和最好成绩都会被删除。',
+    ceData: '云端记录无法读取。它没有被改动，历史记录和最好成绩保存在这台设备上。',
+    ceNew: '云端的记录来自更新版本的应用。请更新应用。', cloudNone: '没有个人代码：历史记录和最好成绩只在这台设备上。'
   });
 })(window.L10N);
 </script>
@@ -637,6 +706,44 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   .steps li{counter-increment:st;display:grid;grid-template-columns:30px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;font-size:16px;line-height:1.45}
   .steps li::before{content:counter(st);width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
   .inst-ok{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--good);margin:8px 2px}
+
+  /* ---------- Версия 5: вход по коду, «Ученик», «Настройки» ---------- */
+  .field{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-size:20px;font-weight:600;padding:0 14px;color:var(--ink);letter-spacing:.02em;-webkit-user-select:text;user-select:text}
+  .field:focus{outline:none;border-color:var(--ink)}
+  .sh-p{margin:0 2px 12px;font-size:16px;line-height:1.4;color:var(--muted)}
+  .sh-p.small{font-size:14px}
+  .sh-msg{min-height:22px;margin:8px 2px 4px;font-size:15px;line-height:1.35;color:var(--muted)}
+  .sh-msg.bad{color:var(--bad);font-weight:600}
+  .sh-msg:empty{min-height:8px}
+  .sh-foot.two{display:grid;grid-template-columns:1fr;gap:8px}
+  .sh-h3{margin:16px 2px 8px;font-size:17px;font-weight:700}
+  .accs{display:grid;grid-template-columns:1fr;gap:8px}
+  .accb{min-height:52px;border-radius:14px;background:var(--card);border:1px solid var(--line);padding:8px 14px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .accb b{font-size:17px;font-weight:700}
+  .accb small{font-size:14px;color:var(--muted);text-align:right}
+  .accb.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .accb.on small{color:#d6d9de}
+  .me-name{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .me-name h2{margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .me-name .field{flex:1}
+  .linkbtn.sm{padding:8px 12px;font-size:15px;min-height:44px}
+  .me-code{display:grid;grid-template-columns:1fr auto;gap:8px}
+  .me-code .btn,.me-name .btn{height:52px;padding:0 18px}
+  .st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .st1{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+  .st1 b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+  .st1 span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+  .cl{margin:10px 2px 0;font-size:15px;line-height:1.35;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+  .cl::before{content:"";flex:0 0 10px;height:10px;border-radius:50%;margin-top:5px;background:#b8b2a7}
+  .cl.ok::before{background:var(--good)} .cl.wait::before{background:#c07a12} .cl.bad::before{background:var(--bad)}
+  .cl.bad{color:var(--bad)}
+  .nw{white-space:nowrap}
+  .sh-p.ask{color:var(--ink);font-size:17px;margin-top:14px}
+  .sh-p.warn{color:var(--ink);background:#fdf1e6;border:1px solid #efd2b0;border-radius:12px;padding:10px 12px}
+  .lg.more p{margin:0 2px 8px;font-size:15px;line-height:1.4;color:var(--muted)}
+  .lg.more .btn{margin-bottom:12px}
+  .lg.more .mycode{color:var(--ink);font-size:16px}
+  .btn.danger{color:var(--bad);border-color:var(--bad)}
   @media (max-width:380px){ .head h1{font-size:25px} .hbtns{gap:6px} }
   /* история не по-русски: фразы длиннее — время и среднее строкой под датой (по-русски — как в версии 3) */
   html:not([lang="ru"]) .hrow{grid-template-columns:1fr auto 10px}
@@ -939,7 +1046,7 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
     <div class="head">
       <h1 id="appTitle">Устный счёт</h1>
       <div class="hbtns">
-        <button class="linkbtn lbtn" id="toLang" aria-label="Языки" title="Языки"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6s1.2-6.2 3.6-8.6z"/></svg></button>
+        <button class="linkbtn lbtn" id="toMe" aria-label="Ученик и прогресс" title="Ученик и прогресс"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg></button>
         <button class="linkbtn" id="toHist">История</button>
       </div>
     </div>
@@ -1112,7 +1219,7 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
           if(r && better(r, s.rec[key])) s.rec[key]=r;
         });
         s.hist.forEach(function(h){ if(!h.n) h.n=20;
-          var key=h.t+":"+h.n, r={ok:h.ok, ms:h.ms}; if(better(r, s.rec[key])) s.rec[key]=r; });
+          var key=h.t+":"+h.n, r={ok:h.ok, ms:h.ms, at:h.at}; if(better(r, s.rec[key])) s.rec[key]=r; });
         if(LENGTHS.indexOf(s.len)<0) s.len=20;
         return s;
       } }catch(e){}
@@ -1244,9 +1351,9 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
     run.items.forEach(function(p,i){ var a=run.answers[i]; if(a===p.r) ok++; items.push([p.a,p.op,p.b,p.r,a]); });
 
     var rk = run.type+":"+N;
-    var prev = store.rec[rk] || null, cur={ok:ok, ms:Math.round(ms)}, isNew=false;
+    var at = Date.now(), prev = store.rec[rk] || null, cur={ok:ok, ms:Math.round(ms), at:at}, isNew=false; // at — когда поставлен рекорд (для очистки с кодом)
     if(better(cur, prev)){ store.rec[rk]=cur; isNew=true; }
-    var entry = {t:run.type, n:N, ms:Math.round(ms), ok:ok, at:Date.now(), items:items};
+    var entry = {t:run.type, n:N, ms:Math.round(ms), ok:ok, at:at, items:items};
     store.hist.unshift(entry);
     if(store.hist.length>100) store.hist.length=100;
     save();
@@ -1259,6 +1366,7 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
     }
     run = null;
     showResult(entry, badge, false);
+    cloudTouch(); // в облако — не чаще раза в минуту, при сворачивании — сразу
   }
 
   var reviewMode = "all", shown = null; // shown — какая карточка открыта на экране результата (для appScreen)
@@ -1394,8 +1502,12 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   $("toHist").addEventListener("click", renderHist);
   $("histBack").addEventListener("click", renderHome);
   $("clearBtn").addEventListener("click", function(){
-    modal(U("clearT"), U("clearX"), U("cancel"), U("clear"), function(){
-      store={hist:[], rec:{}, len:store.len}; save(); renderHist();
+    // с личным кодом очистка действует на весь аккаунт, на всех устройствах — так и сказано в окне
+    modal(U("clearT"), CS ? U("clearXCloud", { a: accTitle(CS.acc) }) : U("clearX"), U("cancel"), U("clear"), function(){
+      // Отметка очистки (clr) — только под кодом и только для этого кода и аккаунта (clrOf): без кода очистка лишь опустошает
+      // устройство и при входе ничего в облаке не стирает.
+      store={hist:[], rec:{}, len:store.len}; if(CS){ store.clr = Date.now(); store.clrOf = clrMark(CS.code, CS.acc); } save(); renderHist();
+      if(CS){ cloudTouch(); cloudSync({ now:1 }); }
     });
   });
 
@@ -1467,27 +1579,438 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
           '<b>'+l.name+'</b>'+(which === "task" ? '<small>'+sample(l.id)+'</small>' : '')+'</button>';
       }).join("")+'</div></div>';
   }
-  var sheet = null; // { kind, first }
+
+  /* ---------- облако: история и рекорды по личному коду (версия 5) ----------
+     По образцу sandbox (src/js/57-cloud.js, main 2b79eb5) и brevet (src/js/36-cloud.js, main 590434e). Сервер тот же, менять его не нужно.
+     Запись — целиком, с номером rev, на каждый аккаунт кода (1 «На уроке», 2 «Домашка», 3 «Самостоятельно»):
+       прочитать: { code, app, device, acc, part } → { ok, rev, data, part, parts }; большая — частями, у частей разный rev — читать заново
+       записать:  { code, app, device, acc, rev, data } → { ok, rev }; запись успела смениться — 409 { error: 'rev' }: прочитать, объединить, снова
+       аккаунты:  POST /v1/accounts { code, app } → { ok, acc: { 1: { updated } | null, 2, 3 } }; прежний сервер — 404
+     В облако уходит не «то, что на устройстве», а объединение «запись + устройство» (cloudMerge): повтор, обрыв связи, два устройства
+     ничего не стирают и не удваивают. Отправляются только hist и rec (и время очистки); длина карточки, языки и имя — нет.
+     Запись UST1: 'UST1.' + base64url(JSON) без «=» (сервер принимает в data только [A-Za-z0-9._-]); JSON { c: время очистки, r: { 'add:20': [верно, мс, когда] }, h: [[вид, длина, мс, верно, когда, примеры]] },
+     примеры — строкой «23+48,37+45~81» (~ — ответ ученика, если он неверный). Одинаковые данные — одинаковый текст.
+     Хранилище устройства: ustny-schet-cloud { code, acc, dev, rev, text, w, d, e } — код, аккаунт, номер устройства, последняя известная
+     запись сервера, когда писали, «есть неотправленное», ошибка; ustny-schet-accs — история и рекорды других аккаунтов кода (для показа);
+     ustny-schet-off { tag, acc } — код отключили: чей это прогресс (метка, не сам код); ustny-schet-name — имя ученика, только на устройстве. */
+  var CLOUD_URL = window.__cloudUrl || "https://trainer-sync.math-trainers.workers.dev/v1/sync";
+  var CLOUD_ACC_URL = CLOUD_URL.replace(/sync$/, "accounts");
+  var CLOUD_APP = "ust", CLOUD_MAX = 40000, CLOUD_GAP = 60000, CLOUD_WAIT = 10000, ACCS = [1, 2, 3], ACC_OLD = 3;
+  var LSK = "ustny-schet-";
+  function lsGet(k, d){ try{ var v = localStorage.getItem(LSK + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } }
+  function lsSet(k, v){ try{ localStorage.setItem(LSK + k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function lsDel(k){ try{ localStorage.removeItem(LSK + k); }catch(e){} }
+
+  // личный код: 8 букв и цифр без 0, O, 1, I, L; строчные, пробелы, тире и русские двойники букв — не ошибка
+  function cloudCode(s){
+    var t = String(s || "").toUpperCase().replace(/[АВСЕНКМРТХУ]/g, function(c){ return "ABCEHKMPTXY"["АВСЕНКМРТХУ".indexOf(c)]; }).replace(/[\s\-‐-―−_.]/g, "");
+    return /^[A-HJKMNP-Z2-9]{8}$/.test(t) ? t : "";
+  }
+  function showCode(c){ return c.slice(0, 4) + "-" + c.slice(4); }
+  function codeTag(c){ var h = 5381; c = CLOUD_APP + c; for(var i = 0; i < c.length; i++) h = (h * 33 + c.charCodeAt(i)) % 4294967296; return h % 65536; }
+  function newDevice(){ var a = "abcdefghijklmnopqrstuvwxyz0123456789", u = new Uint8Array(20); crypto.getRandomValues(u); return Array.prototype.map.call(u, function(x){ return a[x % 36]; }).join(""); }
+
+  // ---------- запись UST1 ----------
+  var OPC = { "+":"+", "−":"-", "·":"*", ":":"/" }, OPB = { "+":"+", "-":"−", "*":"·", "/":":" };
+  function calc(a, op, b){ return op === "+" ? a + b : op === "−" ? a - b : op === "·" ? a * b : a / b; }
+  function itemsText(items){
+    return (items || []).map(function(x){ return x[0] + OPC[x[1]] + x[2] + (x[4] === x[3] ? "" : "~" + (x[4] === null || x[4] === undefined ? "" : x[4])); }).join(",");
+  }
+  function itemsRead(s){
+    if(typeof s !== "string" || !s) return null;
+    var out = [];
+    s.split(",").forEach(function(p){
+      var m = /^(\d{1,4})([+\-*\/])(\d{1,4})(?:~(\d{0,4}))?$/.exec(p); if(!m) return;
+      var a = +m[1], op = OPB[m[2]], b = +m[3], r = calc(a, op, b);
+      if(r !== Math.floor(r)) return;
+      out.push([a, op, b, r, m[4] === undefined ? r : (m[4] === "" ? null : +m[4])]);
+    });
+    return out.length ? out : null;
+  }
+  var TYPES_OK = { mix:1, add:1, sub:1, mul:1, div:1 };
+  function okNum(v){ return typeof v === "number" && isFinite(v) && v >= 0; }
+  // запись на устройстве → документ облака (только то, что уходит на сервер)
+  // отметка очистки идёт в облако, только если её сделали под этим же кодом и аккаунтом
+  function clrMark(code, acc){ return codeTag(code) + ":" + acc; }
+  function docOf(s){ return { c: CS && s.clrOf === clrMark(CS.code, CS.acc) ? +s.clr || 0 : 0, r: s.rec || {}, h: s.hist || [] }; }
+  // сервер принимает в data только [A-Za-z0-9._-]: JSON (UTF-8) — в base64url без «=»
+  function b64(text){
+    var u = new TextEncoder().encode(text), s = "";
+    for(var i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function unb64(s){
+    if(!/^[A-Za-z0-9_-]*$/.test(s)) throw new Error("not base64url");
+    var b = atob(s.replace(/-/g, "+").replace(/_/g, "/")), u = new Uint8Array(b.length);
+    for(var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return new TextDecoder().decode(u);
+  }
+  // документ → текст UST1: порядок полей и записей постоянный
+  function docText(d){
+    var r = {}; Object.keys(d.r).sort().forEach(function(k){ var x = d.r[k]; r[k] = [x.ok, x.ms, +x.at || 0]; });
+    var h = d.h.map(function(e){ return [e.t, e.n || 20, e.ms, e.ok, e.at, itemsText(e.items)]; });
+    return "UST1." + b64(JSON.stringify({ c: d.c || 0, r: r, h: h }));
+  }
+  // текст сервера → документ; 'new' — запись более новой версии, null — не читается
+  function docRead(t){
+    if(typeof t !== "string") return null;
+    var m = /^UST(\d+)\./.exec(t); if(!m) return null;
+    if(+m[1] > 1) return "new";
+    var j; try{ j = JSON.parse(unb64(t.slice(5))); }catch(e){ return null; }
+    if(!j || typeof j !== "object" || !j.r || typeof j.r !== "object" || !Array.isArray(j.h)) return null;
+    var d = { c: okNum(j.c) ? j.c : 0, r: {}, h: [] };
+    Object.keys(j.r).forEach(function(k){ var x = j.r[k]; if(/^(mix|add|sub|mul|div):\d{1,2}$/.test(k) && Array.isArray(x) && okNum(x[0]) && okNum(x[1])) d.r[k] = { ok:x[0], ms:x[1], at: okNum(x[2]) ? x[2] : 0 }; });
+    j.h.forEach(function(e){
+      if(!Array.isArray(e) || !TYPES_OK[e[0]] || !okNum(e[1]) || !okNum(e[2]) || !okNum(e[3]) || !okNum(e[4])) return;
+      var o = { t:e[0], n:e[1], ms:e[2], ok:e[3], at:e[4] }, it = itemsRead(e[5]); if(it) o.items = it;
+      d.h.push(o);
+    });
+    return d;
+  }
+  // объединение: история — по времени карточки, без повторов, свежие 100; рекорды — лучший (better); очистка — позднейшая.
+  // Что старше очистки, не возвращается; рекорд без времени (до версии 5) — старше любой очистки.
+  function recBetter(a, b){ if(!b) return true; if(better(a, b)) return true; if(better(b, a)) return false; return (+a.at || 0) < (+b.at || 0); }
+  function cloudMerge(a, b){
+    var c = Math.max(a.c || 0, b.c || 0), seen = {}, h = [], r = {};
+    a.h.concat(b.h).forEach(function(e){ if(e.at > c && !seen[e.at]){ seen[e.at] = 1; h.push(e); } });
+    h.sort(function(x, y){ return y.at - x.at; });
+    [a.r, b.r].forEach(function(src){ Object.keys(src).forEach(function(k){ var x = src[k]; if(c && !((+x.at || 0) > c)) return; if(recBetter(x, r[k])) r[k] = x; }); });
+    return { c: c, r: r, h: h.slice(0, 100) };
+  }
+  var EMPTY = function(){ return { c:0, r:{}, h:[] }; };
+  function docEmpty(d){ return !d.h.length && !Object.keys(d.r).length; }
+
+  // ---------- запрос ----------
+  function cloudPost(url, body, leaving){
+    var text = JSON.stringify(body);
+    var once = function(ms){
+      var ctl = typeof AbortController === "function" ? new AbortController() : null, tm = setTimeout(function(){ if(ctl) ctl.abort(); }, ms);
+      return fetch(url, { method:"POST", body:text, headers:{ "Content-Type":"text/plain" }, credentials:"omit", cache:"no-store", keepalive: !!leaving && text.length < 60000, signal: ctl ? ctl.signal : undefined })
+        .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){
+          if(j && j.ok) return j;
+          var e = (j && typeof j.error === "string" && j.error) || { 403:"off", 404: url === CLOUD_ACC_URL ? "path" : "code", 409:"rev", 413:"size", 429:"often" }[r.status] || "busy";
+          return { ok:0, error:e, rev:j && j.rev, data:j && j.data };
+        }); }, function(){ return { ok:0, error:"net" }; })
+        .then(function(x){ clearTimeout(tm); return x; });
+    };
+    // запрос иногда виснет в пути — ещё раз, подольше. Если первый всё-таки дошёл, сервер ответит «rev», и запись объединится
+    return once(CLOUD_WAIT).then(function(x){ return x.error === "net" && !leaving && navigator.onLine !== false ? once(CLOUD_WAIT * 2) : x; });
+  }
+  // вся запись аккаунта: { rev, text } или { error }
+  function cloudRead(code, acc, dev){
+    var tries = 0;
+    var go = function(){
+      var body = { code:code, app:CLOUD_APP, device:dev, acc:acc };
+      return cloudPost(CLOUD_URL, body).then(function(a){
+        if(!a.ok) return { error:a.error };
+        if(a.data === null || a.data === undefined) return { rev: a.rev || 0, text: null };
+        var n = a.parts || 1, text = String(a.data), p = 1;
+        var next = function(){
+          if(p >= n) return { rev:a.rev, text:text };
+          return cloudPost(CLOUD_URL, Object.assign({ part:p }, body)).then(function(b){
+            if(b.ok && b.rev === a.rev && typeof b.data === "string"){ text += b.data; p++; return next(); }
+            if(!b.ok && b.error !== "part") return { error:b.error };
+            return null; // запись сменилась, пока читали
+          });
+        };
+        return next();
+      }).then(function(r){ if(r === null && ++tries < 4) return go(); return r || { error:"busy" }; });
+    };
+    return go();
+  }
+  function cloudAccounts(code){
+    return cloudPost(CLOUD_ACC_URL, { code:code, app:CLOUD_APP }).then(function(j){
+      if(!j.ok) return j.error === "path" ? { list:null } : { error:j.error };
+      var list = {};
+      ACCS.forEach(function(a){ var r = j.acc && j.acc[a]; if(!r || typeof r !== "object"){ list[a] = null; return; } var t = +r.updated || Date.parse(r.updated) || 0; list[a] = { at: t < 1e11 ? t * 1000 : t }; });
+      return { list:list };
+    });
+  }
+
+  // ---------- состояние ----------
+  var CS = lsGet("cloud", null);
+  if(!CS || !cloudCode(CS.code) || ACCS.indexOf(CS.acc) < 0 || typeof CS.dev !== "string") CS = null;
+  function csPut(o){ if(!CS) return; for(var k in o) CS[k] = o[k]; lsSet("cloud", CS); cloudShown(); }
+  var cloudRun = null, cloudMore = null, cloudTm = 0, cloudBack = 0, cloudGen = 0, cloudSeen = 0, cloudAct = "";
+  var CLOUD_STOP = { code:1, off:1, devices:1, data:1, "new":1 };
+  function cloudShown(){ if(sheet && (sheet.kind === "me" || sheet.kind === "settings")) refreshSheet(); }
+  // данные устройства поменялись (карточка, очистка)
+  function cloudTouch(){ if(CS && !CS.d) csPut({ d:1 }); if(CS) cloudLater(CLOUD_GAP - (Date.now() - (CS.w || 0))); }
+  function cloudLater(ms){ clearTimeout(cloudTm); cloudTm = setTimeout(function(){ cloudSync({}); }, Math.max(1500, Math.min(ms || 0, 600000))); }
+  // применить объединённое к устройству (без перерисовки экрана решения)
+  function applyDoc(d){
+    var now = docOf(store);
+    if(docText(now) === docText(d)) return false;
+    store.hist = d.h; store.rec = d.r; store.clr = d.c; store.clrOf = d.c && CS ? clrMark(CS.code, CS.acc) : undefined; save();
+    if(!run){ if(screenId === "home") renderHome(); else if(screenId === "hist") renderHist(); }
+    return true;
+  }
+  // один проход: прочитать (если надо), объединить, записать. o.read — прочитать заново, o.now — не ждать минуты, o.leave — приложение сворачивают
+  function cloudPass(o, my){
+    var live = function(){ return my === cloudGen && CS; }, tries = 0, fresh = !!o.read || CS.text === undefined;
+    var step = function(){
+      var p = fresh ? cloudRead(CS.code, CS.acc, CS.dev) : Promise.resolve({ rev:CS.rev, text:CS.text });
+      return p.then(function(r){
+        if(!live()) return;
+        if(r.error) throw r.error;
+        if(fresh){ cloudSeen = Date.now(); csPut({ rev:r.rev, text:r.text }); fresh = false; }
+        var inc = r.text === null ? EMPTY() : docRead(r.text);
+        if(inc === "new") throw "new";
+        if(!inc) throw "data";
+        var m = cloudMerge(inc, docOf(store));
+        applyDoc(m);
+        var t = docText(m);
+        if(r.text !== null && t === r.text){ csPut({ d:0, e:"" }); return; }
+        if(r.text === null && docEmpty(m)){ csPut({ d:0, e:"" }); return; }
+        if(t.length > CLOUD_MAX) throw "size";
+        var wait = o.now || o.leave ? 0 : CLOUD_GAP - (Date.now() - (CS.w || 0));
+        if(wait > 0 && wait <= CLOUD_GAP){ csPut({ d:1 }); cloudLater(wait + 50); return; }
+        cloudAct = "go"; csPut({ d:1 });
+        return cloudPost(CLOUD_URL, { code:CS.code, app:CLOUD_APP, device:CS.dev, acc:CS.acc, rev:r.rev, data:t }, o.leave).then(function(w){
+          if(!live()) return;
+          cloudAct = "";
+          if(w.ok){ csPut({ rev:w.rev, text:t, w:Date.now(), d: docText(docOf(store)) === t ? 0 : 1, e:"" }); return; }
+          if(w.error === "rev" && ++tries < 6){ fresh = true; return new Promise(function(res){ setTimeout(res, 150 + Math.random() * 500 * tries); }).then(step); }
+          throw w.error === "rev" ? "busy" : w.error;
+        });
+      });
+    };
+    return step().then(function(){ cloudBack = 0; }, function(e){
+      if(!live()) return;
+      cloudAct = ""; var k = typeof e === "string" ? e : "busy";
+      csPut({ e:k });
+      if(k === "often") cloudLater(60000);
+      else if(!CLOUD_STOP[k]){ cloudBack = Math.min(600000, Math.max(30000, cloudBack * 2)); cloudLater(cloudBack); }
+    });
+  }
+  // одновременно идёт один проход; просьбы за это время — ещё один после него. Во время карточки — только когда приложение свернули
+  function cloudSync(o){
+    if(!CS) return Promise.resolve();
+    if(run && !o.leave && document.visibilityState !== "hidden"){ csPut({ d:1 }); return Promise.resolve(); } // после карточки
+    if(cloudRun){ cloudMore = { read: !!(o.read || (cloudMore && cloudMore.read)), now: !!(o.now || (cloudMore && cloudMore.now)) }; return cloudRun; }
+    clearTimeout(cloudTm);
+    var my = cloudGen, p = cloudPass(o, my).then(function(){
+      if(cloudRun !== p) return; cloudRun = null; cloudShown();
+      var m = cloudMore; cloudMore = null; if(m && my === cloudGen) cloudSync(m);
+    });
+    cloudRun = p; return p;
+  }
+  function cloudReset(){ cloudGen++; cloudRun = null; cloudMore = null; cloudBack = 0; cloudAct = ""; clearTimeout(cloudTm); }
+  // строка облака: [ключ фразы, вид]
+  function cloudState(){
+    if(!CS) return ["cloudNone", "none"];
+    var e = CS.e;
+    if(e && !{ net:1, often:1, busy:1 }[e]) return [{ code:"ceCode", off:"ceOff", devices:"ceDevices", data:"ceData", "new":"ceNew" }[e] || "ceBusy", "bad"];
+    if(cloudAct) return ["meSaving", "wait"];
+    if(!CS.d && !e) return ["savedCloud", "ok"];
+    if(e === "net") return [navigator.onLine === false ? "meLater" : "ceNet", "wait"];
+    if(e === "busy" || e === "often") return ["ceBusy", "wait"];
+    return ["meLater", "wait"];
+  }
+
+  // ---------- аккаунты на устройстве ----------
+  var ACC_CACHE = lsGet("accs", {}) || {};
+  function accDoc(a){ if(CS && CS.acc === a) return docOf(store); var x = ACC_CACHE[a]; return x && Array.isArray(x.h) ? x : null; }
+  function cacheAcc(a, d){ ACC_CACHE[a] = d; lsSet("accs", ACC_CACHE); }
+  // подключить код и аккаунт. Прогресс устройства (если есть) остаётся в этом аккаунте: объединится при первом проходе
+  function cloudConnect(code, acc, keepLocal){
+    cloudReset();
+    var dev = (CS && CS.code === code && CS.dev) || lsGet("dev", null);
+    if(typeof dev !== "string" || !/^[a-z0-9]{8,32}$/.test(dev)){ dev = newDevice(); lsSet("dev", dev); }
+    if(!keepLocal){ var d = ACC_CACHE[acc] || EMPTY(); store.hist = d.h; store.rec = d.r; store.clr = d.c; store.clrOf = d.c ? clrMark(code, acc) : undefined; save(); }
+    // прогресс устройства идёт в этот аккаунт, а отметка очистки от другого кода или аккаунта (или без кода) — нет
+    else if(store.clr && store.clrOf !== clrMark(code, acc)){ delete store.clr; delete store.clrOf; save(); }
+    CS = { code:code, acc:acc, dev:dev, d:1, e:"", w:0 }; lsSet("cloud", CS); lsDel("off");
+    return cloudSync({ read:1, now:1 });
+  }
+  // сменить аккаунт: прежний сначала уходит в облако; не ушёл — аккаунт не меняется
+  function cloudSwitch(acc){
+    if(!CS || CS.acc === acc) return Promise.resolve("");
+    var was = CS.acc;
+    return cloudSync({ read:1, now:1 }).then(function(){
+      if(!CS || CS.acc !== was) return "busy";
+      if(CS.d || CS.e) return "unsaved";
+      cacheAcc(was, docOf(store));
+      return cloudConnect(CS.code, acc, false).then(function(){ return ""; });
+    });
+  }
+  // отключить код: история и рекорды остаются на устройстве и в облаке; метка — чтобы узнать этот прогресс при новом входе
+  function cloudOff(){
+    if(!CS) return;
+    lsSet("off", { tag: codeTag(CS.code), acc: CS.acc }); cloudReset(); CS = null; lsDel("cloud"); ACC_CACHE = {}; lsDel("accs");
+  }
+  // какой аккаунт берёт прогресс устройства при входе: тот же код, что был отключён, — его аккаунт; иначе есть что-то — «Самостоятельно»
+  function accForLocal(code){
+    var o = lsGet("off", null);
+    if(o && o.tag === codeTag(code) && ACCS.indexOf(o.acc) > -1) return o.acc;
+    return docEmpty(docOf(store)) ? 0 : ACC_OLD;
+  }
+  function cloudStart(){
+    if(CS) cloudSync({ read:1, now:1 });
+    document.addEventListener("visibilitychange", function(){
+      if(!CS) return;
+      if(document.visibilityState === "hidden"){ if(CS.d) cloudSync({ now:1, leave:1 }); }
+      else if(Date.now() - cloudSeen > 5000) cloudSync({ read:1 });
+    });
+    window.addEventListener("pagehide", function(){ if(CS && CS.d) cloudSync({ now:1, leave:1 }); });
+    // связь вернулась — накопленное (в том числе очистка без связи) уходит сразу, не дожидаясь минуты
+    window.addEventListener("online", function(){ if(CS && (CS.d || CS.e)){ cloudBack = 0; cloudSync({ read:1, now:1 }); } });
+  }
+
+  // Окна (#lsheet): 'lang' — первый запуск, языки; 'install' — установка; 'code', 'acc', 'name' — вход по шагам (первый запуск);
+  // 'me' — «Ученик» (кнопка с человеком на главном экране); 'settings' — языки, установка, «Дополнительно» (личный код).
+  // sheet.data — состояние открытого окна: введённое, ошибка (ключ фразы), список аккаунтов, вид «Дополнительно».
+  var sheet = null; // { kind, first, data }
+  var ENTRY = lsGet("entry", null); // шаг входа, на котором остановились: { step: 'code' | 'acc' | 'name', code }
+  if(!ENTRY || ["code", "acc", "name"].indexOf(ENTRY.step) < 0) ENTRY = null;
+  function entryPut(e){ ENTRY = e; if(e) lsSet("entry", e); else lsDel("entry"); }
+  function studentName(){ var n = lsGet("name", ""); return typeof n === "string" && n.trim() ? n.trim() : U("defName"); }
+  function accTitle(a){ return U("acc" + a); }
+  function msg(s){ var m = s.data.msg; return '<p class="sh-msg'+(s.data.bad ? " bad" : "")+'" id="shMsg" role="status">'+(m ? U(m.k, m.p) : "")+'</p>'; }
+  function foot(act, text, cls){ return '<div class="sh-foot"><button type="button" class="btn wide '+(cls||"")+'" data-act="'+act+'">'+text+'</button></div>'; }
+  function codeField(v){ return '<input type="text" class="field" id="inCode" value="'+esc(v || "")+'" placeholder="ABCD-2345" aria-label="'+esc(U("meCode"))+'" maxlength="14" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">'; }
+  // как выглядит аккаунт в списке: что о нём известно
+  function accLine(a, list){
+    var d = accDoc(a), info = list && list[a];
+    if(d && d.h.length) return U("cardsN", { n:d.h.length });
+    if(info && info.at) return U("accSince", { d: sameDay(info.at) ? U("accToday") : new Date(info.at).toLocaleDateString(L10N.html(LANG.ui), { day:"numeric", month:"numeric" }) });
+    if(list && !info) return U("accEmpty");
+    if(d && !d.h.length && CS && CS.acc === a) return U("accEmpty");
+    return "";
+  }
+  function sameDay(t){ return new Date(t).toDateString() === new Date().toDateString(); }
+  function accButtons(list, on){
+    return '<div class="accs">'+ACCS.map(function(a){
+      var l = accLine(a, list);
+      return '<button type="button" class="accb'+(a === on ? " on" : "")+'" data-acc="'+a+'" aria-pressed="'+(a === on)+'"><b>'+accTitle(a)+'</b>'+(l ? '<small>'+l+'</small>' : '')+'</button>';
+    }).join("")+'</div>';
+  }
+  function statsHtml(){
+    var h = store.hist || [], n = h.length, ok = h.reduce(function(s, e){ return s + (e.ok || 0); }, 0), r = Object.keys(store.rec || {}).length;
+    var one = function(v, k){ return '<div class="st1"><b>'+v+'</b><span>'+U(k, { n:v })+'</span></div>'; };
+    return '<div class="st3">'+one(n, "stCards")+one(ok, "stRight")+one(r, "stRecs")+'</div>';
+  }
+  function cloudLine(){ var s = cloudState(); return '<p class="cl '+s[1]+'" role="status">'+U(s[0])+'</p>'; }
   function sheetHtml(s){
     var langs = langGroup("ui", "uiLang", "uiNote")+langGroup("task", "signLang", "signNote");
-    var foot = function(act, text, cls){ return '<div class="sh-foot"><button type="button" class="btn wide '+(cls||"")+'" data-act="'+act+'">'+text+'</button></div>'; };
+    var d = s.data;
     if(s.kind === "lang") return '<h2>'+U("pickLang")+'</h2>'+langs+foot("langnext", U("goOn"), "main");
-    if(s.kind === "install") return '<h2>'+U("instTitle")+'</h2>'+installHtml(myDevice())+(s.first ? foot("close", U("later")) : foot("langs", U("back")));
-    return '<h2>'+U("langBtn")+'</h2>'+langs+
+    if(s.kind === "install") return '<h2>'+U("instTitle")+'</h2>'+installHtml(myDevice())+(s.first ? foot("instnext", U("later")) : foot("settings", U("back")));
+    if(s.kind === "code") return '<h2>'+U("enCodeTitle")+'</h2><p class="sh-p">'+U("enCodeHint")+'</p>'+codeField(d.code)+msg(s)+
+      '<div class="sh-foot two"><button type="button" class="btn wide main" data-act="login">'+U("enLogin")+'</button><button type="button" class="btn wide" data-act="nocode">'+U("enNoCode")+'</button></div>';
+    if(s.kind === "acc") return '<h2>'+U("enAccTitle")+'</h2><p class="sh-p">'+U("enAccHint")+'</p>'+accButtons(d.list, 0)+msg(s)+
+      '<div class="sh-foot"><button type="button" class="btn wide" data-act="nocode">'+U("enNoCode")+'</button></div>';
+    if(s.kind === "name") return '<h2>'+U("whoName")+'</h2><p class="sh-p">'+U(CS ? "enNameCloud" : "enLocal")+'</p>'+
+      '<input type="text" class="field" id="inName" value="'+esc(d.name || "")+'" aria-label="'+esc(U("name"))+'" maxlength="30" autocomplete="off" enterkeyhint="done">'+msg(s)+
+      (CS && CS.e === "net" ? '<p class="sh-p small">'+U("enLater")+'</p>' : '')+foot("named", U("start"), "main");
+    if(s.kind === "me"){
+      var top = d.rename
+        ? '<div class="me-name"><input type="text" class="field" id="inName" value="'+esc(lsGet("name", "") || "")+'" aria-label="'+esc(U("name"))+'" maxlength="30" autocomplete="off" enterkeyhint="done"><button type="button" class="btn main" data-act="rename">'+U("save")+'</button></div>'
+        : '<div class="me-name"><h2>'+esc(studentName())+'</h2><button type="button" class="linkbtn sm" data-act="renameopen">'+U("meRename")+'</button></div>';
+      var mid = CS
+        ? '<h3 class="sh-h3">'+U("accTitle")+'</h3>'+accButtons(d.list, CS.acc)
+        : d.ask ? '<p class="sh-p ask">'+U("askAdd", { a: accTitle(ACC_OLD) })+'</p><div class="sh-foot two"><button type="button" class="btn wide main" data-act="addyes">'+U("addYes")+'</button><button type="button" class="btn wide" data-act="addno">'+U("addNo")+'</button></div>'
+        : (d.list ? '<h3 class="sh-h3">'+U("enAccTitle")+'</h3><p class="sh-p">'+U("enAccHint")+'</p>'+(d.warn ? '<p class="sh-p warn">'+U("addNoWarn")+'</p>' : '')+accButtons(d.list, 0)
+                  : '<h3 class="sh-h3">'+U("meCode")+'</h3><p class="sh-p">'+U("meWhy")+'</p><div class="me-code">'+codeField(d.code)+'<button type="button" class="btn main" data-act="login">'+U("enLogin")+'</button></div>');
+      return top+statsHtml()+mid+msg(s)+cloudLine()+
+        '<div class="sh-foot two"><button type="button" class="btn wide" data-act="settings">'+U("settings")+'</button><button type="button" class="btn wide main" data-act="close">'+U("close")+'</button></div>';
+    }
+    // «Настройки»: языки, установка, «Дополнительно» — личный код
+    var more = '<div class="lg more"><h3>'+U("setMore")+'</h3>';
+    if(!CS) more += '<p>'+U("setCodeNone")+'</p>';
+    else if(d.off) more += '<p>'+U("setOffAgain", { mine:'<span class="nw">'+showCode(CS.code)+'</span>' })+'</p><div class="sh-foot two"><button type="button" class="btn wide danger" data-act="offyes">'+U("setOff")+'</button><button type="button" class="btn wide" data-act="offno">'+U("setOffNo")+'</button></div>';
+    else more += '<p class="mycode">'+U("myCode")+' <b class="nw">'+showCode(CS.code)+'</b> · '+accTitle(CS.acc)+'</p><p>'+U("setCodeWhat")+'</p>'+
+      '<p>'+U("setOtherWhat")+'</p><button type="button" class="btn wide" data-act="other">'+U("setOther")+'</button>'+
+      '<p>'+U("setOffWhat")+'</p><button type="button" class="btn wide" data-act="off">'+U("setOff")+'</button>';
+    more += msg(s)+'</div>';
+    return '<h2>'+U("settings")+'</h2>'+langs+
       (myDevice().steps === "installed" ? installedLine() : '<button type="button" class="btn wide inst-row" data-act="install">'+icon("phone")+' '+U("installRow")+'</button>')+
-      foot("close", U("close"), "main");
+      more+foot("me", U("back"), "main");
   }
-  function openSheet(kind, first){
+  function openSheet(kind, first, data){
     var el = $("lsheet"), was = sheet;
-    sheet = { kind:kind, first:!!first };
-    el.className = "lsheet"+(kind === "lang" || first ? " full" : "");
+    sheet = { kind:kind, first:!!first, data:data || {} };
+    el.className = "lsheet"+(first ? " full" : "");
     el.innerHTML = '<div class="sh-in" role="dialog" aria-modal="true">'+sheetHtml(sheet)+'</div>';
     el.hidden = false;
     if(!was && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){ el.classList.add("enter"); }
     el.scrollTop = 0;
   }
-  function refreshSheet(){ if(sheet){ var y = $("lsheet").scrollTop; openSheet(sheet.kind, sheet.first); $("lsheet").scrollTop = y; } }
+  // перерисовать открытое окно на месте: введённое в поля не пропадает
+  function refreshSheet(){
+    if(!sheet) return;
+    var y = $("lsheet").scrollTop, c = $("inCode"), n = $("inName"), f = document.activeElement && document.activeElement.id;
+    if(c) sheet.data.code = c.value; if(n) sheet.data.name = n.value;
+    var s = sheet; openSheet(s.kind, s.first, s.data);
+    if(sheet.data.rename && n && $("inName")) $("inName").value = n.value;
+    $("lsheet").scrollTop = y; if(f && $(f)) $(f).focus({ preventScroll:true });
+  }
   function closeSheet(){ sheet = null; $("lsheet").hidden = true; $("lsheet").innerHTML = ""; }
+  function say(k, bad, p){ if(!sheet) return; sheet.data.msg = k ? { k:k, p:p } : null; sheet.data.bad = !!bad; var m = $("shMsg"); if(m){ m.textContent = k ? U(k, p) : ""; m.classList.toggle("bad", !!bad); } }
+  var linking = false; // идёт вход по коду: обновление ждёт
+
+  // ---------- вход ----------
+  function entryOpen(){ if(!ENTRY) return false; openSheet(ENTRY.step, true, { code: ENTRY.code || "", list: ENTRY.list }); return true; }
+  // ошибка сервера при вводе кода — ключ фразы
+  function loginErr(e, entry){ return { code:"ceCode", off:"ceOff", devices:"ceDevices", often:"ceOften" }[e] || (entry ? (e === "net" ? "enNet" : "enBusy") : (e === "net" ? "clNet" : "clBusy")); }
+  // Ввели личный код (на входе или в «Ученике»). Есть прогресс на устройстве — он остаётся в своём аккаунте: тот же код после
+  // отключения — прежний аккаунт, иначе «Самостоятельно». Устройство пустое — выбрать аккаунт.
+  function login(entry){
+    var raw = $("inCode") ? $("inCode").value : "", code = cloudCode(raw);
+    sheet.data.code = raw;
+    if(entry) entryPut({ step:"code", code:raw });
+    if(!raw.trim()){ say("enEmpty", true); return; }
+    if(!code){ say("clBad", true); return; }
+    if(linking) return;
+    linking = true; say("checking");
+    var s = sheet;
+    cloudAccounts(code).then(function(r){
+      linking = false;
+      if(sheet !== s) return;
+      if(r.error){ say(loginErr(r.error, entry), true); return; }
+      var own = accForLocal(code);
+      // на устройстве прогресс прежнего, другого кода: сначала спросить — код может быть чужим, прогресс двоих смешался бы
+      if(own && !entry && askFirst(code)){ s.data.ask = { code:code, list:r.list }; s.data.msg = null; refreshSheet(); return; }
+      if(r.list === null || own){ connectTo(code, r.list === null ? ACC_OLD : own, true, entry); return; }
+      if(entry){ entryPut({ step:"acc", code:raw, list:r.list }); openSheet("acc", true, { code:raw, list:r.list, cc:code }); }
+      else { s.data.list = r.list; s.data.cc = code; s.data.msg = null; refreshSheet(); }
+    });
+  }
+  // спросить, добавлять ли прогресс устройства: он остался от другого кода (тот отключили или ввели «другой код»)
+  function askFirst(code){ var o = lsGet("off", null); return !!o && o.tag !== codeTag(code) && !docEmpty(docOf(store)); }
+  function connectTo(code, acc, keepLocal, entry){
+    linking = true;
+    if(sheet) say("enLoading");
+    return cloudConnect(code, acc, keepLocal).then(function(){
+      linking = false;
+      if(entry){ entryPut({ step:"name" }); openSheet("name", true, {}); }
+      else if(sheet && sheet.kind === "me") openSheet("me", false, {});
+      if(screenId === "home") renderHome(); else if(screenId === "hist") renderHist();
+    });
+  }
+  function named(){
+    var v = ($("inName") ? $("inName").value : "").trim();
+    if(!v){ say("typeName", true); return; }
+    lsSet("name", v.slice(0, 30)); entryPut(null); closeSheet();
+  }
+  function pickAcc(a){
+    var d = sheet.data;
+    if(sheet.kind === "acc" || (sheet.kind === "me" && !CS && d.list)){ connectTo(d.cc || cloudCode(d.code), a, false, sheet.kind === "acc"); return; }
+    if(sheet.kind === "me" && CS && CS.acc !== a && !linking){
+      linking = true; say("accWait");
+      cloudSwitch(a).then(function(r){
+        linking = false;
+        if(!sheet || sheet.kind !== "me") return;
+        if(r === "unsaved") say(CS && CS.e === "net" ? "accErrUnsaved" : "accErrBusy", true, { a: accTitle(CS ? CS.acc : a) });
+        else if(r) say("accErrBusy", true);
+        else { sheet.data.msg = null; refreshSheet(); if(screenId === "home") renderHome(); }
+      });
+    }
+  }
+  function openMe(){
+    openSheet("me", false, {});
+    if(CS){ var s = sheet; cloudAccounts(CS.code).then(function(r){ if(sheet === s && !r.error){ s.data.list = r.list; refreshSheet(); } }); cloudSync({ read:1 }); }
+  }
   // Подписи, которые стоят в самой странице: при запуске и при смене языка
   function drawLang(){
     document.documentElement.lang = L10N.html(LANG.ui);
@@ -1499,7 +2022,7 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
     [["apple-mobile-web-app-title"], ["application-name"]].forEach(function(m){ var el = document.querySelector('meta[name="'+m[0]+'"]'); if(el) el.setAttribute("content", hn); });
     var lab = function(id, t){ $(id).setAttribute("aria-label", t); };
     $("toHist").textContent = U("hist"); $("lenCap").textContent = U("lenCap"); $("verLbl").textContent = U("version");
-    lab("toLang", U("langBtn")); $("toLang").title = U("langBtn");
+    lab("toMe", U("meBtn")); $("toMe").title = U("meBtn");
     lab("quit", U("quit")); lab("go", U("go")); document.querySelector('.k[data-k="del"]').setAttribute("aria-label", U("del"));
     $("lTime").textContent = U("time"); $("lRight").textContent = U("right"); $("lAvg").textContent = U("avg");
     $("hTitle").textContent = U("hist"); $("hSub").textContent = U("histSub"); $("histBack").textContent = U("back"); $("clearBtn").textContent = U("clearBtn");
@@ -1517,27 +2040,54 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   $("lsheet").addEventListener("click", function(ev){
     var l = ev.target.closest(".lang");
     if(l){ pickLang(l.getAttribute("data-which"), l.getAttribute("data-lang")); return; }
+    var ab = ev.target.closest("[data-acc]");
+    if(ab){ pickAcc(+ab.getAttribute("data-acc")); return; }
     var b = ev.target.closest("[data-act]"); if(!b) return;
-    var act = b.getAttribute("data-act");
-    if(act === "langnext"){ LANG.done(); if(myDevice().steps === "installed") closeSheet(); else openSheet("install", true); }
+    var act = b.getAttribute("data-act"), first = sheet && sheet.first;
+    if(act === "langnext"){ LANG.done(); entryPut({ step:"code" }); if(myDevice().steps === "installed") entryOpen(); else openSheet("install", true); }
+    else if(act === "instnext"){ if(!entryOpen()) closeSheet(); }
     else if(act === "close") closeSheet();
     else if(act === "install") openSheet("install");
-    else if(act === "langs") openSheet("langs");
+    else if(act === "settings") openSheet("settings");
+    else if(act === "me") openMe();
+    else if(act === "login") login(first);
+    else if(act === "nocode"){ linking = false; entryPut({ step:"name" }); openSheet("name", true, {}); }
+    else if(act === "named") named();
+    else if(act === "addyes"){ var q = sheet.data.ask; sheet.data.ask = null; connectTo(q.code, ACC_OLD, true, false); }
+    else if(act === "addno"){
+      // «Не добавлять»: с устройства в облако ничего не уходит, на устройстве будет прогресс выбранного аккаунта — об этом сказано
+      var q2 = sheet.data.ask; sheet.data.ask = null;
+      if(q2.list === null) connectTo(q2.code, ACC_OLD, false, false);
+      else { sheet.data.list = q2.list; sheet.data.cc = q2.code; sheet.data.warn = true; refreshSheet(); }
+    }
+    else if(act === "renameopen"){ sheet.data.rename = true; refreshSheet(); if($("inName")) $("inName").focus(); }
+    else if(act === "rename"){ var v = ($("inName").value || "").trim(); if(v) lsSet("name", v.slice(0, 30)); sheet.data.rename = false; refreshSheet(); }
+    else if(act === "other"){ cloudOff(); openSheet("me", false, {}); if($("inCode")) $("inCode").focus(); }
+    else if(act === "off"){ sheet.data.off = true; refreshSheet(); }
+    else if(act === "offno"){ sheet.data.off = false; refreshSheet(); }
+    else if(act === "offyes"){ cloudOff(); sheet.data.off = false; sheet.data.msg = { k:"setOffDone" }; refreshSheet(); }
     else if(act === "doinstall" && INST.prompt){
       var p = INST.prompt; INST.prompt = null; p.prompt();
       p.userChoice.then(function(c){ if(c && c.outcome === "accepted") INST.done = true; refreshSheet(); });
     }
     else if(act === "copylink") copyText(location.origin + location.pathname).then(function(ok){ if(ok) b.textContent = U("linkCopied"); });
   });
+  // Enter в поле: код — «Войти», имя — «Начать» / «Сохранить»
+  $("lsheet").addEventListener("keydown", function(ev){
+    if(ev.key !== "Enter" || !sheet) return;
+    if(ev.target.id === "inCode"){ ev.preventDefault(); login(sheet.first); }
+    else if(ev.target.id === "inName"){ ev.preventDefault(); if(sheet.kind === "name") named(); else if(sheet.data.rename){ var v = ev.target.value.trim(); if(v) lsSet("name", v.slice(0, 30)); sheet.data.rename = false; refreshSheet(); } }
+  });
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); INST.prompt = e; if(sheet && sheet.kind !== "lang") refreshSheet(); });
   window.addEventListener("appinstalled", function(){ INST.prompt = null; INST.done = true; if(sheet && sheet.kind !== "lang") refreshSheet(); });
-  $("toLang").addEventListener("click", function(){ openSheet("langs"); });
+  $("toMe").addEventListener("click", openMe);
   document.addEventListener("keydown", function(ev){ if(sheet && !sheet.first && sheet.kind !== "lang" && ev.key === "Escape") closeSheet(); });
   drawLang();
-  // первый запуск: после заставки — языки, потом установка
+  cloudStart();
+  // первый запуск: после заставки — языки, установка, потом вход: личный код → аккаунт → имя (или с того шага, где остановились)
   (function(){
-    if(!LANG.first) return;
-    var go = function(){ if(LANG.first && !sheet) openSheet("lang", true); };
+    if(!LANG.first && !ENTRY) return;
+    var go = function(){ if(sheet) return; if(LANG.first) openSheet("lang", true); else entryOpen(); };
     if(window.__splash && window.__splash.gone()) go(); else (window.__afterSplash = window.__afterSplash || []).push(go);
   })();
 
@@ -1546,7 +2096,7 @@ document.documentElement.lang = window.L10N.html(window.LANG.ui);
   function screenNow(){ var on=document.querySelector(".screen.on"); return on ? on.id : "home"; }
   // Обновляться нельзя: идёт заставка, ученик решает карточку или открыто окно.
   window.appBusy = function(){
-    return !(window.__splash && window.__splash.gone()) || !!run || $("veil").classList.contains("on") || !$("lsheet").hidden;
+    return !(window.__splash && window.__splash.gone()) || !!run || $("veil").classList.contains("on") || !$("lsheet").hidden || linking;
   };
   // Свой экран: главный, история или результат карточки (вкладка «Все примеры / Ошибки» тоже).
   window.appScreen = {

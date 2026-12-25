@@ -1,6 +1,6 @@
 // Проверка: вид на ширине 393 (iPhone 15) и 744 (iPad mini), светлая и тёмная тема; список файлов в sw.js;
 // номер версии, старые сохранения, обновление в фоне, стёртая копия, работа без интернета, два приложения на одном адресе.
-// Плюс своё для «Устного счёта»: заставка, appBusy и appScreen настоящего приложения; полировка версии 3; языки версии 4.
+// Плюс своё для «Устного счёта»: заставка, appBusy и appScreen настоящего приложения; полировка версии 3; языки версии 4; облако версии 5.
 // Запуск: node tools/check.js   (нужен Playwright; скриншоты — в .work/)
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
@@ -33,7 +33,9 @@ const put = (app, n, more) => {
   putPage(app, n); putSw(app, n, more);
 };
 const TYPES = { js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', json: 'application/json', webmanifest: 'application/manifest+json', txt: 'text/plain; charset=utf-8' };
+const SYNC = require('./fake-sync.js').fakeSync(); // учебный сервер облака: проверки к настоящему не обращаются
 const server = http.createServer(async (req, res) => {
+  if (req.url.startsWith('/v1/')) { let body = ''; req.on('data', (c) => { body += c; }); req.on('end', () => SYNC.handle(req, res, body)); return; }
   if (slow && req.url.includes('?v=')) await new Promise((r) => setTimeout(r, slow));
   if (down) { req.socket.destroy(); return; }
   const p = decodeURIComponent(req.url.split('?')[0]).replace(/\/index\.html$/, '/');
@@ -57,6 +59,7 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
   browser.newContext = async (o = {}) => {
     const { setup, ...rest } = o;
     const c = await newContext(rest);
+    await c.addInitScript((u) => { window.__cloudUrl = u; }, origin + '/v1/sync'); // облако — учебное
     if (setup !== false) await c.addInitScript(() => {
       if (localStorage.getItem('ustny-schet-setup') !== null) return;
       localStorage.setItem('ustny-schet-setup', '"done"'); localStorage.setItem('ustny-schet-langUi', '"ru"'); localStorage.setItem('ustny-schet-langTask', '"ru"');
@@ -465,7 +468,7 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
       await p.tap('#toHome'); await p.tap('#toHist'); await p.waitForTimeout(250); await look('hist');
       await p.tap('.hrow.open'); await p.waitForTimeout(250); await look('hist-item');
       await p.tap('#toHome'); await p.tap('#clearBtn'); await look('clear'); await p.tap('#mNo');
-      await p.tap('#histBack'); await p.tap('#toLang'); await p.waitForTimeout(300); await look('langs');
+      await p.tap('#histBack'); await p.tap('#toMe'); await p.waitForTimeout(250); await p.tap('[data-act="settings"]'); await p.waitForTimeout(300); await look('langs');
       await p.tap('[data-act="install"]'); await p.waitForTimeout(250);
       const it = await p.evaluate(() => document.querySelector('#lsheet h2').textContent);
       if (!it.includes(NAME[0])) bad.push('установка: «' + it + '»');
@@ -529,7 +532,7 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
         bad.push(...await lines(p, ['.rhead', '.stat strong', '.stat.wide span', '.badge', '.rtabs button', '.erow span', '.btn']));
         await p.tap('#toHome'); await p.tap('#toHist'); await p.waitForTimeout(250);
         bad.push(...await lines(p, ['.hrow b', '.hrow small', '.hrow .s', '.head .linkbtn', '.danger']));
-        await p.tap('#histBack'); await p.tap('#toLang'); await p.waitForTimeout(300);
+        await p.tap('#histBack'); await p.tap('#toMe'); await p.waitForTimeout(250); await p.tap('[data-act="settings"]'); await p.waitForTimeout(300);
         bad.push(...await lines(p, ['.lang b', '.lang small', '.lg h3', '.sh-in h2']));
         if (await hscroll(p) > 0) bad.push('прокрутка вбок');
         await shots(p, id + '-320-langs');
@@ -574,9 +577,11 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
       await p.tap('[data-act="langnext"]'); await p.waitForTimeout(300);
       ok(await p.evaluate(() => !document.getElementById('lsheet').hidden && /Añade/.test(document.querySelector('#lsheet h2').textContent) && document.querySelectorAll('#lsheet .steps li').length > 0), '«Siguiente» — подсказка про установку на экран, по-испански');
       await shots(p, 'first-2-install');
-      await p.tap('[data-act="close"]'); await p.waitForTimeout(300);
+      await p.tap('[data-act="instnext"]'); await p.waitForTimeout(300);
+      ok(await p.evaluate(() => /código personal/i.test(document.querySelector('#lsheet h2').textContent)), '«Más tarde» — дальше личный код, по-испански');
+      await p.tap('[data-act="nocode"]'); await p.waitForTimeout(200); await p.fill('#inName', 'Ana'); await p.tap('[data-act="named"]'); await p.waitForTimeout(300);
       const st = await p.evaluate(() => ({ s: localStorage.getItem('ustny-schet-setup'), ui: localStorage.getItem('ustny-schet-langUi'), t: localStorage.getItem('ustny-schet-langTask'), hist: document.getElementById('toHist').textContent, g: document.querySelector('#tiles [data-t="mul"] .glyph').textContent, busy: window.appBusy() }));
-      ok(st.s === '"done"' && st.ui === '"es"' && st.t === '"fr"' && st.hist === 'Historial' && st.g === '×' && st.busy === false, '«Más tarde» — главный экран по-испански, знаки — французские, выбор сохранён');
+      ok(st.s === '"done"' && st.ui === '"es"' && st.t === '"fr"' && st.hist === 'Historial' && st.g === '×' && st.busy === false, '«Sin código» → имя → главный экран по-испански, знаки — французские, выбор сохранён');
       await shots(p, 'first-3-home');
       await p.goto(origin + '/v4/?splash=0'); await p.waitForTimeout(250);
       ok(await p.evaluate(() => document.getElementById('lsheet').hidden && LANG.ui === 'es'), 'следующий запуск — без экранов первого запуска');
@@ -585,22 +590,28 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
 
     // нынешний ученик (версия 3, есть рекорды и история): ничего не меняется, тексты буква в букву
     {
-      const old = { len: 10, rec: { 'add:10': { ok: 9, ms: 61234 } }, hist: [{ t: 'add', n: 10, ms: 61234, ok: 9, at: Date.now() - 3600e3, items: [[23, '+', 48, 71, 71], [37, '+', 45, 82, 81], [84, ':', 4, 21, 21], [6, '·', 7, 42, 42]] }] };
+      // часы закреплены: иначе «сегодня, 14:39» в двух прогонах может разойтись на минуту
+      const T0 = Date.UTC(2026, 11, 24, 6, 30, 0);
+      const old = { len: 10, rec: { 'add:10': { ok: 9, ms: 61234 } }, hist: [{ t: 'add', n: 10, ms: 61234, ok: 9, at: T0 - 3600e3, items: [[23, '+', 48, 71, 71], [37, '+', 45, 82, 81], [84, ':', 4, 21, 21], [6, '·', 7, 42, 42]] }] };
       const V3 = git('show', '4d65e69:index.html');
       if (!V3) console.log('  – сравнить с версией 3 не с чем (нет коммита 4d65e69)');
       else {
         site.set('/v3base/', V3);
         const texts = async (addr) => {
           const c = await browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true, isMobile: true, serviceWorkers: 'block', setup: false, locale: 'en-US' });
-          await c.addInitScript((d) => {
+          await c.addInitScript(([d, T0]) => {
             if (!localStorage.getItem('ustny-schet-v1')) localStorage.setItem('ustny-schet-v1', JSON.stringify(d));
             let s = 7; Math.random = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
-          }, old);
+            const D = Date;
+            window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(T0); } static now() { return T0; } };
+            // время карточки тоже закреплено: касания в двух прогонах идут с разной скоростью
+            let pn = 1000; performance.now = () => (pn += 37);
+          }, [old, T0]);
           const p = await c.newPage();
           await p.goto(origin + addr + '?splash=0'); await p.waitForTimeout(300);
           const out = [];
           const grab = async (n) => out.push(n + ': ' + (await p.evaluate(() => [document.title, document.documentElement.lang, document.querySelector('.screen.on').innerText, document.getElementById('veil').innerText,
-            [...document.querySelectorAll('[aria-label]')].filter((e) => !e.closest('#lsheet') && e.id !== 'toLang').map((e) => e.getAttribute('aria-label')).join('|')].join('\n'))).replace(/Версия\s*\d+/, 'Версия N'));
+            [...document.querySelectorAll('[aria-label]')].filter((e) => !e.closest('#lsheet') && e.id !== 'toLang' && e.id !== 'toMe').map((e) => e.getAttribute('aria-label')).join('|')].join('\n'))).replace(/Версия\s*\d+/, 'Версия N'));
           await grab('главный');
           await p.tap('#tiles [data-t="mix"]'); await p.waitForTimeout(250); await grab('решение');
           await p.tap('#quit'); await p.waitForTimeout(150); await grab('окно'); await p.tap('#mNo');
@@ -615,6 +626,13 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
           return { out, keep };
         };
         const a = await texts('/v3base/'), b = await texts('/v4/');
+        const V4 = git('show', '261fd10:index.html');
+        if (V4) {
+          site.set('/v4base/', V4);
+          const a4 = await texts('/v4base/');
+          const d4 = a4.out.map((t, i) => t === b.out[i] ? null : t.split('\n').find((l, j) => l !== b.out[i].split('\n')[j]) + ' ≠ ' + b.out[i].split('\n').find((l, j) => l !== t.split('\n')[j])).filter(Boolean);
+          ok(d4.length === 0 && JSON.stringify(a4.keep) === JSON.stringify(b.keep), 'нынешний ученик версии 4: все экраны буква в букву как в версии 4 (261fd10), экранов входа нет' + (d4.length ? ' — ' + d4.slice(0, 3).join('; ') : ''));
+        } else console.log('  – сравнить с версией 4 не с чем (нет коммита 261fd10)');
         const diff = a.out.map((t, i) => t === b.out[i] ? null : t.split('\n').find((l, j) => l !== b.out[i].split('\n')[j]) + ' ≠ ' + b.out[i].split('\n').find((l, j) => l !== t.split('\n')[j])).filter(Boolean);
         ok(diff.length === 0, 'нынешний ученик: все экраны буква в букву как в версии 3 (устройство на английском)' + (diff.length ? ' — ' + diff.slice(0, 3).join('; ') : ''));
         ok(JSON.stringify(b.keep) === JSON.stringify(['"done"', '"ru"', '"ru"', true]), 'нынешний ученик: русский интерфейс и знаки «·» «:», экранов первого запуска нет');
@@ -631,10 +649,10 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
       await play(p, 5, 'mul', 0);
       await p.tap('#toHome');
       const before = await p.evaluate(() => localStorage.getItem('ustny-schet-v1'));
-      await p.tap('#toLang'); await p.waitForTimeout(250);
+      await p.tap('#toMe'); await p.waitForTimeout(250); await p.tap('[data-act="settings"]'); await p.waitForTimeout(250);
       await p.tap('[data-which="ui"][data-lang="en-GB"]'); await p.tap('[data-which="task"][data-lang="en-GB"]');
       const live = await p.evaluate(() => [document.getElementById('toHist').textContent, document.querySelector('#tiles [data-t="mul"] b').textContent, document.querySelector('#tiles [data-t="mul"] .rec strong').textContent]);
-      await p.tap('[data-act="close"]'); await p.waitForTimeout(200);
+      await p.tap('[data-act="me"]'); await p.waitForTimeout(200); await p.tap('[data-act="close"]'); await p.waitForTimeout(200);
       const after = await p.evaluate(() => localStorage.getItem('ustny-schet-v1'));
       ok(JSON.stringify(live) === JSON.stringify(['History', 'Multiplication', '5/5']) && before === after, 'сменили язык — главный экран перерисован на месте, рекорд тот же, сохранения не тронуты');
       await p.tap('#tiles [data-t="mul"]'); await p.waitForTimeout(200);
@@ -690,6 +708,361 @@ const ok = (cond, what) => { console.log((cond ? '  ✓ ' : '  ✗ ') + what); i
     let fresh = true;
     try { execFileSync('node', [path.join(__dirname, 'phrases.js'), '--check'], { stdio: 'ignore' }); } catch (e) { fresh = false; }
     ok(fresh, 'docs/phrases.md собрана из нынешнего словаря (node tools/phrases.js)');
+    ok(errs.length === 0, 'без ошибок JS ' + errs.join('; '));
+  }
+
+  console.log('Облако (версия 5):');
+  put('/v5/', 1);
+  {
+    const errs = [];
+    const CODE = 'ABCD2345', CODE2 = 'WXYZ6789';
+    // устройство: seed — что лежит в localStorage до запуска; null — чистое устройство
+    const dev = async (seed, more = {}, vp = { width: 393, height: 852 }) => {
+      const c = await browser.newContext({ viewport: vp, hasTouch: true, isMobile: true, deviceScaleFactor: 1, serviceWorkers: 'block', setup: false, locale: 'ru-RU', ...more });
+      if (seed) await c.addInitScript((d) => { if (localStorage.getItem('ustny-schet-setup') !== null) return; for (const k in d) localStorage.setItem(k, JSON.stringify(d[k])); }, seed);
+      const p = await c.newPage();
+      p.on('pageerror', (e) => errs.push(String(e)));
+      await p.goto(origin + '/v5/?splash=0'); await p.waitForTimeout(300);
+      return { c, p };
+    };
+    const ruOld = (data) => ({ 'ustny-schet-setup': 'done', 'ustny-schet-langUi': 'ru', 'ustny-schet-langTask': 'ru', 'ustny-schet-v1': data });
+    const scr = (p) => p.evaluate(() => (document.querySelector('.screen.on') || {}).id);
+    const hist = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('ustny-schet-v1') || '{"hist":[]}').hist.map((h) => h.at));
+    const recs = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('ustny-schet-v1') || '{"rec":{}}').rec);
+    const server = (code, acc) => { const r = SYNC.get(code, acc); if (!r || !r.data) return null; const j = JSON.parse(Buffer.from(r.data.slice(5), 'base64url').toString('utf8')); return { rev: r.rev, len: r.data.length, c: j.c, h: j.h.map((e) => e[4]), r: j.r, text: r.data }; };
+    const vis = async (p, st) => { await p.evaluate((s) => { Object.defineProperty(document, 'visibilityState', { get: () => s, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, st); await p.waitForTimeout(700); };
+    const settle = async (p, ms = 1500) => { await p.waitForTimeout(ms); };
+    const play = async (p, len = 5, t = 'add') => {
+      await p.tap(`#seg [data-n="${len}"]`); await p.tap(`#tiles [data-t="${t}"]`);
+      for (let i = 0; i < len; i++) {
+        const v = await p.evaluate(() => { const m = document.getElementById('expr').textContent.match(/(\d+) (\S) (\d+)/); const a = +m[1], b = +m[3], o = m[2]; return o === '+' ? a + b : o === '−' ? a - b : /[·×]/.test(o) ? a * b : a / b; });
+        for (const ch of String(v)) await p.tap(`[data-k="${ch}"]`);
+        await p.tap('#go');
+      }
+      await p.waitForTimeout(350); await p.tap('#toHome'); await p.waitForTimeout(150);
+    };
+    // войти по коду из окна «Ученик»
+    const linkMe = async (p, code, acc) => {
+      await p.tap('#toMe'); await p.waitForTimeout(250);
+      await p.fill('#inCode', code); await p.tap('[data-act="login"]'); await p.waitForTimeout(900);
+      if (acc && !(await cs(p)) && await p.$('#lsheet .accb')) { await p.tap('#lsheet [data-acc="' + acc + '"]'); await p.waitForTimeout(900); }
+      if (await p.$('[data-act="close"]')) await p.tap('[data-act="close"]');
+      await p.waitForTimeout(200);
+    };
+    const cs = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('ustny-schet-cloud') || 'null'));
+    const fresh = () => { SYNC.rec.clear(); SYNC.log.length = 0; SYNC.down = false; SYNC.drop = 0; SYNC.old = false; };
+
+    // 1. нынешний ученик версии 4: ничем не встречаем; ввёл код — история и рекорды в «Самостоятельно», имя — «Ученик»
+    {
+      fresh();
+      const v4 = { len: 10, rec: { 'add:10': { ok: 9, ms: 61234 } }, hist: [{ t: 'add', n: 10, ms: 61234, ok: 9, at: Date.now() - 864e5, items: [[23, '+', 48, 71, 71], [37, '+', 45, 82, 81]] }] };
+      const { c, p } = await dev(Object.assign(ruOld(v4), { 'ustny-schet-splash': 3 }));
+      ok(await p.evaluate(() => document.getElementById('lsheet').hidden && !window.appBusy()) && SYNC.log.length === 0, 'нынешний ученик: никаких окон, в облако ничего не уходит');
+      await p.tap('#toMe'); await p.waitForTimeout(250);
+      const me = await p.evaluate(() => [document.querySelector('.me-name h2').textContent, [...document.querySelectorAll('.st1 b')].map((b) => b.textContent).join(','), !!document.getElementById('inCode'), document.querySelector('.cl').textContent]);
+      ok(me[0] === 'Ученик' && me[1] === '1,9,1' && me[2] && /Без личного кода/.test(me[3]), '«Ученик»: имя «Ученик», числа 1 карточка · 9 верно · 1 рекорд, поле личного кода, строка про облако (' + me.join(' / ') + ')');
+      await p.screenshot({ path: path.join(WORK, 'v5-me-nocode.png') });
+      await p.fill('#inCode', 'abcd-2345'); await p.tap('[data-act="login"]'); await p.waitForTimeout(1500);
+      const s3 = server(CODE, 3), st = await cs(p);
+      ok(st && st.acc === 3 && s3 && s3.h.length === 1 && s3.r['add:10'] && !server(CODE, 1), 'ввёл код: история и рекорды ушли в «Самостоятельно», выбор аккаунта не спрашивали');
+      ok(!SYNC.log.some((x) => /Ученик|Маша/.test(JSON.stringify(x))) && !/Ученик/.test(s3.text), 'имя ученика на сервер не уходит');
+      await p.screenshot({ path: path.join(WORK, 'v5-me-code.png') });
+      await c.close();
+    }
+
+    // 2. чистое устройство: язык → установка → код → аккаунт → имя; обрыв связи на каждом шаге — «У меня нет кода» работает
+    {
+      fresh();
+      const { c, p } = await dev(null);
+      await p.tap('[data-act="langnext"]'); await p.tap('[data-act="instnext"]'); await p.waitForTimeout(200);
+      ok(await p.evaluate(() => document.querySelector('#lsheet h2').textContent === 'Введите личный код' && window.appBusy()), 'после языков и установки — «Введите личный код», обновление ждёт');
+      await p.tap('[data-act="login"]'); const e0 = await p.textContent('#shMsg');
+      await p.fill('#inCode', 'ABC'); await p.tap('[data-act="login"]'); const e1 = await p.textContent('#shMsg');
+      await p.fill('#inCode', 'ZZZZ9999'); await p.tap('[data-act="login"]'); await p.waitForTimeout(500); const e2 = await p.textContent('#shMsg');
+      await p.fill('#inCode', 'QFFF2222'); await p.tap('[data-act="login"]'); await p.waitForTimeout(500); const e3 = await p.textContent('#shMsg');
+      SYNC.down = true; await p.fill('#inCode', 'abcd 2345'); await p.tap('[data-act="login"]'); await p.waitForTimeout(800); const e4 = await p.textContent('#shMsg'); SYNC.down = false;
+      ok(/Введите код/.test(e0) && /8 букв/.test(e1) && /Такого личного кода нет/.test(e2) && /отключён/.test(e3) && /Нет связи с сервером/.test(e4), 'ошибки входа: пусто, не код, нет кода, код отключён, нет связи — каждая своей фразой');
+      ok(await p.inputValue('#inCode') === 'abcd 2345', 'после ошибки введённое не стирается');
+      await p.reload(); await p.waitForTimeout(400);
+      ok(await p.evaluate(() => document.querySelector('#lsheet h2').textContent === 'Введите личный код' && document.getElementById('inCode').value === 'abcd 2345'), 'закрыли на шаге кода — открылось там же, код на месте');
+      await p.tap('[data-act="login"]'); await p.waitForTimeout(800);
+      const accs = await p.evaluate(() => [...document.querySelectorAll('.accb')].map((b) => b.textContent));
+      ok(accs.length === 3 && accs.every((t) => /Пока пусто/.test(t)), 'выбор аккаунта: три аккаунта, все пусты');
+      await p.screenshot({ path: path.join(WORK, 'v5-entry-acc.png') });
+      SYNC.down = true; await p.tap('[data-acc="2"]'); await p.waitForTimeout(1200);
+      ok(await p.evaluate(() => document.querySelector('#lsheet h2').textContent === 'Как вас зовут?' && /не загрузился/.test(document.getElementById('lsheet').textContent)), 'связь пропала после выбора аккаунта — всё равно дальше, к имени, с пометкой «загрузится сам»');
+      SYNC.down = false;
+      await p.tap('[data-act="named"]'); const e5 = await p.textContent('#shMsg');
+      await p.fill('#inName', 'Маша'); await p.tap('[data-act="named"]'); await p.waitForTimeout(300);
+      ok(/Напишите имя/.test(e5) && await p.evaluate(() => document.getElementById('lsheet').hidden && localStorage.getItem('ustny-schet-name') === '"Маша"' && !window.appBusy()), 'имя обязательно; «Начать» — главный экран, имя на устройстве');
+      await play(p, 5); await vis(p, 'hidden'); await settle(p);
+      ok((server(CODE, 2) || { h: [] }).h.length === 1, 'карточка ушла в «Домашку», как только приложение свернули');
+      await c.close();
+      // «У меня нет кода» при сбое сервера
+      SYNC.down = true;
+      const d2 = await dev(null);
+      await d2.p.tap('[data-act="langnext"]'); await d2.p.tap('[data-act="instnext"]'); await d2.p.fill('#inCode', CODE); await d2.p.tap('[data-act="login"]'); await d2.p.waitForTimeout(800);
+      await d2.p.tap('[data-act="nocode"]'); await d2.p.fill('#inName', 'Петя'); await d2.p.tap('[data-act="named"]'); await d2.p.waitForTimeout(300);
+      ok(await d2.p.evaluate(() => document.getElementById('lsheet').hidden && !localStorage.getItem('ustny-schet-cloud')), 'сервер не отвечает — «У меня нет кода» → имя → главный экран, без облака');
+      SYNC.down = false; await d2.c.close();
+    }
+
+    // 3. два устройства, одновременная запись, потерянный ответ
+    {
+      fresh();
+      const seed = () => Object.assign(ruOld({ len: 5, rec: {}, hist: [] }), { 'ustny-schet-cloud': { code: CODE, acc: 1, dev: 'dev' + Math.random().toString(36).slice(2, 12), d: 0, e: '' } });
+      const A = await dev(seed()), B = await dev(seed());
+      await play(A.p, 5); await play(A.p, 5); await play(B.p, 5); await play(B.p, 5); await play(B.p, 5);
+      await Promise.all([vis(A.p, 'hidden'), vis(B.p, 'hidden')]); await settle(A.p, 2500);
+      await Promise.all([vis(A.p, 'visible'), vis(B.p, 'visible')]); await settle(A.p, 2500);
+      const sv = server(CODE, 1), ha = await hist(A.p), hb = await hist(B.p);
+      ok(sv && sv.h.length === 5 && new Set(sv.h).size === 5 && ha.length === 5 && hb.length === 5, `два устройства пишут одновременно: в облаке и на обоих 5 карточек, без повторов (облако ${sv && sv.h.length}, A ${ha.length}, B ${hb.length})`);
+      ok(SYNC.log.some((x) => x.data) && (await cs(A.p)).d === 0 && (await cs(B.p)).d === 0, 'оба устройства: «Сохранено в облаке»');
+      SYNC.drop = 1; await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p, 1500);
+      const lostOk = server(CODE, 1).h.length === 6;
+      await vis(A.p, 'visible'); await A.p.evaluate(() => window.dispatchEvent(new Event('online'))); await settle(A.p, 2500);
+      const st = await cs(A.p), sv2 = server(CODE, 1);
+      ok(lostOk && sv2.h.length === 6 && new Set(sv2.h).size === 6 && st.d === 0, 'ответ на запись потерялся: при следующем обмене ничего не удвоилось, «сохранено»');
+      // во время карточки — никаких запросов
+      const n0 = SYNC.log.length;
+      await A.p.tap('#tiles [data-t="add"]'); await vis(A.p, 'visible'); await A.p.evaluate(() => window.dispatchEvent(new Event('online'))); await A.p.waitForTimeout(1500);
+      ok(SYNC.log.length === n0 && await A.p.evaluate(() => document.getElementById('lsheet').hidden), 'во время карточки: ни окон, ни запросов к облаку');
+      await A.p.tap('#quit'); await A.p.tap('#mYes');
+      // не чаще раза в минуту, при сворачивании — сразу
+      const w0 = SYNC.log.filter((x) => x.data).length;
+      await play(A.p, 5); await A.p.waitForTimeout(2500); await play(A.p, 5); await A.p.waitForTimeout(2500);
+      const w1 = SYNC.log.filter((x) => x.data).length;
+      await vis(A.p, 'hidden'); await settle(A.p);
+      const w2 = SYNC.log.filter((x) => x.data).length;
+      ok(w1 - w0 <= 1 && w2 > w1 && server(CODE, 1).h.length === 8, `после карточек — не чаще раза в минуту (${w1 - w0} записи за 5 с), свернули — сразу (${w2 - w1})`);
+      await A.c.close(); await B.c.close();
+    }
+
+    // 4. большая запись: 100 карточек по 30 примеров, читается частями
+    {
+      fresh();
+      const big = { len: 30, rec: { 'mix:30': { ok: 30, ms: 50000, at: 1766000000000 } }, hist: [] };
+      for (let i = 0; i < 100; i++) {
+        const items = [];
+        for (let k = 0; k < 30; k++) { const a = 10 + ((i * 7 + k * 13) % 80), b = 3 + ((i + k) % 9), ops = ['+', '−', '·', ':'], op = ops[k % 4]; const A2 = op === ':' ? a * b : a; const r = op === '+' ? A2 + b : op === '−' ? A2 - b : op === '·' ? A2 * b : A2 / b; items.push([A2, op, b, r, k % 7 === 3 ? r + 1 : r]); }
+        big.hist.push({ t: 'mix', n: 30, ms: 60000 + i, ok: 26, at: 1766000000000 + i * 1000, items });
+      }
+      big.hist.reverse();
+      const A = await dev(Object.assign(ruOld(big), { 'ustny-schet-cloud': { code: CODE, acc: 3, dev: 'devbigaaaa', d: 1, e: '' } }));
+      await settle(A.p, 2500);
+      const sv = server(CODE, 3);
+      const B = await dev(Object.assign(ruOld({ len: 20, rec: {}, hist: [] }), { 'ustny-schet-cloud': { code: CODE, acc: 3, dev: 'devbigbbbb', d: 0, e: '' } }));
+      await settle(B.p, 2500);
+      const hb = await B.p.evaluate(() => JSON.parse(localStorage.getItem('ustny-schet-v1')).hist);
+      const parts = SYNC.log.filter((x) => x.part).length;
+      ok(sv && sv.len <= 40000 && sv.h.length === 100, `100 карточек по 30 примеров — ${sv && sv.len} знаков, в пределе 40 000`);
+      ok(hb.length === 100 && hb[0].items.length === 30 && parts > 0 && JSON.stringify(hb[5].items) === JSON.stringify(big.hist[5].items), `второе устройство прочитало запись частями (${parts} доп. частей) — все 100 карточек и примеры совпали`);
+      await A.c.close(); await B.c.close();
+    }
+
+    // 5. отключили — порешали — ввели код снова: тот же аккаунт, ничего не удвоилось
+    {
+      fresh();
+      const A = await dev(ruOld({ len: 5, rec: {}, hist: [] }));
+      await linkMe(A.p, CODE, 1);
+      await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      await A.p.tap('#toMe'); await A.p.tap('[data-act="settings"]'); await A.p.tap('[data-act="off"]'); await A.p.tap('[data-act="offyes"]'); await A.p.waitForTimeout(200);
+      const offMsg = await A.p.textContent('#shMsg');
+      await A.p.tap('[data-act="me"]'); await A.p.tap('[data-act="close"]');
+      await play(A.p, 5); await play(A.p, 5);
+      const nOff = SYNC.log.length; await vis(A.p, 'hidden'); await settle(A.p, 800); const quiet = SYNC.log.length === nOff; await vis(A.p, 'visible');
+      await linkMe(A.p, CODE, 1); await settle(A.p);
+      const st = await cs(A.p), s1 = server(CODE, 1);
+      ok(/Код отключён/.test(offMsg) && quiet && st.acc === 1 && s1.h.length === 3 && new Set(s1.h).size === 3 && !server(CODE, 3), 'отключили — порешали без облака — ввели тот же код: прежний аккаунт «На уроке», 3 карточки, без повторов и без «Самостоятельно»');
+      await A.c.close();
+    }
+
+    // 6. очистка на одном из двух устройств: стёртое не возвращается, рекорды после очистки остаются
+    {
+      fresh();
+      const seed = (d) => Object.assign(ruOld({ len: 5, rec: {}, hist: [] }), { 'ustny-schet-cloud': { code: CODE, acc: 1, dev: d, d: 0, e: '' } });
+      const A = await dev(seed('devcleara')), B = await dev(seed('devclearb'));
+      await play(A.p, 5); await play(A.p, 5, 'sub'); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      await vis(B.p, 'visible'); await B.p.evaluate(() => window.dispatchEvent(new Event('online'))); await B.p.goto(origin + '/v5/?splash=0'); await settle(B.p);
+      const before = (await hist(B.p)).length;
+      await A.p.tap('#toHist'); await A.p.tap('#clearBtn');
+      const txt = await A.p.textContent('#mText');
+      await A.p.tap('#mYes'); await settle(A.p);
+      await B.p.goto(origin + '/v5/?splash=0'); await settle(B.p);
+      const bAfter = await hist(B.p), bRec = await recs(B.p);
+      await play(B.p, 5, 'mul'); await vis(B.p, 'hidden'); await settle(B.p);
+      await A.p.goto(origin + '/v5/?splash=0'); await settle(A.p);
+      const aH = await hist(A.p), aRec = await recs(A.p), sv = server(CODE, 1);
+      ok(/на всех устройствах/.test(txt), 'окно очистки с кодом прямо говорит: удалится на всех устройствах (' + txt + ')');
+      ok(before === 2 && bAfter.length === 0 && Object.keys(bRec).length === 0, 'очистили на A — на B история и рекорды тоже пропали');
+      ok(aH.length === 1 && Object.keys(aRec).join() === 'mul:5' && sv.h.length === 1 && sv.c > 0, 'после очистки: новая карточка и её рекорд остались, старое не вернулось (ни с B, ни из облака)');
+      await A.c.close(); await B.c.close();
+    }
+
+    // 7. аккаунты в одно касание; без связи несохранённое не теряется — аккаунт не меняется
+    {
+      fresh();
+      const A = await dev(ruOld({ len: 5, rec: {}, hist: [] }));
+      await linkMe(A.p, CODE2, 1);
+      ok((await cs(A.p) || {}).acc === 1, 'пустое устройство вводит код в «Ученике» — выбирает аккаунт (выбран «На уроке»)');
+      await play(A.p, 5);
+      await A.p.tap('#toMe'); await A.p.waitForTimeout(400); await A.p.tap('[data-acc="3"]'); await A.p.waitForTimeout(1500);
+      const a3 = await A.p.evaluate(() => [JSON.parse(localStorage.getItem('ustny-schet-cloud')).acc, JSON.parse(localStorage.getItem('ustny-schet-v1')).hist.length, document.querySelector('.accb.on b').textContent]);
+      await A.p.tap('[data-acc="1"]'); await A.p.waitForTimeout(1500);
+      const a1 = await A.p.evaluate(() => [JSON.parse(localStorage.getItem('ustny-schet-cloud')).acc, JSON.parse(localStorage.getItem('ustny-schet-v1')).hist.length]);
+      ok(JSON.stringify(a3) === JSON.stringify([3, 0, 'Самостоятельно']) && JSON.stringify(a1) === JSON.stringify([1, 1]) && (server(CODE2, 1) || { h: [] }).h.length === 1, 'аккаунт переключается одним касанием: у «Самостоятельно» пусто, вернулись в «На уроке» — карточка на месте');
+      await A.p.tap('[data-act="close"]');
+      await play(A.p, 5); SYNC.down = true;
+      await A.p.tap('#toMe'); await A.p.waitForTimeout(300); await A.p.tap('[data-acc="2"]'); await A.p.waitForTimeout(4000);
+      const r = await A.p.evaluate(() => [JSON.parse(localStorage.getItem('ustny-schet-cloud')).acc, document.getElementById('shMsg').textContent]);
+      ok(r[0] === 1 && /не сохранён|не отвечает/.test(r[1]), 'без связи с несохранённой карточкой аккаунт не меняется: «' + r[1] + '»');
+      SYNC.down = false; await A.c.close();
+    }
+
+    // 8. прежний сервер без /v1/accounts — один аккаунт «Самостоятельно»
+    {
+      fresh(); SYNC.old = true;
+      const A = await dev(ruOld({ len: 5, rec: {}, hist: [] }));
+      await linkMe(A.p, CODE, 0);
+      ok((await cs(A.p) || {}).acc === 3, 'сервер без аккаунтов — подключено к «Самостоятельно», без выбора');
+      SYNC.old = false; await A.c.close();
+    }
+
+    // 9. формат записи: сервер принимает в data только [A-Za-z0-9._-] — UST1 + base64url; сырой JSON (как в 4c424a4) не принимается
+    {
+      fresh();
+      const F = await dev(Object.assign(ruOld({ len: 5, rec: {}, hist: [] }), { 'ustny-schet-cloud': { code: CODE, acc: 2, dev: 'devformat01', d: 0, e: '' } }));
+      await play(F.p, 5); await vis(F.p, 'hidden'); await settle(F.p); await F.c.close();
+      const recs = [...SYNC.rec.values()].filter((r) => r.data);
+      ok(recs.length > 0 && recs.every((r) => /^UST1\.[A-Za-z0-9_-]+$/.test(r.data) && JSON.parse(Buffer.from(r.data.slice(5), 'base64url').toString('utf8')).h), `все записи в облаке — UST1 + base64url и читаются обратно (${recs.length} записей)`);
+      const raw = await fetch(origin + '/v1/sync', { method: 'POST', body: JSON.stringify({ code: CODE, app: 'ust', device: 'devrawjson1', acc: 2, rev: (SYNC.get(CODE, 2) || { rev: 0 }).rev, data: 'UST1.{"c":0,"r":{},"h":[]}' }) });
+      ok(raw.status === 400 && (await raw.json()).error === 'data', 'учебный сервер, как настоящий, не принимает сырой JSON: 400 «data»');
+      ok([...SYNC.rec.values()].every((r) => r.rev === 0 || r.rev > 1000), 'rev — большое случайное число, как у настоящего сервера');
+    }
+
+    // 10. «Ввести другой код»: прогресс устройства добавляется в чужой код только после вопроса
+    for (const yes of [true, false]) {
+      fresh();
+      const A = await dev(ruOld({ len: 5, rec: {}, hist: [] }));
+      await linkMe(A.p, CODE, 1); await play(A.p, 5); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      const B = await dev(Object.assign(ruOld({ len: 5, rec: {}, hist: [] }), { 'ustny-schet-cloud': { code: CODE2, acc: 1, dev: 'devother01', d: 0, e: '' } }));
+      await play(B.p, 5); await vis(B.p, 'hidden'); await settle(B.p); await B.c.close();
+      await A.p.tap('#toMe'); await A.p.tap('[data-act="settings"]'); await A.p.tap('[data-act="other"]'); await A.p.waitForTimeout(200);
+      await A.p.fill('#inCode', CODE2); await A.p.tap('[data-act="login"]'); await A.p.waitForTimeout(900);
+      const q = await A.p.evaluate(() => [document.querySelector('.sh-p.ask') && document.querySelector('.sh-p.ask').textContent, !!document.querySelector('[data-act="addyes"]'), !!document.querySelector('[data-act="addno"]'), localStorage.getItem('ustny-schet-cloud')]);
+      const asked = q[0] === 'Добавить прогресс с этого устройства в аккаунт «Самостоятельно» этого кода?' && q[1] && q[2] && q[3] === null;
+      if (yes) {
+        await A.p.screenshot({ path: path.join(WORK, 'v5-other-ask.png') });
+        await A.p.tap('[data-act="addyes"]'); await settle(A.p);
+        const s3 = server(CODE2, 3);
+        ok(asked && s3 && s3.h.length === 2 && (server(CODE2, 1) || { h: [] }).h.length === 1, '«Ввести другой код» с прогрессом на устройстве — сначала вопрос; «Добавить» — 2 карточки в «Самостоятельно» нового кода, чужое не тронуто');
+      } else {
+        await A.p.tap('[data-act="addno"]'); await A.p.waitForTimeout(300);
+        const w = await A.p.evaluate(() => [document.querySelector('.sh-p.warn') && document.querySelector('.sh-p.warn').textContent, document.querySelectorAll('.accb').length]);
+        await A.p.screenshot({ path: path.join(WORK, 'v5-other-no.png') });
+        const writes = SYNC.log.filter((x) => x.data && x.code === CODE2).length;
+        await A.p.tap('[data-acc="1"]'); await settle(A.p, 2500);
+        const h = await hist(A.p), after = SYNC.log.filter((x) => x.data && x.code === CODE2).length;
+        ok(asked && /заменит прогресс выбранного аккаунта/.test(w[0] || '') && w[1] === 3 && h.length === 1 && after === writes && (server(CODE2, 1) || { h: [] }).h.length === 1 && !server(CODE2, 3), '«Не добавлять» — предупреждение и выбор аккаунта; с устройства в облако ничего не ушло, на устройстве — прогресс выбранного аккаунта (1 карточка)');
+        ok((server(CODE, 1) || { h: [] }).h.length === 2, 'прогресс прежнего кода остался в его облаке');
+      }
+      await A.c.close();
+    }
+
+    // 11. очистка действует только на тот код и аккаунт, под которым её сделали
+    {
+      const seedCs = (code, acc, d) => Object.assign(ruOld({ len: 5, rec: {}, hist: [] }), { 'ustny-schet-cloud': { code, acc, dev: d, d: 0, e: '' } });
+      const clearHist = async (p) => { await p.tap('#toHist'); await p.tap('#clearBtn'); await p.tap('#mYes'); await p.waitForTimeout(200); await p.tap('#histBack'); };
+      const n = (code, acc) => (server(code, acc) || { h: [] }).h.length;
+      // а) отключили код → очистили → ввели тот же код: в облаке и на втором устройстве всё на месте
+      fresh();
+      let A = await dev(ruOld({ len: 5, rec: {}, hist: [] }));
+      await linkMe(A.p, CODE, 1); for (let i = 0; i < 3; i++) await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      let B = await dev(seedCs(CODE, 1, 'devclrbbb1')); await settle(B.p);
+      await A.p.tap('#toMe'); await A.p.tap('[data-act="settings"]'); await A.p.tap('[data-act="off"]'); await A.p.tap('[data-act="offyes"]'); await A.p.tap('[data-act="me"]'); await A.p.tap('[data-act="close"]');
+      await clearHist(A.p);
+      const noMark = await A.p.evaluate(() => { const s = JSON.parse(localStorage.getItem('ustny-schet-v1')); return !s.clr && s.hist.length === 0; });
+      await linkMe(A.p, CODE, 1); await settle(A.p);
+      await B.p.goto(origin + '/v5/?splash=0'); await settle(B.p);
+      ok(noMark && n(CODE, 1) === 3 && (await hist(A.p)).length === 3 && (await hist(B.p)).length === 3, `отключили код → очистили → ввели тот же: в облаке ${n(CODE, 1)} из 3, на устройстве ${(await hist(A.p)).length}, на втором ${(await hist(B.p)).length}`);
+      await A.c.close(); await B.c.close();
+      // б) iPad без кода: очистили, решили карточку, ввели код впервые — история с iPhone цела
+      fresh();
+      B = await dev(seedCs(CODE, 3, 'deviphone1')); for (let i = 0; i < 3; i++) await play(B.p, 5); await vis(B.p, 'hidden'); await settle(B.p); await B.c.close();
+      A = await dev(ruOld({ len: 5, rec: { 'add:5': { ok: 5, ms: 9000 } }, hist: [{ t: 'add', n: 5, ms: 9000, ok: 5, at: Date.now() - 864e5 }, { t: 'add', n: 5, ms: 9500, ok: 4, at: Date.now() - 2 * 864e5 }] }), {}, { width: 834, height: 1194 });
+      await clearHist(A.p); await play(A.p, 5); await linkMe(A.p, CODE, 3); await settle(A.p);
+      ok(n(CODE, 3) === 4 && (await hist(A.p)).length === 4, `iPad без кода: очистили, решили карточку, ввели код впервые — в облаке ${n(CODE, 3)} из 4`);
+      await A.c.close();
+      // в) очистили под кодом 1 → «Ввести другой код» → «Добавить»: у кода 2 ничего не стёрлось
+      fresh();
+      B = await dev(seedCs(CODE2, 3, 'devcode2b1')); for (let i = 0; i < 3; i++) await play(B.p, 5); await vis(B.p, 'hidden'); await settle(B.p); await B.c.close();
+      A = await dev(seedCs(CODE, 1, 'devcode1a1')); await play(A.p, 5); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      await clearHist(A.p); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      const c1 = n(CODE, 1);
+      await A.p.tap('#toMe'); await A.p.tap('[data-act="settings"]'); await A.p.tap('[data-act="other"]'); await A.p.fill('#inCode', CODE2); await A.p.tap('[data-act="login"]'); await A.p.waitForTimeout(900);
+      await A.p.tap('[data-act="addyes"]'); await settle(A.p);
+      ok(c1 === 1 && n(CODE2, 3) === 4, `очистили под кодом 1 → другой код → «Добавить»: у кода 1 — ${c1} (очистка сработала), у кода 2 — ${n(CODE2, 3)} из 4`);
+      await A.c.close();
+      // г) очистка под кодом без связи: связь вернулась — стёрлось на всех устройствах этого аккаунта, новое осталось
+      fresh();
+      A = await dev(seedCs(CODE, 1, 'devoffclra')); await play(A.p, 5); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      B = await dev(seedCs(CODE, 1, 'devoffclrb')); await settle(B.p); const b0 = (await hist(B.p)).length;
+      SYNC.down = true; await clearHist(A.p); await play(A.p, 5, 'mul'); await vis(A.p, 'hidden'); await settle(A.p, 800); await vis(A.p, 'visible');
+      const still = n(CODE, 1);
+      SYNC.down = false; await A.p.evaluate(() => window.dispatchEvent(new Event('online'))); await settle(A.p, 2500);
+      await B.p.goto(origin + '/v5/?splash=0'); await settle(B.p);
+      ok(b0 === 2 && still === 2 && n(CODE, 1) === 1 && (await hist(B.p)).length === 1, `очистка под кодом без связи: пока нет связи, в облаке ${still}; связь вернулась — в облаке ${n(CODE, 1)} (новая карточка), на втором устройстве ${(await hist(B.p)).length}`);
+      await A.c.close(); await B.c.close();
+      // д) аккаунты одного кода: очистка «На уроке» не трогает «Домашку» и «Самостоятельно»
+      fresh();
+      A = await dev(seedCs(CODE, 1, 'devaccclr1')); await play(A.p, 5); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      const sw = async (acc) => { await A.p.tap('#toMe'); await A.p.waitForTimeout(300); await A.p.tap('[data-acc="' + acc + '"]'); await A.p.waitForTimeout(1500); await A.p.tap('[data-act="close"]'); };
+      await sw(2); await play(A.p, 5); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      await sw(3); await play(A.p, 5); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      await sw(1); await clearHist(A.p); await vis(A.p, 'hidden'); await settle(A.p); await vis(A.p, 'visible');
+      await sw(2); const h2 = (await hist(A.p)).length;
+      ok(n(CODE, 1) === 0 && n(CODE, 2) === 2 && n(CODE, 3) === 1 && h2 === 2, `очистка «На уроке» (${n(CODE, 1)}) не тронула «Домашку» (${n(CODE, 2)} из 2, на устройстве ${h2}) и «Самостоятельно» (${n(CODE, 3)} из 1)`);
+      await A.c.close();
+    }
+
+    // 12. семь языков: окна входа, «Ученик», «Настройки» — переведены, 320 px, 393, телефон боком, iPad
+    {
+      fresh();
+      const LANGS = ['ru', 'en-GB', 'en-US', 'de', 'fr', 'es', 'zh'], bad = [];
+      for (const id of LANGS) for (const vp of [{ width: 320, height: 568 }, { width: 393, height: 852 }, { width: 852, height: 393 }, { width: 834, height: 1194 }]) {
+        const seed = { 'ustny-schet-setup': 'done', 'ustny-schet-langUi': id, 'ustny-schet-langTask': id, 'ustny-schet-v1': { len: 5, rec: { 'add:5': { ok: 5, ms: 9000, at: 1 } }, hist: [{ t: 'add', n: 5, ms: 9000, ok: 5, at: 1766000000000 }] }, 'ustny-schet-entry': { step: 'code' } };
+        const { c, p } = await dev(seed, {}, vp);
+        await p.evaluate(() => localStorage.setItem('ustny-schet-off', JSON.stringify({ tag: 1, acc: 1 })));
+        const look = async (what) => {
+          const r = await p.evaluate(() => {
+            const sh = document.getElementById('lsheet'), t = sh.innerText.replace(/Русский/g, '');
+            const tiny = [...sh.querySelectorAll('*')].filter((el) => el.offsetParent && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(el).fontSize) < 14).length;
+            const wide = [...sh.querySelectorAll('button, input')].filter((el) => el.offsetParent && el.getBoundingClientRect().right > innerWidth + 1).length;
+            return { miss: window.L10N.missing.slice(), cyr: (t.match(/[А-Яа-яЁё]+/g) || []).slice(0, 3), tiny, wide, hs: document.documentElement.scrollWidth - innerWidth };
+          });
+          if (r.miss.length) bad.push(`${id} ${vp.width} ${what}: нет перевода ${r.miss.join(',')}`);
+          if (id !== 'ru' && r.cyr.length) bad.push(`${id} ${vp.width} ${what}: по-русски ${r.cyr.join(' ')}`);
+          if (r.tiny) bad.push(`${id} ${vp.width} ${what}: текст мельче 14 px`);
+          if (r.wide || r.hs > 0) bad.push(`${id} ${vp.width} ${what}: не помещается по ширине`);
+          if (vp.width === 393 || (vp.width === 320 && id === 'de')) await p.screenshot({ path: path.join(WORK, `v5-${id}-${vp.width}-${what}.png`) });
+        };
+        await look('code');
+        await p.fill('#inCode', 'ZZZZ9999'); await p.tap('[data-act="login"]'); await p.waitForTimeout(400); await look('code-err');
+        await p.tap('[data-act="nocode"]'); await p.waitForTimeout(150); await look('name');
+        await p.fill('#inName', 'Anna Maria'); await p.tap('[data-act="named"]'); await p.waitForTimeout(150);
+        await p.tap('#toMe'); await p.waitForTimeout(250); await look('me');
+        await p.fill('#inCode', CODE); await p.tap('[data-act="login"]'); await p.waitForTimeout(900); await look('me-code');
+        if (await p.$('[data-act="addno"]')) { await look('me-ask'); await p.tap('[data-act="addno"]'); await p.waitForTimeout(200); await look('me-warn'); await p.tap('[data-acc="3"]'); await p.waitForTimeout(900); }
+        await p.tap('[data-act="settings"]'); await p.waitForTimeout(200); await look('settings');
+        const codeLines = await p.evaluate(() => [...document.querySelectorAll('#lsheet .nw')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; }));
+        if (!codeLines.length || codeLines.some((k) => k > 1)) bad.push(`${id} ${vp.width} settings: личный код переносится`);
+        await p.tap('[data-act="off"]'); await p.waitForTimeout(150); await look('settings-off');
+        const offLines = await p.evaluate(() => [...document.querySelectorAll('#lsheet .nw')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; }));
+        if (offLines.some((k) => k > 1)) bad.push(`${id} ${vp.width} settings-off: личный код переносится`);
+        await c.close();
+      }
+      ok(bad.length === 0, 'семь языков × 320 / 393 / боком / iPad: окна входа, «Ученик», «Настройки» переведены, помещаются, текст не мельче 14 px, личный код не переносится' + (bad.length ? ' — ' + bad.slice(0, 6).join('; ') : ''));
+    }
     ok(errs.length === 0, 'без ошибок JS ' + errs.join('; '));
   }
 
